@@ -22,12 +22,12 @@
   function beispiel(ganz) {
     var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), spur = el("div", "spur"), held = el("div", "held"), fuss = el("div", "fuss"), h = el("h3");
     held.append(el("p", "name"), fuss); $(".name", held).dataset.name = "";
-    h.append(el("span", "s1", d.satz)); if (ganz) h.append(el("span", "s2", d.satz2)); fuss.append(h);
+    h.append(el("span", "s1", d.satz)); fuss.append(h);
     if (d.wahl) {
       var w = el("div", "wahl"); w.setAttribute("role", "group"); w.setAttribute("aria-label", d.wahl[0]);
       d.wahl.slice(1).forEach(function (o, i) {
         var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option);
-        b.addEventListener("click", function (e) { e.stopPropagation(); halt(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); spaeterBauen(); }); w.append(b);
+        b.addEventListener("click", function (e) { e.stopPropagation(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); spaeterBauen(); }); w.append(b);
       }); fuss.append(w);
     }
     var k = el("button", "cta", d.knopf); k.type = "button"; k.dataset.hin = ""; fuss.append(k); held.append(el("p", "geste", d.tipp)); spur.append(held); a.append(spur);
@@ -41,11 +41,33 @@
       if (d.termin) { var t = el("section", "termin ziel2"), o = el("div"); t.append(el("h4", "", d.termin), o); kalender(o, d.zeiten); m.append(t); }
       a.append(m, el("p", "hinweis", "Beispiel von Seitenfalter. Preise und Zeiten sind erfunden."));
     }
-    held.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.pressure > 0) SZ.zeiger(e); });
-    held.addEventListener("pointerdown", function (e) { halt(); SZ.zeiger(e); held.classList.add("benutzt"); });
-    held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); });
+    streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); });
     return a;
   }
+  /* Streichen bewegt das Motiv. Dreht derselbe Finger nach oben oder unten ab, scrollt die Seite weiter.
+     Beginnt die Geste senkrecht, scrollt der Browser selbst und das Motiv reagiert trotzdem mit. */
+  var schwung = 0;
+  function streichen(held) {
+    var f = null;
+    function rollen(y) { (voll.open ? vollInhalt : window).scrollBy({ top: y, behavior: "instant" }); }
+    held.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { held.classList.add("benutzt"); SZ.zeiger(e); } });
+    held.addEventListener("pointercancel", function () { if (f) f.nativ = true; });
+    held.addEventListener("touchstart", function (e) { cancelAnimationFrame(schwung); var t = e.touches[0]; f = e.touches.length > 1 ? null : { x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY, ax: t.clientX, ay: t.clientY, quer: null, rollt: false, v: 0, t: e.timeStamp, nativ: false }; }, { passive: true });
+    held.addEventListener("touchmove", function (e) {
+      if (!f || e.touches.length > 1) return; var t = e.touches[0], x = t.clientX, y = t.clientY, dy = y - f.y, zeit = Math.max(4, e.timeStamp - f.t);
+      held.classList.add("benutzt"); SZ.zeiger(t);
+      if (f.quer === null && Math.hypot(x - f.x0, y - f.y0) > 8) f.quer = Math.abs(x - f.x0) > Math.abs(y - f.y0);
+      if (f.quer && !f.nativ) {
+        if (!f.rollt) { if (Math.abs(y - f.ay) > 16 && Math.abs(y - f.ay) > Math.abs(x - f.ax) * 1.1) f.rollt = true; else if (Math.abs(x - f.ax) > 28) { f.ax = x; f.ay = y; } }
+        if (f.rollt) { rollen(-dy); f.v = f.v * .6 - dy / zeit * .4; }
+      }
+      f.x = x; f.y = y; f.t = e.timeStamp;
+    }, { passive: true });
+    held.addEventListener("touchend", function (e) {
+      if (f && f.rollt && !f.nativ && !ruhig && e.timeStamp - f.t < 90 && Math.abs(f.v) > .08) { var v = f.v, alt = performance.now(); schwung = requestAnimationFrame(function aus(n) { var d = Math.min(40, n - alt); alt = n; rollen(v * d); v *= Math.exp(-d / 325); if (Math.abs(v) > .02) schwung = requestAnimationFrame(aus); }); } f = null;
+    }, { passive: true });
+  }
+
   var korb = 0, anzahl = 0;
   function plus(p, z) {
     var b = el("button", "plus", "+"); b.type = "button"; b.setAttribute("aria-label", z[0] + " dazu"); p.append(b);
@@ -80,7 +102,7 @@
   function szeneName(wurzel) { var n = $("[data-name]", wurzel), h = n && n.closest(".held"); if (!n) return; var u = (n.offsetTop + n.offsetHeight) / h.clientHeight; h.style.setProperty("--u", u.toFixed(3)); SZ.name(anzeigeName(), u); }
   function szeneStart(wurzel) {
     var h = $(".held", wurzel), ok = SZ.start(wahl.branche, h, anzeigeName()); h.classList.toggle("ohne", !ok); if (!ok) { h.style.setProperty("--bild", "url(" + new URL("assets/img/standbild/" + wahl.branche + ".webp", document.baseURI).href + ")"); return; }
-    if (wahl.option) SZ.wahl(wahl.option); szeneName(wurzel);
+    if (wahl.option) SZ.still(wahl.option); szeneName(wurzel);
   }
 
   /* ---------- Vorschau: alte Seite klappt wie zwei Flügel auf ---------- */
@@ -103,18 +125,11 @@
     $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b; x.setAttribute("aria-pressed", an); if (an) { var l = x.parentNode; l.scrollTo({ left: x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2, behavior: ruhig ? "auto" : "smooth" }); } });
     zeigen(true);
   }
-  Object.keys(B).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { halt(); waehle(k); }); $("#branchen").append(b); });
-  feld.addEventListener("input", function () { halt(); wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
-  feld.addEventListener("focus", function () { halt(); });
+  Object.keys(B).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
+  feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
+  feld.addEventListener("focus", function () { });
   $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
 
-  /* Solange niemand etwas berührt, blättert die Vorschau einmal durch alle Branchen */
-  var auto = 0, rest = Object.keys(B).length - 1, buehneDa = true;
-  function halt() { clearInterval(auto); auto = 0; }
-  if (!ruhig && SZ.kann) {
-    new IntersectionObserver(function (e) { buehneDa = e[0].isIntersecting; }, { threshold: .35 }).observe(buehne);
-    auto = setInterval(function () { if (!buehneDa || document.hidden || voll.open) return; var k = Object.keys(B); waehle(k[(k.indexOf(wahl.branche) + 1) % k.length]); if (--rest <= 0) halt(); }, 6500);
-  }
   var breite = innerWidth;
   addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); spaeterBauen(); });
   if (document.fonts) Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(function () { beschriften(buehne); szeneName(buehne); }, function () {});
@@ -123,15 +138,12 @@
 
   /* ---------- Ganze Beispiel-Website ---------- */
   function oeffnen(springen) {
-    halt(); var seite = beispiel(true); vollInhalt.replaceChildren(seite); voll.showModal(); document.documentElement.style.overflow = "hidden"; beschriften(vollInhalt); szeneStart(vollInhalt); vollInhalt.scrollTop = 0;
+    var seite = beispiel(true); vollInhalt.replaceChildren(seite); voll.showModal(); document.documentElement.style.overflow = "hidden"; beschriften(vollInhalt); szeneStart(vollInhalt); vollInhalt.scrollTop = 0;
     function hin() { ($(".ziel2", seite) || $(".ziel", seite)).scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
     $("[data-hin]", seite).addEventListener("click", hin);
     if (springen) setTimeout(hin, 250);
     if (!ruhig) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } }); }, { root: vollInhalt, rootMargin: "0px 0px -12% 0px" }); $$(".mehr section", seite).forEach(function (s) { s.classList.add("kommt"); io.observe(s); }); }
   }
-  vollInhalt.addEventListener("scroll", function () {
-    var s = $(".spur", vollInhalt), h = $(".held", vollInhalt); if (!s) return; var p = clamp(vollInhalt.scrollTop / Math.max(1, s.offsetHeight - h.offsetHeight), 0, 1); SZ.scroll(p); h.classList.toggle("zwei", p > .42); h.classList.toggle("benutzt", p > .02);
-  }, { passive: true });
   $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
   $("#schliessen").addEventListener("click", function () { voll.close(); });
   voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); var alt = $(".bsp", buehne), neu = beispiel(false); alt.replaceWith(neu); $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); }); aktualisieren(); szeneStart(neu); spaeterBauen(); });
@@ -165,8 +177,10 @@
     takt = 0; var p = ruhig ? 1 : anteil(bau), i = p < .34 ? 0 : p < .72 ? 1 : 2; bau.style.setProperty("--p", p.toFixed(4));
     schritte.forEach(function (s, n) { s.classList.toggle("an", ruhig || n === i); }); bau.classList.toggle("fertig", p > .72);
     { var q = ruhig ? 0 : anteil(probe); langMalen(q); probe.style.setProperty("--q", q.toFixed(4)); }
-    var f = falter.getBoundingClientRect(); falter.classList.toggle("fliegt", f.top < innerHeight && f.bottom > 0);
+    var f = falter.getBoundingClientRect(); if (f.top < innerHeight && f.bottom > 0) falter.style.setProperty("--f", ruhig ? .4 : (.5 - .5 * Math.cos((innerHeight - f.top) / 62)).toFixed(3));
   }
+  /* Der Falter schlägt beim Scrollen und beim Streichen, sonst sitzt er still */
+  if (!ruhig) falter.addEventListener("pointermove", function (e) { falter.style.setProperty("--f", (.5 - .5 * Math.cos(e.clientX / 26)).toFixed(3)); });
   function anstossen() { if (!takt) takt = requestAnimationFrame(scrollen); }
   addEventListener("scroll", anstossen, { passive: true }); addEventListener("resize", anstossen); scrollen();
 

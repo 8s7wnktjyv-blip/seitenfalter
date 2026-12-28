@@ -7,16 +7,16 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Texte der Hauptseite: `index.html`
 - Texte, Preise und Farben der zwölf Beispiele: `assets/js/beispiele.js`
 - „ab 39 €“ steht zusätzlich in `index.html` (Titel, Beschreibung, Einstieg)
-- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=7` hochzählen, sonst zeigen Handys noch die alte Fassung
+- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=8` hochzählen, sonst zeigen Handys noch die alte Fassung
 
 ## Aufbau
-1. Einstieg mit Live-Vorschau: Name und Branche wählen, das Beispiel klappt wie zwei Flügel auf. Solange niemand etwas berührt, blättert es einmal durch alle zwölf Branchen.
+1. Einstieg mit Live-Vorschau: Name und Branche wählen, das Beispiel klappt wie zwei Flügel auf. Von allein bewegt sich nichts, erst beim Streichen oder Tippen.
 2. Bauplan: Die Schichten des gewählten Beispiels fügen sich beim Scrollen zur fertigen Seite.
 3. Arbeitsprobe CUNUMA (eigene Marke, kein Kundenauftrag), läuft beim Scrollen im Telefon durch. Link per `cunumaLinkAktiv` einschaltbar.
 4. Preise, Fragen, Kontakt mit Falter aus dem gewählten Beispiel.
 
 ## Szenen
-`assets/js/szenen.js` zeichnet alle zwölf Motive in Echtzeit mit WebGL2, ohne fremde Bibliothek. Alle reagieren auf Finger oder Maus und im Vollbild auf das Scrollen.
+`assets/js/szenen.js` zeichnet alle zwölf Motive in Echtzeit mit WebGL2, ohne fremde Bibliothek. Sie bewegen sich nur, solange jemand darüber streicht oder tippt, laufen kurz aus und stehen dann still. Dreht der Finger nach oben oder unten ab, scrollt die Seite weiter.
 - Ohne WebGL2 erscheinen Standbilder aus `assets/img/standbild/`.
 - Bei „Bewegung reduzieren“ zeigt die Seite Standbilder und normale Abschnitte.
 - Auf langsamen Geräten sinkt die Auflösung automatisch, außerhalb des Bildschirms pausiert die Szene.

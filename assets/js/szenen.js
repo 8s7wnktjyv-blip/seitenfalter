@@ -324,7 +324,7 @@ window.Szenen = (function () {
         var mx = (st.x - .5) * w, my = (.5 - st.y) * h; if (st.ruhe) { mx = sin(st.t * .7) * w * .34; my = -1 + cos(st.t * .9) * 1.6; } st.wx = mx; st.wy = my;
         if (welle) { welle.t += dt * 9; if (welle.t > 16) welle = null; }
         var d = feld.map(function (q) {
-          var e = Math.hypot(q.x - mx, q.y - my), nah = Math.exp(-e * e * .75);
+          var e = Math.hypot(q.x - mx, q.y - my), nah = Math.exp(-e * e * .75) * st.da;
           if (welle && Math.abs(Math.hypot(q.x - welle.x, q.y - welle.y) - welle.t) < .6 && !q.lauf) { q.k += PI; q.lauf = 1; if (welle.kipp) q.s = 1 - q.s; }
           if (!welle) q.lauf = 0;
           var zu = q.k + (st.p > (q.x / s + .5) * .5 + (.5 - q.y / r) * .4 + .05 ? PI : 0); q.dV += ((zu - q.d) * 60 - q.dV * 10) * dt; q.d += q.dV * dt; q.hebe += ((nah * .55) - q.hebe) * (1 - Math.exp(-9 * dt));
@@ -375,7 +375,7 @@ window.Szenen = (function () {
       return prog("in vec2 a;uniform mat4 vp,M;out vec2 uv;out vec3 N,P;void main(){float w=a.x*6.2831853;float r=mix(1.275,1.60,a.y);float z=.152;vec4 q=M*vec4(cos(w)*r,z,sin(w)*r,1);P=q.xyz;N=mat3(M)*vec3(0,1,0);uv=vec2(a.x,a.y);gl_Position=vp*q;}",
         "in vec2 uv;in vec3 N,P;uniform sampler2D tx;uniform vec3 f;out vec4 A;void main(){float a=texture(tx,vec2(uv.x*2.,1.-uv.y)).a;if(a<.02)discard;A=vec4(f*(.80+.20*smoothstep(-1.,1.,P.y))*a,a);}");
     }), ring = einmal("ring", function () { var v = [], i; for (i = 0; i <= 160; i++) v.push(i / 160, 0, i / 160, 1); var o = gl.createVertexArray(); gl.bindVertexArray(o); puffer(new Float32Array(v)); attr(pd, "a", 2, 2, 0); return o; });
-    var t = gl.createTexture(), alt = "", z = { v: 9, w: 0, neig: 0 }, f = F[0].slice(), fi = 0;
+    var t = gl.createTexture(), alt = "", z = { v: 0, w: .5, neig: 0 }, f = F[0].slice(), fi = 0;
     function schrift(name) {
       var c = document.createElement("canvas"); c.width = 2048; c.height = 160; var x = c.getContext("2d"), s = name.toUpperCase(); x.fillStyle = "#fff"; x.textBaseline = "middle"; x.textAlign = "center"; try { x.fontStretch = "expanded"; } catch (e) {}
       var g = 132; do { x.font = "900 " + g + "px Archivo"; g -= 6; } while (x.measureText(s).width > 1500 && g > 40);
@@ -383,10 +383,10 @@ window.Szenen = (function () {
       gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     }
     return {
-      wahl: function (i) { fi = i; z.v += 5; }, tipp: function () { z.v += 7; }, ende: function () { gl.deleteTexture(t); },
+      nach: 3800, wahl: function (i) { fi = i; z.v += 3; }, tipp: function () { z.v += 7; }, ende: function () { gl.deleteTexture(t); },
       bild: function (st, dt) {
         if (alt !== st.name + st.schrift) { alt = st.name + st.schrift; schrift(st.name); }
-        if (st.aktiv) z.v += st.vx * dt * 26; z.v += ((z.v < 0 ? -.5 : .5) - z.v) * (1 - Math.exp(-.55 * dt)); z.v += st.dp * 30; z.w += clamp(z.v, -16, 16) * dt; folge(z, "neig", (st.x - .5) * .5, 4, dt);
+        if (st.aktiv) z.v += st.vx * dt * 26; z.v *= Math.exp(-1.1 * dt); z.v += st.dp * 30; z.w += clamp(z.v, -16, 16) * dt; folge(z, "neig", (st.x - .5) * .5, 4, dt);
         for (var c = 0; c < 3; c++) folge(f, c, F[fi][c], 5, dt);
         var an = 1 - Math.pow(1 - clamp(st.alter / 1.1, 0, 1), 3), M = kette(lage((1 - an) * 5, 0, 0), dreh(1, -.42 + z.neig + st.p * 1.1), dreh(0, PI / 2), dreh(1, z.w)), sp = [], ni = [];
         for (var i = 0; i < SP; i++) { var seite = i % 2 ? 1 : -1, w = i / SP * PI * 2, w0 = w + (i % 4 < 2 ? 1 : -1) * .95, a = [cos(w0) * .185, seite * .25, sin(w0) * .185], b = [cos(w) * 1.16, seite * .03, sin(w) * 1.16], d = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], l = Math.hypot(d[0], d[1], d[2]), y = [d[0] / l, d[1] / l, d[2] / l], x = norm(kreuz(y, [0, 1, .01])), q = kreuz(x, y);
@@ -425,17 +425,17 @@ window.Szenen = (function () {
         "k*=.86+.20*dot(n,L)/L.z;k+=.20*pow(max(dot(n,normalize(L+vec3(0,0,1))),0.),70.);k*=1.-.62*smoothstep(.80,1.02,length(p-vec2(.14,-.16)*.6)*.93+.03);float b=smoothstep(.06,.0,abs(r-.965))*.18;k+=b*f1*vn(p*30.);k*=.96+.08*vn(p*90.);o=mix(o,vec4(k,1),a3);}\n" +
         "A=vec4(o.rgb*o.a,o.a);}");
     });
-    var G = 128, V = paar(G, G), P = paar(G, G), Q = paar(G, G), D = paar(512, 512), px = 0, py = 0, da = false, ruhe = 0, w = 0;
+    var G = 128, V = paar(G, G), P = paar(G, G), Q = paar(G, G), D = paar(512, 512), px = 0, py = 0, da = false, giess = 0;
     function lauf(p, z, setz) { gl.useProgram(p); gl.uniform2f(p.u.px, 1 / G, 1 / G); setz(p.u); flaeche(p, z.b); z.tausch(); }
     return {
-      braucht: true, wahl: function (i) { fi = i; ruhe = 3.2; }, ende: function () { [V, P, Q, D].forEach(weg); },
+      braucht: true, wahl: function (i) { fi = i; giess = 1; }, tipp: function () { giess = 1; }, ende: function () { [V, P, Q, D].forEach(weg); },
       bild: function (st, dt) {
         gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST);
         var b = st.breit, R = (b ? Math.min(st.h * .315, st.w * .19) : Math.min(st.w * .305, st.h * .215)) * (1 + st.p * .9), cx = st.w * (b ? .70 : .54), cy = st.h * (b ? .47 : .52), x = ((st.x * st.w - cx) / R) * .48 + .5, y = (((1 - st.y) * st.h - cy) / R) * .48 + .5;
         if (!da) { px = x; py = y; da = true; }
-        var sx = (x - px) / dt, sy = (y - py) / dt; px = x; py = y;
-        if (st.ruhe) sx = sy = 0; ruhe = st.aktiv ? 0 : ruhe + dt;
-        var zeig = st.alter < 1.9 ? clamp((st.alter - .25) / 1.5, 0, 1) : 1, m = st.alter < 1.9 ? 1 : ruhe > 3 ? 1 - Math.exp(-1.5 * dt) : 0;
+        giess = Math.max(0, giess - dt); var sx = (x - px) / Math.max(dt, .004), sy = (y - py) / Math.max(dt, .004); px = x; py = y;
+        
+        var zeig = st.alter < 1.9 ? clamp((st.alter - .25) / 1.5, 0, 1) : 1, m = st.alter < 1.9 ? 1 : giess > 0 ? 1 - Math.exp(-5 * dt) : 0;
         if (Math.hypot(sx, sy) > .02 && st.aktiv) lauf(stoss, V, function (u) { tex(stoss, "d", V.a.t, 0); gl.uniform2f(u.p, x, y); gl.uniform2f(u.s, clamp(sx * .55, -3, 3), clamp(sy * .55, -3, 3)); gl.uniform1f(u.r, .0045); });
         if (st.dp) lauf(stoss, V, function (u) { tex(stoss, "d", V.a.t, 0); gl.uniform2f(u.p, .7, .5); gl.uniform2f(u.s, 0, clamp(st.dp * 40, -2, 2)); gl.uniform1f(u.r, .01); });
         lauf(adv, V, function (u) { tex(adv, "v", V.a.t, 0); tex(adv, "d", V.a.t, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.k, Math.exp(-.9 * dt)); });
@@ -477,7 +477,7 @@ window.Szenen = (function () {
     return {
       wahl: function (i) { fi = i; z.hupfV = 2.4; }, tipp: function () { z.hupfV = 3; z.freu = 1; },
       bild: function (st, dt) {
-        var zx = st.ruhe ? sin(st.t * .7) * .6 : (st.x - (st.breit ? .71 : .5)) * 1.8, zy = st.ruhe ? sin(st.t * .5) * .25 : (st.y - .5) * 1.2;
+        var zx = st.ruhe ? sin(st.t * .7) * .6 : st.zuletzt ? (st.x - (st.breit ? .71 : .5)) * 1.8 : -.12, zy = st.ruhe ? sin(st.t * .5) * .25 : (st.y - .5) * 1.2;
         folge(z, "x", clamp(zx, -.75, .75), 5, dt); folge(z, "y", clamp(zy, -.4, .45), 5, dt); feder(z, "r", clamp(st.vx * -.05, -.25, .25) + sin(st.t * .9) * .05, 60, 7, dt); feder(z, "hupf", 0, 90, 8, dt);
         feder(z, "ol", z.x * .35 + z.hupf * 1.6 + z.wx * .8, 45, 4.5, dt); feder(z, "or", z.x * .35 - z.hupf * 1.6 + z.wx * .8, 45, 4.5, dt); folge(z, "wx", clamp(st.vx * .5, -1.3, 1.3), 6, dt); folge(z, "wy", clamp(-st.vy * .4, -1, 1), 6, dt); z.freu = Math.max(0, (z.freu || 0) - dt * .7);
         for (var c = 0; c < 3; c++) folge(f, c, F[fi][c], 4, dt);
@@ -517,7 +517,7 @@ window.Szenen = (function () {
         "if(!deckel){c=mix(c,c*.72,fr*.5)+env(reflect(d,n))*(.10+.95*fr);c+=vec3(.95,.86,.76)*smoothstep(.72,1.,1.-abs(dot(n,-d)))*.22;}\n" +
         "float ra=smoothstep(.030,.0,abs(length(q.xz)-.475))*step(1.0,q.y);c+=vec3(1.,.93,.84)*ra*.5;c=c/(1.+c*.12);A=vec4(max(c,0.),1);}");
     });
-    var t = gl.createTexture(), alt = "", tc = document.createElement("canvas"), z = { x: 0, y: 0, voll: -.32 };
+    var t = gl.createTexture(), alt = "", tc = document.createElement("canvas"), z = { x: 0, y: 0, voll: .22 };
     function text(st) {
       var s = Math.min(st.dpr, 2); tc.width = st.w * s; tc.height = st.h * s; var x = tc.getContext("2d"); x.scale(s, s); var el = st.el && st.el.querySelector("[data-name]"); if (!el) return;
       var c = getComputedStyle(el), a = cv.getBoundingClientRect(), k = a.width / st.w || 1; x.fillStyle = c.color; x.font = c.fontWeight + " " + c.fontSize + " " + c.fontFamily; x.textBaseline = "alphabetic";
@@ -586,11 +586,11 @@ window.Szenen = (function () {
     }
     var Z = [{ n: 22, w: 0 }, { n: 13, an: 0, phi: .62 }, { n: 10, an: 0, phi: 2.45 }, { n: 16, an: 1, phi: 2.02 }, { n: 9, an: 0, phi: -.72 }, { n: 12, an: 0, phi: -1.72 }];
     var m = einmal("getriebe", function () { var bo = drehteil([[.001, .30], [.10, .30], [.12, .28], [.12, -.3]], 24); return { r: Z.map(function (q) { return rad(q.n, .15, .13); }), b: netz(bo[0], bo[1]) }; });
-    var pos = [[0, 0]], z = { v: 2.5, w: 0, x: 0, y: 0 }; Z.forEach(function (q, i) { if (i) { var d = MO * (Z[q.an].n + q.n) / 2 + .012; pos[i] = [pos[q.an][0] + cos(q.phi) * d, pos[q.an][1] + sin(q.phi) * d]; } });
+    var pos = [[0, 0]], z = { v: 0, w: 0, x: 0, y: 0 }; Z.forEach(function (q, i) { if (i) { var d = MO * (Z[q.an].n + q.n) / 2 + .012; pos[i] = [pos[q.an][0] + cos(q.phi) * d, pos[q.an][1] + sin(q.phi) * d]; } });
     return {
-      tipp: function () { z.v += 7; }, wahl: function () {},
+      nach: 3400, tipp: function () { z.v += 7; }, wahl: function () {},
       bild: function (st, dt) {
-        if (st.aktiv) z.v += st.vx * dt * 16; z.v += ((z.v < 0 ? -.55 : .55) - z.v) * (1 - Math.exp(-.8 * dt)); z.v = clamp(z.v, -9, 9); z.w += z.v * dt + st.dp * 5; folge(z, "x", st.x - .5, 4, dt); folge(z, "y", st.y - .5, 4, dt);
+        if (st.aktiv) z.v += st.vx * dt * 16; z.v *= Math.exp(-1.2 * dt); z.v = clamp(z.v, -9, 9); z.w += z.v * dt + st.dp * 5; folge(z, "x", st.x - .5, 4, dt); folge(z, "y", st.y - .5, 4, dt);
         var W = [], G = kette(dreh(1, -.34 + z.x * .5), dreh(0, -.30 + z.y * .35)), D = [], bo = [];
         Z.forEach(function (q, i) { if (!i) W[0] = z.w; else { var o = Z[q.an]; W[i] = -(W[q.an] - q.phi) * o.n / q.n + q.phi + PI + PI / q.n; } var an = hop((st.alter - .1 - i * .13) / .75), zz = (1 - an) * 6 + st.p * [0, .9, 1.5, .4, 1.2, .7][i]; var M = kette(G, lage(pos[i][0], pos[i][1], zz)); var f = i === 1 ? [1, .80, .18, .75] : i === 5 ? [.10, .10, .11, .8] : [.50, .52, .56, -.6]; D.push({ m: m.r[i], d: [[kette(M, dreh(2, W[i])), f[0], f[1], f[2], f[3]]] }); bo.push([kette(M, dreh(0, PI / 2)), .16, .16, .18, .9]); });
         D.push({ m: m.b, d: bo }); var b = st.breit; koerper(D, { linse: linse(.62, st.asp, b ? .40 : .12, b ? 0 : .04 - Math.max(0, (st.unten || 0) - .2) * .7), von: [.1, .1, (b ? 7.4 : Math.max(7, 6.4 / st.asp)) - st.p * .6], auf: [.1, .1, 0], himmel: [.98, .95, .93], boden: [.62, .26, .17], radius: 3.4, licht: [-.5, .75, .85] });
@@ -629,7 +629,7 @@ window.Szenen = (function () {
   };
 
   /* ---------- Ablauf ---------- */
-  var akt = null, st = null, lauf = 0, vorher = 0, sicht = true, ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, guete = 1, lang = 0, io = null, tot = false;
+  var akt = null, st = null, lauf = 0, vorher = 0, sicht = true, bis = 0, guete = 1, lang = 0, io = null, tot = false;
   if (gl) { leer = gl.createVertexArray(); cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); tot = true; stopp(); cv.remove(); }); }
   function mass() {
     if (!st) return; var b = cv.clientWidth, h = cv.clientHeight; if (!b || !h) return; var d = Math.min(window.devicePixelRatio || 1, 2) * guete;
@@ -638,22 +638,23 @@ window.Szenen = (function () {
   }
   function schritt(dt) {
     mass(); if (!st.w) return; st.t += dt; st.alter += dt;
-    st.aktiv = performance.now() - st.zuletzt < 160; st.ruhe = performance.now() - st.zuletzt > 2600 || !st.zuletzt; if (st.ruhe && ruhig) st.ruhe = false;
+    st.aktiv = performance.now() - st.zuletzt < 160; st.ruhe = false; folge(st, "da", st.zuletzt && performance.now() - st.zuletzt < 350 ? 1 : 0, 9, dt);
     if (!st.aktiv) { st.vx *= Math.exp(-9 * dt); st.vy *= Math.exp(-9 * dt); if (Math.abs(st.vx) < 1e-3) st.vx = 0; if (Math.abs(st.vy) < 1e-3) st.vy = 0; }
     st.dp = st.pz - st.p; st.p += st.dp * (1 - Math.exp(-12 * dt)); st.dp *= (1 - Math.exp(-12 * dt));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); akt.bild(st, dt);
   }
   function runde(jetzt) {
-    lauf = 0; if (!akt || !sicht || document.hidden) return; var dt = Math.min(.05, (jetzt - vorher) / 1000 || .016);
+    lauf = 0; if (!akt || !sicht || document.hidden) return; var dt = Math.min(.05, (jetzt - vorher) / 1000 || .016), rest = clamp((bis - performance.now()) / 700, 0, 1);
     /* Zu langsames Gerät: Auflösung senken statt ruckeln */
     if (jetzt - vorher > 26 && jetzt - vorher < 200) { if (++lang > 24 && guete > .72) { guete *= .82; lang = 0; } } else lang = Math.max(0, lang - .25);
-    vorher = jetzt; schritt(dt); if (!ruhig || st.alter < 4 || st.aktiv) lauf = requestAnimationFrame(runde);
+    vorher = jetzt; schritt(Math.max(.0001, dt * rest)); if (rest > .01) lauf = requestAnimationFrame(runde); /* läuft weich aus und steht dann still */
   }
   function los() { if (!lauf && akt && sicht && !document.hidden) { vorher = performance.now(); lauf = requestAnimationFrame(runde); } }
+  function wecken() { bis = performance.now() + (akt && akt.nach || 1900); los(); }
   function stopp() { if (lauf) cancelAnimationFrame(lauf); lauf = 0; if (akt && akt.ende) akt.ende(); akt = null; if (io) io.disconnect(); }
   function zeiger(e) {
     if (!st) return; var r = cv.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, n = performance.now(), dt = Math.max(.008, (n - st.zuletzt) / 1000);
-    if (n - st.zuletzt < 200) { st.vx = mix(st.vx, clamp((x - st.x) / dt, -8, 8), .4); st.vy = mix(st.vy, clamp((y - st.y) / dt, -8, 8), .4); } st.x = x; st.y = y; st.zuletzt = n; los();
+    if (n - st.zuletzt < 200) { st.vx = mix(st.vx, clamp((x - st.x) / dt, -8, 8), .4); st.vy = mix(st.vy, clamp((y - st.y) / dt, -8, 8), .4); } st.x = x; st.y = y; st.zuletzt = n; wecken();
   }
   document.addEventListener("visibilitychange", los); addEventListener("resize", los);
   return {
@@ -663,11 +664,12 @@ window.Szenen = (function () {
       stopp(); if (!gl || tot || !S[name]) return false; ort.prepend(cv);
       try { akt = S[name](); if (akt.braucht && !half) { akt = null; cv.remove(); return false; } } catch (e) { console.error(e); akt = null; cv.remove(); return false; }
       st = { t: 10, alter: 0, x: .5, y: .5, vx: 0, vy: 0, p: 0, pz: 0, dp: 0, zuletzt: 0, name: betrieb, el: ort, schrift: 0, w: 0, h: 0 }; sicht = true;
-      if (ruhig) st.alter = 3.5;
+      /* Das Motiv steht sofort fertig da. Bewegung gibt es erst beim Berühren. */
+      st.da = 0; bis = 0; st.alter = 1.85; schritt(.0001); st.t += 6; st.alter = 6; schritt(.02); schritt(.02);
       io = new IntersectionObserver(function (e) { sicht = e[e.length - 1].isIntersecting; los(); }); io.observe(cv); los(); return true;
     },
-    zeiger: zeiger, tipp: function (e) { if (akt) { zeiger(e); if (akt.tipp) akt.tipp(st); los(); } },
-    name: function (n, unten) { if (st) { st.name = n; st.unten = unten || 0; st.schrift++; los(); } }, wahl: function (i) { if (akt && akt.wahl) { akt.wahl(i); if (ruhig) st.alter = Math.min(st.alter, 2); los(); } }, scroll: function (p) { if (st) { st.pz = p; los(); } },
+    zeiger: zeiger, tipp: function (e) { if (akt) { zeiger(e); if (akt.tipp) akt.tipp(st); wecken(); } },
+    name: function (n, unten) { if (st) { st.name = n; st.unten = unten || 0; st.schrift++; los(); } }, wahl: function (i) { if (akt && akt.wahl) { akt.wahl(i); wecken(); } }, still: function (i) { if (akt && akt.wahl) { akt.wahl(i); for (var k = 0; k < 30; k++) schritt(.05); } },
     /* Standbild als 2D-Leinwand, für Klappflügel und Bauplan */
     foto: function () { if (!akt || !st.w) return null; schritt(.0001); var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; },
     _vor: function (s) { for (var i = 0; i < s * 30; i++) schritt(1 / 30); }, _st: function () { return st; }
