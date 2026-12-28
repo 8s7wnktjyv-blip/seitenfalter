@@ -655,7 +655,7 @@ window.Szenen = (function () {
     function fertig() { if (richt && ziel === 1) { vorn = 1 - vorn; if (api.fertig) api.fertig(); } richt = 0; k = ziel = 0; }
     function deck(q, asp) { return q > asp ? [asp / q, 1] : [1, q / asp]; }
     return {
-      nach: 2600, ende: function () { tot2 = true; t.forEach(function (x) { gl.deleteTexture(x); }); },
+      nach: 2600, unruhig: function () { return richt && !halten; }, ende: function () { tot2 = true; t.forEach(function (x) { gl.deleteTexture(x); }); },
       /* weg: Anteil der Breite, nach links negativ. hoehe: wo der Finger anfasst. */
       zieh: function (weg, hoehe) {
         if (!da[0] || !da[1]) return; if (!halten) { fertig(); halten = true; neig = clamp((hoehe - .5) * .5, -.24, .24); if (Math.abs(neig) < .06) neig = .06; }
@@ -690,7 +690,7 @@ window.Szenen = (function () {
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); akt.bild(st, dt);
   }
   function runde(jetzt) {
-    lauf = 0; if (!akt || !sicht || document.hidden) return; var dt = Math.min(.05, (jetzt - vorher) / 1000 || .016), rest = clamp((bis - performance.now()) / 700, 0, 1);
+    lauf = 0; if (!akt || !sicht || document.hidden) return; if (akt.unruhig && akt.unruhig()) bis = Math.max(bis, performance.now() + 900); var dt = Math.min(.05, (jetzt - vorher) / 1000 || .016), rest = clamp((bis - performance.now()) / 700, 0, 1);
     /* Zu langsames Gerät: Auflösung senken statt ruckeln */
     if (jetzt - vorher > 26 && jetzt - vorher < 200) { if (++lang > 24 && guete > .72) { guete *= .82; lang = 0; } } else lang = Math.max(0, lang - .25);
     vorher = jetzt; schritt(Math.max(.0001, dt * rest)); if (rest > .01) lauf = requestAnimationFrame(runde); /* läuft weich aus und steht dann still */

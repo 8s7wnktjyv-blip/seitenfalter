@@ -26,12 +26,12 @@
       var w = el("div", "wahl"); w.setAttribute("role", "group"); w.setAttribute("aria-label", d.wahl[0]);
       d.wahl.slice(1).forEach(function (o, i) { var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option); b.addEventListener("click", function (e) { e.stopPropagation(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); }); w.append(b); }); fuss.append(w);
     }
-    held.append(fuss, el("p", "geste", d.tipp)); streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) SZ.tipp(e); }); return held;
+    held.append(fuss, el("p", "geste", d.tipp)); streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) { held.classList.add("benutzt"); SZ.tipp(e); } }); return held;
   }
   function beispiel(ganz) {
     var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), held = el("div", "held fotoheld" + (d.hell ? " hell" : "")), fuss = el("div", "fuss"), n = el("p", "name"), k = el("button", "cta", d.knopf);
     held.dataset.szene = "foto"; n.dataset.name = ""; k.type = "button"; k.dataset.hin = ""; fuss.append(el("h3", "", d.satz), k); held.append(n, fuss, el("p", "geste", d.fototipp)); a.append(held);
-    streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) SZ.tipp(e); });
+    streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) { held.classList.add("benutzt"); SZ.tipp(e); } });
     if (ganz) {
       var kopf = el("div", "seitenkopf"), kn = el("span", ""), kb = el("button", "", d.termin || "Karte"); kn.textContent = anzeigeName(); kb.type = "button"; kb.dataset.hin = ""; kopf.append(kn, kb); a.prepend(kopf);
       var ueber = el("section", "ueber"); ueber.append(foto(d.fotos[2], 1000), el("p", "", d.ueber)); a.append(ueber);
