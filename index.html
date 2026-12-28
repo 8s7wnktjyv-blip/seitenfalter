@@ -3,169 +3,374 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seitenfalter: Websites für kleine Betriebe ab 39 € im Monat</title>
-<meta name="description" content="Tipp deinen Betriebsnamen ein und sieh sofort, wie deine Website aussehen kann. Fertig gebaut ab 39 € im Monat oder einmalig. Der erste Entwurf ist kostenlos.">
-<!-- Bis Anschrift und Kontakt im Impressum stehen, soll Google die Seite nicht aufnehmen. Danach diese Zeile löschen. -->
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#cfe0ea">
+<title>Seitenfalter – Deine Website. Ein Auftritt. Ab 39 € im Monat.</title>
+<meta name="description" content="Seitenfalter baut Websites für kleine Betriebe: Kosmetik, Fußpflege, Friseure, Imbisse und Hundesalons. Fertig gebaut ab 39 € im Monat oder einmalig. Erster Entwurf kostenlos.">
 <meta property="og:type" content="website">
-<meta property="og:locale" content="de_DE">
-<meta property="og:url" content="https://8s7wnktjyv-blip.github.io/seitenfalter/">
-<meta property="og:title" content="So sieht dein Betrieb online aus.">
-<meta property="og:description" content="Tipp deinen Namen ein und schau zu. Websites für kleine Betriebe ab 39 € im Monat.">
-<meta property="og:image" content="https://8s7wnktjyv-blip.github.io/seitenfalter/assets/img/vorschau.jpg">
+<meta property="og:title" content="Seitenfalter – Deine Website. Ein Auftritt.">
+<meta property="og:description" content="Fertig gebaut für kleine Betriebe. Ab 39 € im Monat. Teste es mit deinem Namen.">
+<meta property="og:image" content="assets/img/og.svg">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/app-icon.png">
-<link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/friseur.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="apple-touch-icon" href="assets/img/app-icon.svg">
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body data-branche="friseur">
-
-<header class="kopf">
-  <a class="marke" href="#start" aria-label="Seitenfalter, zum Anfang">
-    <svg viewBox="40 20 320 250" aria-hidden="true"><path d="M200 78C186 52 162 38 138 40M200 78C214 52 238 38 262 40M196 92L74 66Q52 62 52 86L58 196Q59 220 82 216L196 192M204 92L326 66Q348 62 348 86L342 196Q341 220 318 216L204 192M200 84L200 226M200 208C162 246 106 254 84 232M200 208C238 246 294 254 316 232"/></svg>
-    Seitenfalter
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="topbar" id="topbar">
+  <a class="brand" href="#start" aria-label="Seitenfalter – zum Anfang">
+    <svg class="brand-logo" viewBox="0 0 400 300" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" d="M200 78 C186 52 162 38 138 40 M200 78 C214 52 238 38 262 40 M196 92 L74 66 Q52 62 52 86 L58 196 Q59 220 82 216 L196 192 M204 92 L326 66 Q348 62 348 86 L342 196 Q341 220 318 216 L204 192 M58 104 L194 128 M342 104 L206 128 M200 84 L200 226 M200 208 C162 246 106 254 84 232 M200 208 C238 246 294 254 316 232"/><circle cx="200" cy="76" r="13" fill="none" stroke="currentColor" stroke-width="15"/></svg>
+    <span>SEITENFALTER</span>
   </a>
-  <nav aria-label="Hauptnavigation">
-    <a class="nur-breit" href="#pakete">Preise</a>
-    <a class="nur-breit" href="#fragen">Fragen</a>
-    <a class="knopf klein" href="#kontakt">Entwurf anfragen</a>
+  <nav class="topnav" aria-label="Hauptnavigation">
+    <a href="#generator">Live testen</a>
+    <a href="#pakete">Pakete</a>
+    <a href="#fragen">Fragen</a>
+    <a class="topnav-cta" href="#kontakt">Entwurf anfragen</a>
   </nav>
 </header>
-
 <main>
-<section class="start" id="start">
-  <div class="start-text">
-    <h1>So sieht dein Betrieb online aus.</h1>
-    <p class="unter">Tipp deinen Namen ein und schau zu.</p>
-    <form class="eingabe" id="eingabe" autocomplete="off">
-      <label for="name">Name deines Betriebs</label>
-      <input id="name" type="text" maxlength="32" spellcheck="false" enterkeyhint="done" placeholder="z. B. Salon Kante">
-      <div class="branchen" role="group" aria-label="Branche">
-        <button type="button" data-wahl="friseur" aria-pressed="true">Friseur</button>
-        <button type="button" data-wahl="kosmetik" aria-pressed="false">Kosmetik</button>
-        <button type="button" data-wahl="imbiss" aria-pressed="false">Imbiss</button>
+
+<!-- 1 · EINSTIEG: STUDIO -->
+<section class="hero" id="start" data-scene="hero" aria-label="Einstieg">
+  <div class="stage hero-stage">
+    <div class="studio" aria-hidden="true">
+      <div class="beam beam-l"></div><div class="beam beam-r"></div>
+      <div class="studio-glow"></div>
+      <div class="wings" id="wings">
+        <div class="screen screen-l"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="screen-site site-mini-kosmetik">
+            <p class="mini-name">Dein Studio</p>
+            <p class="mini-head">Eine Stunde<br><em>nur für dich.</em></p>
+            <span class="mini-btn">Termin sichern</span>
+          </div>
+          <div class="screen-shine"></div>
+        </div>
+        <div class="screen screen-r"><span class="screen-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="screen-site site-mini-friseur">
+            <p class="mini-name">Dein Salon</p>
+            <p class="mini-head">SITZT.<br>AUCH MORGEN<br>FRÜH.</p>
+            <span class="mini-btn">Termin sichern</span>
+          </div>
+          <div class="screen-shine"></div>
+        </div>
+        <div class="hinge"></div>
       </div>
-    </form>
-    <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
-  </div>
-
-  <div class="fenster">
-    <div class="leiste"><span id="adresse">salon-kante.de</span></div>
-    <div class="buehne" id="buehne" aria-live="off"></div>
-    <button type="button" class="knopf ganz" id="oeffnen">Ganze Website ansehen</button>
+      <div class="floor"></div>
+    </div>
+    <div class="hero-copy">
+      <p class="eyebrow">Seitenfalter · Entfaltet dein Geschäft.</p>
+      <h1>Deine Website.<br>Ein <span class="outline">Auftritt.</span></h1>
+      <p class="hero-sub">Fertig gebaut für kleine Betriebe. Ab 39 € im Monat.</p>
+      <p class="hero-note">zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen</p>
+      <p class="hero-place">Persönlich gebaut in Uttenreuth bei Erlangen.</p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#generator">Mit meinem Namen testen</a>
+        <a class="btn btn-line" href="#kontakt">Entwurf anfragen</a>
+      </div>
+      <p class="hero-trust">Kostenloser erster Entwurf · Du entscheidest erst, wenn du ihn gesehen hast</p>
+    </div>
+    <div class="stats" aria-label="Zahlen">
+      <div class="stat"><b>0 €</b><span>Erster Entwurf</span></div>
+      <div class="stat"><b>5 Werktage</b><span>Meist bis zum Entwurf</span></div>
+      <div class="stat"><b>39 €</b><span>Ab, pro Monat</span></div>
+      <div class="stat"><b>1</b><span>Ansprechpartner</span></div>
+    </div>
+    <p class="scroll-hint" aria-hidden="true">Scrollen<span></span></p>
   </div>
 </section>
 
-<section class="probe">
-  <div class="probe-text">
-    <h2>Und so sieht eine echte aus.</h2>
-    <p>CUNUMA ist unsere eigene Marke für Laufräder. Kein Kundenauftrag, aber eine komplette Website, die wir selbst gebaut haben und selbst pflegen.</p>
-    <p id="probeLink" hidden><a class="knopf hell" target="_blank" rel="noopener">CUNUMA ansehen</a></p>
-  </div>
-  <div class="probe-bild">
-    <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
-    <img class="handy" src="assets/img/cunuma-handy.webp" width="780" height="1688" loading="lazy" alt="Dieselbe Startseite am Handy">
-  </div>
-</section>
-
-<section class="pakete" id="pakete">
-  <div class="pakete-kopf">
-    <h2>Was es kostet.</h2>
-    <div class="umschalter" role="group" aria-label="Zahlweise">
-      <button type="button" data-modus="monatlich" aria-pressed="true">Monatlich</button>
-      <button type="button" data-modus="einmalig" aria-pressed="false">Einmalig</button>
+<!-- 2 · LIVE-GENERATOR -->
+<section class="generator" id="generator" aria-label="Live-Generator">
+  <div class="wrap">
+    <p class="eyebrow">Live-Generator</p>
+    <h2>Dein Name.<br><span class="outline">Deine Website.</span></h2>
+    <p class="lead">Tippe deinen Betriebsnamen ein und wähle deine Branche. Die Website baut sich sofort um – mit deinem Namen.</p>
+    <div class="gen-controls">
+      <label class="gen-label" for="genName">Dein Betriebsname</label>
+      <input id="genName" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="z. B. Studio Mira" aria-describedby="genHint">
+      <p class="gen-hint" id="genHint">Wird nur in deinem Browser angezeigt, nirgends gespeichert.</p>
+      <div class="gen-branches" role="group" aria-label="Branche wählen">
+        <button type="button" class="branch is-active" data-branch="kosmetik" aria-pressed="true">Kosmetik &amp; Fußpflege</button>
+        <button type="button" class="branch" data-branch="friseur" aria-pressed="false">Friseur</button>
+        <button type="button" class="branch" data-branch="imbiss" aria-pressed="false">Imbiss</button>
+      </div>
+    </div>
+    <div class="gen-frame" id="genFrame">
+      <div class="gen-bar">
+        <span class="gen-url" id="genUrl">dein-betrieb.de</span>
+        <span class="gen-tag">Beispiel, so gebaut im Premium-Paket</span>
+        <button type="button" class="gen-full" id="genFull">Vollbild öffnen</button>
+      </div>
+      <div class="gen-viewport" id="genViewport"><div class="gen-fold" id="genFold"></div></div>
+    </div>
+    <div class="gen-actions">
+      <button type="button" class="btn btn-light" id="genAsk">Genau so eine Website anfragen</button>
+      <p class="gen-summary" id="genSummary" aria-live="polite"></p>
     </div>
   </div>
-  <div class="liste" id="liste"></div>
-  <p class="bedingung" id="bedingung"></p>
 </section>
 
-<section class="fragen" id="fragen">
-  <h2>Gut zu wissen.</h2>
-  <div>
-    <details><summary>Wie lange dauert es?</summary><p>Den ersten Entwurf bekommst du meist innerhalb von 5 Werktagen. Online geht deine Website in der Regel 2 Wochen, nachdem alle Inhalte da sind.</p></details>
-    <details><summary>Wer liefert Texte und Bilder?</summary><p>Du gibst uns die wichtigsten Infos, wir schreiben die Texte. Eigene Fotos wirken am besten. Fehlen sie, nutzen wir passende lizenzierte Bilder.</p></details>
-    <details><summary>Was zählt als kleine Änderung?</summary><p>Zum Beispiel neue Öffnungszeiten, Preise, Texte oder Fotos. Im Abo sind je nach Paket 30, 60 oder 120 Minuten im Monat enthalten. Nicht genutzte Zeit verfällt. Alles darüber kostet 60 € pro Stunde zzgl. USt., und wir fangen erst nach deiner Freigabe an.</p></details>
-    <details><summary>Gehört mir die Domain?</summary><p>Ja. Eine neue Domain registrieren wir auf deinen Namen. Sie gehört dir auch nach der Kündigung. Eine vorhandene Domain kannst du behalten.</p></details>
-    <details><summary>Was passiert, wenn ich kündige?</summary><p>Die Website geht zum Vertragsende offline. Du kannst sie vorher kaufen und behalten. Deine letzten 3 Monatsbeiträge rechnen wir auf den Kaufpreis an.</p></details>
-    <details><summary>Was kostet die Website nach dem Kauf?</summary><p>Hosting und Domain sind im ersten Jahr enthalten, danach zahlst du beides direkt beim Anbieter. Änderungen kosten nach den ersten 30 Tagen 60 € pro Stunde zzgl. USt.</p></details>
+<!-- Beispiel-Websites -->
+<template id="tpl-kosmetik">
+<article class="ex ex-kosmetik" data-example="kosmetik">
+  <header class="exk-nav"><span class="ex-name" data-name>Dein Studio</span><span>Kosmetik · Fußpflege</span></header>
+  <section class="exk-hero">
+    <p class="exk-kicker">Kosmetik &amp; Fußpflege</p>
+    <h3>Eine Stunde<br><em>nur für dich.</em></h3>
+    <p class="exk-sub">Ruhige Behandlungen, ehrliche Beratung, Termine ohne Warten.</p>
+    <button type="button" class="exk-btn" data-book>Termin sichern</button>
+    <svg class="exk-cream" viewBox="0 0 600 220" aria-hidden="true" preserveAspectRatio="none">
+      <path class="cream-path" d="M-20 170 C120 60 220 210 330 120 C440 30 520 160 620 90" fill="none"/>
+      <path class="cream-path cream-thin" d="M-20 198 C140 95 240 228 350 148 C455 70 530 188 620 122" fill="none"/>
+    </svg>
+  </section>
+  <section class="exk-sec">
+    <h4>Behandlungen</h4>
+    <ul class="exk-list">
+      <li><span>Gesichtsbehandlung</span><i>60 Min.</i><b>ab 59 €</b></li>
+      <li><span>Medizinische Fußpflege</span><i>45 Min.</i><b>ab 39 €</b></li>
+      <li><span>Maniküre &amp; Pflege</span><i>40 Min.</i><b>ab 35 €</b></li>
+      <li><span>Augenbrauen &amp; Wimpern</span><i>30 Min.</i><b>ab 25 €</b></li>
+    </ul>
+    <p class="ex-note">Beispielpreise</p>
+  </section>
+  <section class="exk-sec">
+    <h4>Dein Termin</h4>
+    <p>Wähle einen freien Termin – wir bestätigen persönlich.</p>
+    <button type="button" class="exk-btn" data-book>Termin sichern</button>
+  </section>
+  <section class="exk-sec">
+    <h4>Öffnungszeiten</h4>
+    <ul class="exk-list">
+      <li><span>Dienstag – Freitag</span><b>9 – 18 Uhr</b></li>
+      <li><span>Samstag</span><b>9 – 14 Uhr</b></li>
+      <li><span>Sonntag &amp; Montag</span><b>geschlossen</b></li>
+    </ul>
+    <p class="exk-foot"><span class="ex-name" data-name>Dein Studio</span> · Beispiel-Website von Seitenfalter</p>
+  </section>
+</article>
+</template>
+
+<template id="tpl-friseur">
+<article class="ex ex-friseur" data-example="friseur">
+  <header class="exf-nav"><span class="ex-name" data-name>Dein Salon</span><span>Friseur</span></header>
+  <section class="exf-hero">
+    <canvas class="exf-strands" aria-hidden="true"></canvas>
+    <p class="exf-kicker">Friseur</p>
+    <h3>Sitzt.<br>Auch morgen<br>früh.</h3>
+    <p class="exf-sub">Schnitte, die im Alltag funktionieren. Ohne Wartezeit, mit ehrlicher Beratung.</p>
+    <button type="button" class="exf-btn" data-book>Termin sichern</button>
+  </section>
+  <section class="exf-sec">
+    <h4>Leistungen</h4>
+    <ul class="exf-list">
+      <li><span>Schnitt &amp; Styling</span><b>ab 38 €</b></li>
+      <li><span>Balayage / Farbe</span><b>ab 85 €</b></li>
+      <li><span>Bart &amp; Konturen</span><b>ab 18 €</b></li>
+      <li><span>Kinder bis 12</span><b>ab 22 €</b></li>
+    </ul>
+    <p class="ex-note">Beispielpreise</p>
+  </section>
+  <section class="exf-sec">
+    <h4>Termin</h4>
+    <p>Online wählen, wir melden uns zur Bestätigung.</p>
+    <button type="button" class="exf-btn" data-book>Termin sichern</button>
+  </section>
+  <section class="exf-sec">
+    <h4>Öffnungszeiten</h4>
+    <ul class="exf-list">
+      <li><span>Dienstag – Freitag</span><b>9 – 19 Uhr</b></li>
+      <li><span>Samstag</span><b>9 – 15 Uhr</b></li>
+      <li><span>Sonntag &amp; Montag</span><b>geschlossen</b></li>
+    </ul>
+    <p class="exf-foot"><span class="ex-name" data-name>Dein Salon</span> · Beispiel-Website von Seitenfalter</p>
+  </section>
+</article>
+</template>
+
+<template id="tpl-imbiss">
+<article class="ex ex-imbiss" data-example="imbiss">
+  <header class="exi-nav"><span class="ex-name" data-name>Dein Imbiss</span><span>Imbiss</span></header>
+  <section class="exi-hero">
+    <p class="exi-kicker">Imbiss</p>
+    <h3>Heiß. Frisch.<br>Gleich fertig.</h3>
+    <div class="burger" aria-hidden="true">
+      <span class="b-steam s1"></span><span class="b-steam s2"></span><span class="b-steam s3"></span>
+      <span class="b-layer b-bun-top"></span>
+      <span class="b-layer b-salad"></span>
+      <span class="b-layer b-cheese"></span>
+      <span class="b-layer b-patty"></span>
+      <span class="b-layer b-tomato"></span>
+      <span class="b-layer b-bun-bottom"></span>
+    </div>
+    <p class="exi-sub">Alles frisch vom Grill. Bestell vor, hol ab, iss heiß.</p>
+  </section>
+  <section class="exi-sec">
+    <h4>Speisekarte</h4>
+    <ul class="exi-list">
+      <li><span>Smash Burger</span><b>9,90 €</b></li>
+      <li><span>Currywurst &amp; Pommes</span><b>8,50 €</b></li>
+      <li><span>Döner im Fladenbrot</span><b>7,90 €</b></li>
+      <li><span>Veggie Burger</span><b>9,50 €</b></li>
+      <li><span>Pommes rot-weiß</span><b>4,20 €</b></li>
+    </ul>
+    <p class="ex-note">Beispielpreise</p>
+  </section>
+  <section class="exi-sec">
+    <h4>Öffnungszeiten</h4>
+    <ul class="exi-list">
+      <li><span>Montag – Samstag</span><b>11 – 21 Uhr</b></li>
+      <li><span>Sonntag</span><b>12 – 20 Uhr</b></li>
+    </ul>
+  </section>
+  <section class="exi-sec">
+    <h4>So findest du uns</h4>
+    <p>Mitten im Ort, Parkplätze direkt vor der Tür.</p>
+    <button type="button" class="exi-btn" data-route>Route anzeigen</button>
+    <p class="exi-foot"><span class="ex-name" data-name>Dein Imbiss</span> · Beispiel-Website von Seitenfalter</p>
+  </section>
+</article>
+</template>
+
+<!-- ARBEITSPROBE: CUNUMA -->
+<section class="work" id="arbeit" data-scene="work" aria-label="Echte Arbeitsprobe">
+  <div class="stage work-stage">
+    <div class="wrap work-copy">
+      <p class="eyebrow">Echte Arbeitsprobe</p>
+      <h2>Kein Muster.<br><span class="outline">Ein echter Shop.</span></h2>
+      <p class="lead">CUNUMA, unsere eigene Marke für Laufräder. Gebaut, gepflegt und verkauft über genau diese Website.</p>
+    </div>
+    <div class="work-screen" aria-hidden="true">
+      <div class="work-glass">
+        <img class="work-img" id="workImg" src="assets/img/cunuma-shop.svg" alt="" loading="lazy">
+        <div class="screen-shine"></div>
+      </div>
+      <div class="work-floor"></div>
+    </div>
+    <p class="work-note">CUNUMA, unsere eigene Marke für Laufräder. Kein Kundenauftrag.</p>
   </div>
 </section>
 
-<section class="kontakt" id="kontakt">
-  <h2>Der erste Entwurf kostet nichts.</h2>
-  <p>Du siehst deine Startseite und entscheidest dann. Dein Ansprechpartner ist Dominik Böhm aus Uttenreuth bei Erlangen.</p>
-  <p class="auswahl" id="auswahl" aria-live="polite"></p>
-  <div class="kontakt-knoepfe">
-    <a class="knopf hell" id="whatsapp" hidden>Per WhatsApp anfragen</a>
-    <a class="knopf hell" id="mail" hidden>Per E-Mail anfragen</a>
+<!-- 3 · PAKETE -->
+<section class="pakete light" id="pakete" aria-label="Pakete und Preise">
+  <div class="wrap">
+    <p class="eyebrow dark">Pakete</p>
+    <h2>Monatlich oder<br><span class="outline-dark">einmalig.</span></h2>
+    <div class="toggle" role="group" aria-label="Zahlweise wählen">
+      <button type="button" class="toggle-btn is-active" data-modus="monatlich" aria-pressed="true">Monatlich</button>
+      <button type="button" class="toggle-btn" data-modus="einmalig" aria-pressed="false">Einmalig</button>
+    </div>
+    <div class="tiers" id="tiers"></div>
+    <div class="pakete-notes">
+      <p><b>Abo:</b> Hosting, Domain und Pflege enthalten. 12 Monate Mindestlaufzeit, danach monatlich kündbar mit 1 Monat Frist. Kleine Änderungen: Start 30, Plus 60, Premium 120 Minuten pro Monat – nicht genutzte Zeit verfällt.</p>
+      <p><b>Einmalkauf:</b> 1 Jahr Hosting und Domain sowie 30 Tage kleine Änderungen enthalten, keine monatlichen Änderungsminuten. Danach zahlst du Hosting und Domain direkt beim Anbieter. Änderungen 60 € pro Stunde zzgl. USt., nur nach deiner Freigabe. Zahlung: 50 % bei Auftrag, 50 % vor Veröffentlichung.</p>
+      <p>Weitere Änderungen im Abo: 60 € pro Stunde zzgl. USt., nur nach deiner Freigabe. Antwort auf Anfragen in der Regel innerhalb von 2 Werktagen.</p>
+      <p class="pakete-legal">Angebot für Unternehmen, Preise zzgl. USt.</p>
+    </div>
   </div>
-  <p id="bald" hidden>Anfragen sind in Kürze möglich.</p>
+</section>
+
+<!-- 4 · FRAGEN -->
+<section class="fragen light" id="fragen" aria-label="Häufige Fragen">
+  <div class="wrap">
+    <p class="eyebrow dark">Häufige Fragen</p>
+    <h2>Klare <span class="outline-dark">Antworten.</span></h2>
+    <div class="faq-list">
+      <details><summary>Wie lange dauert es?</summary><p>Den ersten Entwurf bekommst du meist innerhalb von 5 Werktagen. Online geht deine Website in der Regel 2 Wochen, nachdem alle Inhalte da sind.</p></details>
+      <details><summary>Kostet der Entwurf etwas?</summary><p>Nein. Der erste Entwurf der Startseite ist kostenlos und unverbindlich.</p></details>
+      <details><summary>Wer liefert Texte und Bilder?</summary><p>Du gibst uns die wichtigsten Infos, wir schreiben die Texte. Eigene Fotos wirken am besten. Fehlen sie, nutzen wir passende lizenzierte Bilder.</p></details>
+      <details><summary>Kann ich meine Domain behalten?</summary><p>Ja. Eine neue Domain registrieren wir auf deinen Namen. Sie gehört dir auch nach der Kündigung.</p></details>
+      <details><summary>Was passiert nach der Kündigung?</summary><p>Die Website geht zum Vertragsende offline. Du kannst sie vorher kaufen und behalten.</p></details>
+      <details><summary>Kann ich vom Abo zum Kauf wechseln?</summary><p>Ja, jederzeit. Deine letzten 3 Monatsbeiträge rechnen wir auf den Kaufpreis an.</p></details>
+      <details><summary>Abo oder Kauf, was passt zu mir?</summary><p>Das Abo passt, wenn du dich um nichts kümmern willst. Der Kauf passt, wenn du einmal zahlen und die Website selbst verwalten möchtest.</p></details>
+      <details><summary>Welche Kosten kommen nach dem Kauf?</summary><p>Im ersten Jahr sind Hosting und Domain enthalten, dazu 30 Tage kleine Änderungen. Danach zahlst du Hosting und Domain direkt beim Anbieter. Weitere Änderungen kosten 60 € pro Stunde zzgl. USt. und laufen nur nach deiner Freigabe. Monatliche Änderungsminuten gibt es beim Kauf nicht.</p></details>
+      <details><summary>Funktioniert alles auf dem Handy?</summary><p>Ja. Jede Website wird für Handy, Tablet und Computer gebaut.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · KONTAKT -->
+<section class="kontakt" id="kontakt" data-scene="kontakt" aria-label="Kontakt">
+  <div class="stage kontakt-stage">
+    <div class="wrap kontakt-copy">
+      <p class="eyebrow">Kontakt</p>
+      <h2>Dein Entwurf<br><span class="outline">ist kostenlos.</span></h2>
+      <p class="lead">Du entscheidest erst, wenn du ihn gesehen hast.</p>
+      <p class="kontakt-person">Dein Ansprechpartner: <b>Dominik Böhm</b><br>Seitenfalter · Uttenreuth bei Erlangen</p>
+      <p class="kontakt-summary" id="kontaktSummary" aria-live="polite"></p>
+      <div class="kontakt-actions">
+        <a class="btn btn-light" id="ctaWhatsApp" href="#kontakt">Kostenlosen Entwurf anfragen</a>
+        <a class="btn btn-line" id="ctaMail" href="#kontakt">Per E-Mail anfragen</a>
+      </div>
+      <div class="edge-line" id="edgeLine" aria-hidden="true"></div>
+      <p class="kontakt-hint" id="kontaktHint" hidden></p>
+    </div>
+  </div>
 </section>
 </main>
 
-<footer>
-  <span>Seitenfalter, Dominik Böhm</span>
-  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+<footer class="footer">
+  <span><b>Seitenfalter</b> · Entfaltet dein Geschäft.</span>
+  <nav aria-label="Rechtliches">
+    <button type="button" class="footer-link" data-legal="impressum">Impressum</button>
+    <button type="button" class="footer-link" data-legal="datenschutz">Datenschutz</button>
+  </nav>
 </footer>
 
-<dialog class="voll" id="voll" aria-label="Beispiel-Website">
-  <div class="voll-leiste"><span>Beispiel mit deinem Namen</span><button type="button" class="knopf klein" id="schliessen">Schließen</button></div>
-  <div class="voll-inhalt" id="vollInhalt"></div>
-</dialog>
+<div class="fullscreen" id="fullscreen" hidden role="dialog" aria-modal="true" aria-label="Beispiel-Website im Vollbild">
+  <div class="fs-bar">
+    <span class="fs-title" id="fsTitle">Beispiel-Website</span>
+    <div class="fs-devices" role="group" aria-label="Gerät wählen">
+      <button type="button" class="fs-device is-active" data-device="handy" aria-pressed="true">Handy</button>
+      <button type="button" class="fs-device" data-device="computer" aria-pressed="false">Computer</button>
+    </div>
+    <button type="button" class="fs-close" id="fsClose">Zurück</button>
+  </div>
+  <div class="fs-body" id="fsBody"></div>
+</div>
 
-<!-- Beispiel: Friseur -->
-<template id="tpl-friseur">
-<article class="bsp fr">
-  <div class="fr-held">
-    <p class="fr-name" data-name data-fit></p>
-    <img src="assets/img/friseur.webp" width="1280" height="885" alt="">
-    <div class="fr-fuss"><h3>Sitzt. Auch morgen früh.</h3><button type="button" class="fr-knopf" data-termin>Termin sichern</button></div>
+<div class="booking" id="booking" hidden role="dialog" aria-modal="true" aria-label="Terminwahl (Beispiel)">
+  <div class="booking-card">
+    <p class="booking-kicker">Terminwahl · Beispiel</p>
+    <h3>Wann passt es dir?</h3>
+    <div class="booking-days" id="bookingDays" role="group" aria-label="Tag wählen"></div>
+    <div class="booking-times" id="bookingTimes" role="group" aria-label="Uhrzeit wählen"></div>
+    <p class="booking-result" id="bookingResult" aria-live="polite"></p>
+    <div class="booking-actions">
+      <button type="button" class="btn btn-dark" id="bookingConfirm">Termin sichern</button>
+      <button type="button" class="btn btn-ghost" id="bookingClose">Schließen</button>
+    </div>
+    <p class="booking-note">Beispielauswahl – es wird nichts gebucht und nichts gespeichert.</p>
   </div>
-  <div class="mehr fr-mehr">
-    <section><h4>Leistungen</h4><ul class="posten"><li>Schnitt und Styling<b>38 €</b></li><li>Balayage<b>ab 85 €</b></li><li>Bart und Konturen<b>18 €</b></li><li>Kinder bis 12<b>22 €</b></li></ul></section>
-    <section><h4>Offen</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 19 Uhr</b></li><li>Samstag<b>9 bis 15 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Termin</h4><div data-kalender></div></section>
+</div>
+
+<div class="legal" id="legal" hidden role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+  <div class="legal-card">
+    <button type="button" class="legal-close" id="legalClose">Schließen</button>
+    <div id="legalBody"></div>
   </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
+</div>
+
+<template id="tpl-impressum">
+  <h2 id="legalTitle">Impressum</h2>
+  <p><b>Seitenfalter</b><br>Inhaber: Dominik Böhm<br><mark>[STRASSE UND HAUSNUMMER]</mark><br>91080 Uttenreuth</p>
+  <p>Telefon / WhatsApp: <mark>[TELEFON / WHATSAPP]</mark><br>E-Mail: <mark>[E-MAIL]</mark></p>
+  <p>Umsatzsteuer-ID: <mark>[UMSATZSTEUER-ID]</mark></p>
+  <p class="legal-hint">Die markierten Platzhalter vor der Veröffentlichung durch echte Angaben ersetzen.</p>
 </template>
 
-<!-- Beispiel: Kosmetik -->
-<template id="tpl-kosmetik">
-<article class="bsp ko">
-  <div class="ko-held">
-    <img src="assets/img/kosmetik.webp" width="1600" height="1200" alt="">
-    <div class="ko-text"><p class="ko-name" data-name></p><h3>Eine Stunde nur für dich.</h3><button type="button" class="ko-knopf" data-termin>Termin wählen</button></div>
-  </div>
-  <div class="mehr ko-mehr">
-    <section><h4>Behandlungen</h4><ul class="posten"><li>Gesichtsbehandlung, 60 Min.<b>59 €</b></li><li>Fußpflege, 45 Min.<b>39 €</b></li><li>Maniküre, 40 Min.<b>35 €</b></li><li>Brauen und Wimpern, 30 Min.<b>25 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 18 Uhr</b></li><li>Samstag<b>9 bis 14 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Dein Termin</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
+<template id="tpl-datenschutz">
+  <h2 id="legalTitle">Datenschutz</h2>
+  <p><mark>Entwurf, vor Veröffentlichung prüfen</mark></p>
+  <p>Verantwortliche Stelle: Seitenfalter, Inhaber Dominik Böhm, <mark>[STRASSE UND HAUSNUMMER]</mark>, 91080 Uttenreuth, E-Mail: <mark>[E-MAIL]</mark>.</p>
+  <p><b>Diese Website:</b> Sie setzt keine Cookies, nutzt kein Tracking und keine Analyse-Dienste. Schriften und Bilder werden lokal geladen, es werden keine Inhalte von fremden Servern eingebunden.</p>
+  <p><b>Live-Generator:</b> Deine Eingaben (Betriebsname, Branche) werden nur in deinem Browser verarbeitet, nicht gespeichert und nicht an uns übertragen.</p>
+  <p><b>Server-Protokolle:</b> Beim Aufruf der Seite verarbeitet der Hosting-Anbieter technisch notwendige Zugriffsdaten (z. B. IP-Adresse, Zeitpunkt, aufgerufene Seite) zur Auslieferung und Sicherheit der Website. Anbieter: <mark>[HOSTING-ANBIETER UND SITZ]</mark>. Rechtsgrundlage ist unser berechtigtes Interesse an einem sicheren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).</p>
+  <p><b>Kontakt:</b> Wenn du uns per WhatsApp oder E-Mail schreibst, verarbeiten wir deine Angaben zur Beantwortung deiner Anfrage und zur Vertragsanbahnung (Art. 6 Abs. 1 lit. b DSGVO). Bei WhatsApp gelten zusätzlich die Datenschutzbestimmungen des Anbieters.</p>
+  <p><b>Deine Rechte:</b> Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie ein Beschwerderecht bei der zuständigen Aufsichtsbehörde: <mark>[AUFSICHTSBEHÖRDE]</mark>.</p>
+  <p class="legal-hint">Entwurf passend zur verwendeten Technik. Markierte Platzhalter ersetzen und vor der Veröffentlichung rechtlich prüfen lassen.</p>
 </template>
 
-<!-- Beispiel: Imbiss -->
-<template id="tpl-imbiss">
-<article class="bsp im">
-  <div class="im-held">
-    <div class="im-text"><p class="im-name" data-name data-fit></p><h3>Heiß, knusprig, gleich fertig.</h3></div>
-    <img src="assets/img/imbiss.webp" width="705" height="948" alt="">
-    <p class="im-offen">Heute bis 21 Uhr</p>
-  </div>
-  <div class="mehr im-mehr">
-    <section><h4>Karte</h4><ul class="posten"><li>Pommes rot-weiß<b>4,20 €</b></li><li>Currywurst mit Pommes<b>8,50 €</b></li><li>Smash Burger<b>9,90 €</b></li><li>Veggie Burger<b>9,50 €</b></li></ul></section>
-    <section><h4>Offen</h4><ul class="posten"><li>Montag bis Samstag<b>11 bis 21 Uhr</b></li><li>Sonntag<b>12 bis 20 Uhr</b></li></ul></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/app.js"></script>
 </body>
 </html>
