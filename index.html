@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Seitenfalter: Websites für kleine Betriebe ab 39 € im Monat</title>
-<meta name="description" content="Tipp deinen Betriebsnamen ein und sieh sofort, wie deine Website aussehen kann. Fertig gebaut ab 39 € im Monat oder einmalig. Der erste Entwurf ist kostenlos.">
+<title>Website für kleine Betriebe im Raum Erlangen ab 39 € | Seitenfalter</title>
+<meta name="description" content="Websites für Salons, Gastronomie, Handwerk und Läden. Tipp deinen Betriebsnamen ein und sieh sofort, wie deine Seite aussehen kann. Ab 39 € im Monat oder einmalig, erster Entwurf kostenlos.">
 <!-- Bis Anschrift und Kontakt im Impressum stehen, soll Google die Seite nicht aufnehmen. Danach diese Zeile löschen. -->
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#cfe0ea">
@@ -14,10 +14,11 @@
 <meta property="og:title" content="So sieht dein Betrieb online aus.">
 <meta property="og:description" content="Tipp deinen Namen ein und schau zu. Websites für kleine Betriebe ab 39 € im Monat.">
 <meta property="og:image" content="https://8s7wnktjyv-blip.github.io/seitenfalter/assets/img/vorschau.jpg">
+<link rel="canonical" href="https://8s7wnktjyv-blip.github.io/seitenfalter/">
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=13">
+<link rel="stylesheet" href="assets/css/style.css?v=15">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Seitenfalter","slogan":"Entfaltet dein Geschäft.","description":"Websites für kleine Betriebe, fertig gebaut ab 39 € im Monat. Erster Entwurf kostenlos.","founder":{"@type":"Person","name":"Dominik Böhm"},"areaServed":["Uttenreuth","Erlangen","Mittelfranken"],"address":{"@type":"PostalAddress","postalCode":"91080","addressLocality":"Uttenreuth","addressCountry":"DE"},"priceRange":"39–119 € pro Monat zzgl. USt.","url":"https://8s7wnktjyv-blip.github.io/seitenfalter/"}
 </script>
@@ -30,6 +31,7 @@
     Seitenfalter
   </a>
   <nav aria-label="Hauptnavigation">
+    <a class="nur-breit" href="#drin">Leistungen</a>
     <a class="nur-breit" href="#pakete">Preise</a>
     <a class="nur-breit" href="#fragen">Fragen</a>
     <a class="knopf klein" href="#kontakt">Entwurf anfragen</a>
@@ -39,27 +41,21 @@
 <main>
 <section class="start" id="start">
   <div class="start-text">
-    <h1>So sieht dein Betrieb online aus.</h1>
-    <p class="unter">Tipp deinen Namen ein. Dann fass die Website an.</p>
+    <h1 id="titel">So sieht dein Betrieb online aus.</h1>
+    <p class="unter">Websites für kleine Betriebe. Tipp deinen Namen ein und schau selbst.</p>
     <form class="eingabe" id="eingabe" autocomplete="off">
       <label for="name">Name deines Betriebs</label>
       <input id="name" type="text" maxlength="32" spellcheck="false" enterkeyhint="done" placeholder="z. B. Salon Kante">
       <div class="branchen" id="branchen" role="group" aria-label="Branche"></div>
     </form>
-    <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
-    <ul class="zahlen" aria-label="Auf einen Blick">
-      <li><b>0 €</b><span>erster Entwurf</span></li>
-      <li><b>5 Werktage</b><span>meist bis zum Entwurf</span></li>
-      <li><b>1</b><span>Ansprechpartner</span></li>
-      <li><b>Deine</b><span>Domain gehört dir</span></li>
-    </ul>
+    <p class="preis"><b>Fertig gebaut ab 39 € im Monat. Der erste Entwurf ist kostenlos.</b> Preise zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
     <p class="fehlt">Deine Branche ist nicht dabei? Kein Problem: Dein Entwurf entsteht trotzdem kostenlos, genau für deinen Betrieb.</p>
   </div>
 
   <div class="fenster">
     <div class="leiste"><span id="adresse">salon-kante.de</span><small>So gebaut im Premium-Paket</small></div>
     <div class="buehne" id="buehne" aria-live="off"></div>
-    <button type="button" class="knopf ganz" id="oeffnen">Ganze Website ansehen</button>
+    <div class="fenster-fuss"><button type="button" class="knopf" id="oeffnen">Ganze Website ansehen</button><a class="knopf rand" href="#kontakt" id="genauso">So eine anfragen</a></div>
   </div>
 </section>
 
@@ -92,21 +88,25 @@
     </div>
     <div class="probe-bild">
       <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" draggable="false" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
-      <div class="telefon" id="telefon"><p class="geste">Wisch durch die Seiten</p><div class="gehaeuse"><div class="schirm"><div class="band" id="band"><img src="assets/img/cunuma-1.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Startseite von CUNUMA am Handy"><img src="assets/img/cunuma-2.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Auswahl zwischen Road und Gravel"><img src="assets/img/cunuma-3.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Produktseite des Laufradsatzes CG50"><img src="assets/img/cunuma-4.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Seite für Gravel-Laufräder"><img src="assets/img/cunuma-5.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Felge und Nabe im Detail"></div></div></div></div>
+      <div class="telefon" id="telefon"><p class="geste">Wisch durch die Seiten</p><div class="gehaeuse"><div class="schirm"><div class="band" id="band"><img src="assets/img/cunuma-1.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Startseite von CUNUMA am Handy"><img src="assets/img/cunuma-2.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Auswahl zwischen Road und Gravel"><img src="assets/img/cunuma-3.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Produktseite des Laufradsatzes CG50"><img src="assets/img/cunuma-4.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Rennrad-Laufradsatz CR50"><img src="assets/img/cunuma-5.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Felge und Nabe im Detail"></div></div></div></div>
       <div class="punkte" id="punkte" role="group" aria-label="Seiten von CUNUMA"></div>
     </div>
   </div>
 </section>
 
-<section class="fuerwen">
-  <h2>Für Betriebe, die man online finden soll.</h2>
-  <p>Restaurants ohne Speisekarte im Netz. Handwerker, die man nur über Portale findet. Salons, Praxen, Cafés und Läden, deren Website von vorgestern ist. Genau dafür bauen wir: eine Seite, die auf dem Handy sofort zeigt, was du anbietest, wann du offen hast und wie man dich erreicht.</p>
-  <ul class="zielgruppen">
-    <li>Restaurants &amp; Gaststätten</li><li>Handwerk &amp; Meisterbetriebe</li><li>Friseure &amp; Kosmetik</li>
-    <li>Imbisse &amp; Cafés</li><li>Praxen &amp; Therapie</li><li>Hundesalons</li>
-    <li>Fahrradläden &amp; Werkstätten</li><li>Bäckereien &amp; Blumenläden</li><li>Autowerkstätten</li>
+<section class="drin" id="drin">
+  <div class="drin-kopf">
+    <h2>Das steckt in jeder Website.</h2>
+    <p>Egal welches Paket. Du kümmerst dich um deine Kunden, wir uns um die Seite.</p>
+  </div>
+  <ul>
+    <li><b>Fürs Handy gebaut</b><span>Angebot, Öffnungszeiten und Anfahrt sind sofort da. Ein Tipp, und dein Kunde ruft an.</span></li>
+    <li><b>Texte inklusive</b><span>Du schickst Stichworte oder eine Sprachnachricht. Wir machen daraus Texte, die nach dir klingen.</span></li>
+    <li><b>Lesbar für Google</b><span>Titel, Beschreibung und Ort sind sauber hinterlegt, damit Google versteht, was du machst und wo.</span></li>
+    <li><b>Schnell und verschlüsselt</b><span>Kurze Ladezeiten, SSL-Verschlüsselung und keine unnötigen Cookies.</span></li>
+    <li><b>Änderungen per Nachricht</b><span>Urlaub, neue Preise, neues Foto? Kurz schreiben, wir bauen es ein.</span></li>
+    <li><b>Ein Ansprechpartner</b><span>Vom ersten Entwurf bis zur letzten Änderung schreibst du mit Dominik Böhm.</span></li>
   </ul>
-  <p class="fuerwen-ort">Persönlich gebaut in Uttenreuth bei Erlangen, für Betriebe in der Region und darüber hinaus.</p>
 </section>
 
 <section class="pakete" id="pakete">
@@ -124,16 +124,16 @@
 <section class="fragen" id="fragen">
   <h2>Gut zu wissen.</h2>
   <div>
-    <details><summary>Meine Branche ist nicht dabei. Geht das auch?</summary><p>Ja. Die Beispiele zeigen nur, was möglich ist. Dein Entwurf entsteht genau für deinen Betrieb, und der erste ist kostenlos.</p></details>
+    <details><summary>Kostet der erste Entwurf wirklich nichts?</summary><p>Ja, er ist kostenlos und unverbindlich. Du bekommst einen Entwurf deiner Startseite und entscheidest erst, wenn du ihn gesehen hast. Gefällt er dir nicht, sagst du ab und zahlst nichts.</p></details>
+    <details><summary>Was muss ich dafür liefern?</summary><p>Name, Angebot, Preise und Öffnungszeiten reichen für den Anfang. Eigene Fotos wirken am besten, auch vom Handy. Fehlen sie, nutzen wir passende lizenzierte Bilder. Die Texte schreiben wir.</p></details>
     <details><summary>Wie lange dauert es?</summary><p>Den ersten Entwurf bekommst du meist innerhalb von 5 Werktagen. Online geht deine Website in der Regel 2 Wochen, nachdem alle Inhalte da sind.</p></details>
-    <details><summary>Kostet der erste Entwurf etwas?</summary><p>Nein. Der erste Entwurf deiner Startseite ist kostenlos und unverbindlich. Du entscheidest erst, wenn du ihn gesehen hast.</p></details>
-    <details><summary>Wer liefert Texte und Bilder?</summary><p>Du gibst uns die wichtigsten Infos, wir schreiben die Texte. Eigene Fotos wirken am besten. Fehlen sie, nutzen wir passende lizenzierte Bilder.</p></details>
+    <details><summary>Meine Branche ist nicht dabei. Geht das auch?</summary><p>Ja. Die Beispiele zeigen nur, was möglich ist. Dein Entwurf entsteht genau für deinen Betrieb.</p></details>
+    <details><summary>Ich habe schon eine Website. Was passiert damit?</summary><p>Deine Domain behältst du. Wir schauen, welche Inhalte und Bilder wir übernehmen können, und tauschen die alte Seite erst aus, wenn die neue fertig ist.</p></details>
+    <details><summary>Abo oder Kauf, was passt zu mir?</summary><p>Das Abo passt, wenn du dich um nichts kümmern willst. Der Kauf passt, wenn du einmal zahlen und die Website selbst verwalten möchtest. Du kannst jederzeit vom Abo zum Kauf wechseln, deine letzten 3 Monatsbeiträge rechnen wir an.</p></details>
     <details><summary>Was zählt als kleine Änderung?</summary><p>Zum Beispiel neue Öffnungszeiten, Preise, Texte oder Fotos. Im Abo sind je nach Paket 30, 60 oder 120 Minuten im Monat enthalten. Nicht genutzte Zeit verfällt. Alles darüber kostet 60 € pro Stunde zzgl. USt., und wir fangen erst nach deiner Freigabe an.</p></details>
-    <details><summary>Gehört mir die Domain?</summary><p>Ja. Eine neue Domain registrieren wir auf deinen Namen. Sie gehört dir auch nach der Kündigung. Eine vorhandene Domain kannst du behalten.</p></details>
-    <details><summary>Was passiert, wenn ich kündige?</summary><p>Die Website geht zum Vertragsende offline. Du kannst sie vorher kaufen und behalten. Deine letzten 3 Monatsbeiträge rechnen wir auf den Kaufpreis an.</p></details>
-    <details><summary>Was kostet die Website nach dem Kauf?</summary><p>Hosting und Domain sind im ersten Jahr enthalten, danach zahlst du beides direkt beim Anbieter. Änderungen kosten nach den ersten 30 Tagen 60 € pro Stunde zzgl. USt.</p></details>
-    <details><summary>Muss ich mich um Technik kümmern?</summary><p>Nein. Im Abo sind Hosting, Domain und Pflege enthalten. Neue Öffnungszeiten, Preise oder Fotos schickst du uns einfach zu, wir bauen sie ein.</p></details>
-    <details><summary>Ich habe schon eine Website. Geht das trotzdem?</summary><p>Ja. Deine Domain kannst du behalten, und wir schauen uns an, welche Inhalte und Bilder wir übernehmen können. Der erste Entwurf ist auch dann kostenlos.</p></details>
+    <details><summary>Was kommt nach dem Kauf noch dazu?</summary><p>Hosting und Domain sind im ersten Jahr enthalten, danach zahlst du beides direkt beim Anbieter. Änderungen kosten nach den ersten 30 Tagen 60 € pro Stunde zzgl. USt.</p></details>
+    <details><summary>Was passiert, wenn ich kündige?</summary><p>Die Website geht zum Vertragsende offline. Du kannst sie vorher kaufen und behalten. Die Domain gehört dir in jedem Fall, wir registrieren sie auf deinen Namen.</p></details>
+    <details><summary>Was ist mit Impressum und Datenschutz?</summary><p>Beide Seiten bauen wir ein. Du gibst uns die Angaben zu deinem Betrieb und prüfst die Texte vor dem Start. Eine Rechtsberatung können wir nicht ersetzen.</p></details>
   </div>
 </section>
 
@@ -142,29 +142,35 @@
   <div class="kontakt-text">
   <h2>Der erste Entwurf kostet nichts.</h2>
   <p>Du siehst deine Startseite und entscheidest dann. Dein Ansprechpartner ist Dominik Böhm aus Uttenreuth bei Erlangen.</p>
-  <p class="auswahl" id="auswahl" aria-live="polite"></p>
-  <div class="kontakt-knoepfe">
-    <a class="knopf hell" id="whatsapp" hidden>Per WhatsApp anfragen</a>
-    <a class="knopf hell" id="mail" hidden>Per E-Mail anfragen</a>
-  </div>
+  <form class="anfrage" id="anfrage" hidden>
+    <label>Dein Betrieb<input id="aBetrieb" type="text" maxlength="60" autocomplete="organization"></label>
+    <label>Dein Name<input id="aName" type="text" maxlength="60" autocomplete="name"></label>
+    <label><span>Was sollen wir wissen? <small>(freiwillig)</small></span><textarea id="aText" rows="3" maxlength="600" placeholder="Was du anbietest, was dir wichtig ist, ob es schon eine Website gibt"></textarea></label>
+    <p class="auswahl" id="auswahl" aria-live="polite"></p>
+    <div class="kontakt-knoepfe">
+      <a class="knopf hell" id="whatsapp" target="_blank" rel="noopener" hidden>Per WhatsApp anfragen</a>
+      <a class="knopf hell" id="mail" hidden>Per E-Mail anfragen</a>
+    </div>
+    <p class="klein">Dein WhatsApp oder Mailprogramm öffnet sich mit der fertigen Nachricht. Erst wenn du dort auf Senden tippst, kommt sie bei uns an.</p>
+  </form>
   <p id="bald" hidden>Anfragen sind in Kürze möglich.</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <span>Seitenfalter, Dominik Böhm · Entfaltet dein Geschäft.</span>
-  <nav aria-label="Rechtliches"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <span>Seitenfalter, Dominik Böhm, Uttenreuth</span>
+  <nav aria-label="Fußzeile"><a href="#drin">Leistungen</a><a href="#pakete">Preise</a><a href="#fragen">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 
 <dialog class="voll" id="voll" aria-label="Beispiel-Website">
-  <div class="voll-leiste"><span>Beispiel mit deinem Namen</span><button type="button" class="knopf klein" id="schliessen">Schließen</button></div>
+  <div class="voll-leiste"><span>Beispiel mit deinem Namen</span><div><button type="button" class="knopf klein" id="vollAnfrage">Anfragen</button><button type="button" class="knopf klein rand" id="schliessen">Schließen</button></div></div>
   <div class="voll-inhalt" id="vollInhalt"></div>
 </dialog>
 
-<script src="assets/js/config.js?v=13"></script>
-<script src="assets/js/beispiele.js?v=13"></script>
-<script src="assets/js/szenen.js?v=13"></script>
-<script src="assets/js/app.js?v=13"></script>
+<script src="assets/js/config.js?v=15"></script>
+<script src="assets/js/beispiele.js?v=15"></script>
+<script src="assets/js/szenen.js?v=15"></script>
+<script src="assets/js/app.js?v=15"></script>
 </body>
 </html>

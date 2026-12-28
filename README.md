@@ -34,3 +34,12 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - CUNUMA: eigene Bildschirmfotos
 
 Regel für Animationen: Keine hängt am Scrollen. Seitliches Streichen bewegt (`wischen()` in `app.js`), senkrechtes scrollt immer die Seite. Einstiegsfotos lassen sich umblättern und werden nie ineinander geblendet.
+
+## Persönliche Links für Briefe und QR-Codes
+
+`https://8s7wnktjyv-blip.github.io/seitenfalter/#fuer=Salon%20Luna&branche=friseur` öffnet die Seite mit Name und Branche. Kürzel der Branchen: friseur, kosmetik, imbiss, handwerk, cafe, hund, praxis, fahrrad, restaurant, baeckerei, auto, blumen.
+
+## Vor dem Start
+
+1. In `assets/js/config.js` WhatsApp oder E-Mail, Straße und Telefon eintragen. Das Anfrageformular erscheint dann von selbst.
+2. In `index.html` die Zeile mit `noindex` löschen, damit Google die Seite aufnimmt.

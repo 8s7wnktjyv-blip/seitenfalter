@@ -58,7 +58,6 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .leiste span{overflow:hidden;text-overflow:ellipsis}.leiste small{color:var(--leise);font-size:.85rem;font-weight:500}
 @media(max-width:420px){.leiste small{display:none}}
 .buehne{position:relative;height:min(580px,82svh);overflow:hidden;perspective:1500px;background:var(--tinte)}
-.ganz{width:100%;border-radius:0 0 8px 8px}
 .fluegel{position:absolute;top:0;bottom:0;width:50%;overflow:hidden;z-index:5;backface-visibility:hidden;will-change:transform}
 .fluegel .bsp{position:absolute;top:0;left:0;width:200%}
 .fluegel.l{left:0;transform-origin:0 50%}
@@ -314,7 +313,7 @@ details p{padding:0 2rem 1.4rem 0;max-width:62ch;color:var(--leise)}
 .falter{transform:rotate(-7deg)}
 @media(min-width:900px){.kontakt{grid-template-columns:7fr 4fr;align-items:center}.falter{order:2;width:min(24vw,330px)}}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:.4rem 2rem;padding:1rem var(--rand) calc(1rem + env(safe-area-inset-bottom));font-size:.95rem}
-footer nav{display:flex;gap:1.5rem}
+footer nav{display:flex;flex-wrap:wrap;gap:0 1.4rem}
 footer a{display:inline-flex;align-items:center;min-height:44px}
 
 /* Impressum, Datenschutz */
@@ -328,14 +327,36 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 /* Wer weniger Bewegung eingestellt hat, bekommt eine ruhige Seite */
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}}
 
-/* Vertrauensleiste und Zielgruppen */
-.zahlen{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.3rem}
-.zahlen li{background:rgba(255,255,255,.55);border:1px solid rgba(20,32,43,.14);border-radius:10px;padding:.7rem .9rem}
-.zahlen b{display:block;font-size:1.35rem;font-weight:780;letter-spacing:-.02em;line-height:1.1}
-.zahlen span{font-size:.9rem;color:var(--leise)}
-@media(min-width:1000px){.zahlen{grid-template-columns:repeat(4,1fr)}}
-.fuerwen{padding:clamp(4rem,9vw,7.5rem) var(--rand);background:#fff;display:grid;gap:1.4rem}
-.fuerwen p{max-width:58ch;font-size:1.15rem;color:var(--leise)}
-.zielgruppen{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem}
-.zielgruppen li{border:1.5px solid var(--linie);border-radius:99px;padding:.5rem 1rem;font-weight:620}
-.fuerwen-ort{font-weight:650;color:var(--tinte)!important}
+/* Leistungen */
+.drin{padding:clamp(4rem,9vw,7.5rem) var(--rand);display:grid;gap:2.4rem}
+.drin-kopf{display:grid;gap:1rem;align-content:start}
+.drin-kopf p{max-width:34ch;font-size:1.15rem;color:var(--leise)}
+.drin ul{list-style:none;display:grid;gap:1.7rem}
+.drin li b{display:block;font-size:1.35rem;font-weight:750;letter-spacing:-.02em;line-height:1.2;margin-bottom:.3rem}
+.drin li span{display:block;max-width:44ch;color:var(--leise)}
+@media(min-width:900px){.drin{grid-template-columns:5fr 8fr;gap:4vw}.drin ul{grid-template-columns:1fr 1fr;gap:2.6rem 3vw}}
+
+/* Knöpfe unter der Vorschau */
+.fenster-fuss{display:grid;grid-template-columns:1fr 1fr}
+.fenster-fuss .knopf{border-radius:0;min-height:58px;padding-inline:.6rem}
+.fenster-fuss .knopf:first-child{border-radius:0 0 0 8px}.fenster-fuss .knopf:last-child{border-radius:0 0 8px 0}
+.knopf.rand{background:#fff;color:var(--tinte)}.knopf.rand:hover{background:#dbe8f3}
+.voll-leiste>div{display:flex;gap:.5rem}.voll-leiste .rand{box-shadow:inset 0 0 0 2px var(--tinte)}
+@media(max-width:420px){.voll-leiste>span{display:none}.voll-leiste>div{flex:1;justify-content:space-between}.fenster-fuss .knopf{font-size:.98rem}}
+
+/* Paketinhalt */
+.paket-inhalt p{font-weight:650}
+.paket-inhalt ul{list-style:none;margin-top:.5rem;display:grid;gap:.25rem}
+.paket-inhalt li{position:relative;padding-left:1.5rem}
+.paket-inhalt li::before{content:"";position:absolute;left:.15rem;top:.42em;width:.72rem;height:.36rem;border:solid var(--blau);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.paket-preis i{display:block;max-width:15rem;margin-left:auto}
+@media(min-width:900px){.paket{align-items:start}.paket-preis i{margin-left:0}}
+
+/* Anfrage */
+.anfrage{width:100%;max-width:34rem;display:grid;gap:1rem}
+.anfrage label{display:grid;gap:.35rem;font-weight:650}.anfrage label small{font-weight:500;font-size:.95rem}
+.anfrage input,.anfrage textarea{width:100%;min-height:54px;padding:.8rem 1rem;border:0;border-radius:4px;background:#fff;color:var(--tinte);font:500 1.0625rem/1.4 Archivo,sans-serif;resize:vertical}
+.anfrage textarea::placeholder{color:#5f6c77;opacity:1}
+.kontakt-text .klein{font-size:.95rem;max-width:46ch}
+.kontakt-text .auswahl{font-size:1rem}
+.anfrage label small{display:inline}.anfrage label>span{display:block}

@@ -152,7 +152,6 @@
   }
   Object.keys(B).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
   feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
-  feld.addEventListener("focus", function () { });
   $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
 
   var breite = innerWidth;
@@ -226,7 +225,7 @@
   /* ---------- Preise ---------- */
   function preise() {
     $("#liste").replaceChildren.apply($("#liste"), CFG.pakete.map(function (p) {
-      var a = el("article", "paket"); a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"><b><small class="ab">ab </small><span></span> € <small class="mo">im Monat</small></b><i></i></p></div><p class="paket-inhalt"></p><button type="button" class="knopf"></button>';
+      var a = el("article", "paket"); a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"><b><small class="ab">ab </small><span></span> € <small class="mo">im Monat</small></b><i></i></p></div><div class="paket-inhalt"><p></p><ul></ul></div><button type="button" class="knopf"></button>';
       $("h3", a).innerHTML = p.name + (p.empfohlen ? "<small>Unsere Empfehlung</small>" : ""); var k = $("button", a); k.textContent = p.name + " anfragen";
       k.addEventListener("click", function () { wahl.paket = p.name + (wahl.modus === "monatlich" ? " monatlich" : " einmalig"); kontakt(); $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); });
       return a;
@@ -236,8 +235,8 @@
     var abo = wahl.modus === "monatlich";
     $$(".paket").forEach(function (a, i) {
       var p = CFG.pakete[i], z = $("span", $("b", a)), soll = abo ? p.monatlich : p.einmalig, ist = parseInt((z.textContent || "0").replace(/\D/g, ""), 10) || 0, t0 = performance.now() + i * 70;
-      $(".ab", a).hidden = abo || !p.einmaligAb; $(".mo", a).hidden = !abo; $("i", a).textContent = abo ? "plus " + euro(p.einrichtung) + " € Einrichtung" : "einmalig";
-      $(".paket-inhalt", a).textContent = p.inhalt + " " + (abo ? p.minuten + " Minuten Änderungen im Monat." : "30 Tage kleine Änderungen.");
+      $(".ab", a).hidden = abo || !p.einmaligAb; $(".mo", a).hidden = !abo; $("i", a).textContent = abo ? "plus " + euro(p.einrichtung) + " € Einrichtung, im ersten Jahr zusammen " + euro(p.monatlich * 12 + p.einrichtung) + " €" : "einmalig, kein Abo";
+      $(".paket-inhalt p", a).textContent = p.inhalt; $(".paket-inhalt ul", a).replaceChildren.apply($(".paket-inhalt ul", a), p.liste.concat(abo ? p.minuten + " Minuten Änderungen im Monat" : "30 Tage kleine Änderungen").map(function (t) { return el("li", "", t); }));
       if (!animiert || ruhig) { z.textContent = euro(soll); return; }
       a.lauf = (a.lauf || 0) + 1; var nr = a.lauf;
       (function zaehl(t) { if (a.lauf !== nr) return; var k = clamp((t - t0) / 650, 0, 1); k = 1 - Math.pow(1 - k, 4); z.textContent = euro(Math.round(ist + (soll - ist) * k)); if (k < 1) requestAnimationFrame(zaehl); })(performance.now());
@@ -248,13 +247,36 @@
   }
   $$("[data-modus]").forEach(function (b) { b.addEventListener("click", function () { if (wahl.modus === b.dataset.modus) return; wahl.modus = b.dataset.modus; $$("[data-modus]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); preiseSetzen(true); }); });
 
-  /* ---------- Kontakt ---------- */
+  /* ---------- Kontakt: baut aus Vorschau, Paket und Formular eine fertige Nachricht ---------- */
+  var aBetrieb = $("#aBetrieb"), aName = $("#aName"), aText = $("#aText");
   function kontakt() {
-    var teile = []; if (wahl.name.trim()) teile.push("Betrieb: " + wahl.name.trim(), "Branche: " + B[wahl.branche].titel); if (wahl.paket) teile.push("Paket: " + wahl.paket);
-    $("#auswahl").textContent = teile.join(", "); var text = encodeURIComponent(["Hallo Dominik, ich möchte einen kostenlosen Website-Entwurf."].concat(teile).join("\n")), w = $("#whatsapp"), m = $("#mail");
+    var name = wahl.name.trim(); if (!aBetrieb.dataset.eigen) aBetrieb.value = name;
+    var teile = []; if (name || wahl.gewaehlt) teile.push("Beispiel " + B[wahl.branche].titel); if (wahl.paket) teile.push("Paket " + wahl.paket);
+    $("#auswahl").textContent = teile.length ? "Schicken wir mit: " + teile.join(", ") : "";
+    var z = ["Hallo Dominik, ich möchte einen kostenlosen Website-Entwurf.", ""];
+    if (aBetrieb.value.trim()) z.push("Betrieb: " + aBetrieb.value.trim()); if (aName.value.trim()) z.push("Name: " + aName.value.trim());
+    if (name || wahl.gewaehlt) z.push("Beispiel, das mir gefällt: " + B[wahl.branche].titel); if (wahl.paket) z.push("Paket: " + wahl.paket); if (aText.value.trim()) z.push("", aText.value.trim());
+    var text = encodeURIComponent(z.join("\n")), w = $("#whatsapp"), m = $("#mail"), da = !!(CFG.whatsapp || CFG.email);
     w.hidden = !CFG.whatsapp; m.hidden = !CFG.email; if (CFG.whatsapp) w.href = "https://wa.me/" + CFG.whatsapp + "?text=" + text;
-    if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf") + "&body=" + text; $("#bald").hidden = !!(CFG.whatsapp || CFG.email);
+    if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf" + (aBetrieb.value.trim() ? " für " + aBetrieb.value.trim() : "")) + "&body=" + text;
+    $("#anfrage").hidden = !da; $("#bald").hidden = da;
   }
+  aBetrieb.addEventListener("input", function () { aBetrieb.dataset.eigen = "1"; kontakt(); }); [aName, aText].forEach(function (x) { x.addEventListener("input", kontakt); });
+  $("#anfrage").addEventListener("submit", function (e) { e.preventDefault(); });
+  function zumKontakt() { wahl.gewaehlt = true; kontakt(); $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
+  $("#genauso").addEventListener("click", function (e) { e.preventDefault(); zumKontakt(); });
+  $("#vollAnfrage").addEventListener("click", function () { voll.close(); setTimeout(zumKontakt, 60); });
+
+  /* Lange Namen in der Überschrift: Schrift kleiner statt Wort zerreißen */
+  function titel() { var t = $("#titel"), g; t.style.fontSize = ""; t.style.overflowWrap = "normal"; g = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth && g > 24) t.style.fontSize = (g -= 2) + "px"; if (g <= 24) t.style.overflowWrap = "anywhere"; }
+  addEventListener("resize", titel); if (document.fonts) document.fonts.ready.then(titel);
+  /* Persönlicher Link für Briefe und QR-Codes: .../seitenfalter/#fuer=Salon%20Luna&branche=friseur
+     Alles hinter # bleibt im Browser und wird nicht an den Server geschickt. */
+  (function () {
+    var q = new URLSearchParams(location.hash.slice(1)), n = (q.get("fuer") || "").trim().slice(0, 32), b = q.get("branche");
+    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.wahl === b); }); }
+    if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "So sieht " + n + " online aus."; titel(); }
+  })();
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
   SZ.fertig = function () { spaeterBauen(); };
