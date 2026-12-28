@@ -1,207 +1,210 @@
-/* SEITENFALTER: Live-Vorschau, Preise, Kontakt. Einstellungen stehen in config.js. */
+/* SEITENFALTER: Live-Vorschau, Bauplan, Preise, Kontakt. Einstellungen stehen in config.js, Beispiele in beispiele.js. */
 (function () {
   "use strict";
-  var CFG = window.SEITENFALTER;
+  var CFG = window.SEITENFALTER, B = window.BEISPIELE, SZ = window.Szenen;
   var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.from((r || document).querySelectorAll(s)); };
-  var euro = function (n) { return n.toLocaleString("de-DE"); };
+  var euro = function (n, c) { return n.toLocaleString("de-DE", c ? { minimumFractionDigits: 2 } : {}); };
+  var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+  function el(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text !== undefined) e.textContent = text; return e; }
 
-  var BRANCHEN = {
-    friseur: { titel: "Friseur", muster: "Salon Kante" },
-    kosmetik: { titel: "Kosmetik", muster: "Studio Mira" },
-    imbiss: { titel: "Imbiss", muster: "Heiß & Fettig" },
-    handwerk: { titel: "Handwerk", muster: "Meisterbetrieb Wolf" },
-    cafe: { titel: "Café", muster: "Café Sonnenschein" },
-    hund: { titel: "Hundesalon", muster: "Fell & Fein" },
-    praxis: { titel: "Praxis", muster: "Praxis Bewegt" },
-    fahrrad: { titel: "Fahrradladen", muster: "Radhaus Nord" },
-    restaurant: { titel: "Restaurant", muster: "Gasthaus zur Linde" }
-  };
-  var wahl = { name: "", branche: "friseur", paket: "", modus: "monatlich" };
+  var wahl = { name: "", branche: "friseur", option: 0, paket: "", modus: "monatlich" };
   var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
-
-  function anzeigeName() { return wahl.name.trim() || BRANCHEN[wahl.branche].muster; }
+  function anzeigeName() { return wahl.name.trim() || B[wahl.branche].muster; }
   function adresse(n) {
     return (n.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
       .replace(/&/g, " und ").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") || "dein-betrieb") + ".de";
   }
 
-  /* Der Name füllt die Breite. Lange Namen brechen um, statt winzig zu werden. */
-  function einpassen(el) {
-    var breite = el.clientWidth, hoehe = el.closest(".bsp").clientWidth;
-    if (!breite) return;
-    el.style.whiteSpace = "nowrap"; el.style.width = "max-content"; el.style.fontSize = "100px";
-    var passt = 100 * breite / el.offsetWidth;
-    el.style.width = "";
-    var max = Math.min(hoehe * .34, 230), min = Math.min(breite * .15, 96);
-    if (passt < min) {
-      el.style.whiteSpace = "normal"; passt = min;
-      el.style.fontSize = passt + "px";
-      while (el.scrollWidth > breite + 1 && passt > 18) { passt -= 2; el.style.fontSize = passt + "px"; }
+  /* ---------- Beispiel bauen ---------- */
+  function beispiel(ganz) {
+    var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), spur = el("div", "spur"), held = el("div", "held"), fuss = el("div", "fuss"), h = el("h3");
+    held.append(el("p", "name"), fuss); $(".name", held).dataset.name = "";
+    h.append(el("span", "s1", d.satz)); if (ganz) h.append(el("span", "s2", d.satz2)); fuss.append(h);
+    if (d.wahl) {
+      var w = el("div", "wahl"); w.setAttribute("role", "group"); w.setAttribute("aria-label", d.wahl[0]);
+      d.wahl.slice(1).forEach(function (o, i) {
+        var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option);
+        b.addEventListener("click", function (e) { e.stopPropagation(); halt(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); spaeterBauen(); }); w.append(b);
+      }); fuss.append(w);
     }
-    el.style.fontSize = Math.min(max, passt) + "px";
-    /* Friseur: Das Haar berührt den Namen nur, statt ihn zu verdecken */
-    var held = el.closest(".fr-held");
-    if (held) {
-      var bild = $("img", held), oben = el.offsetTop + el.offsetHeight - parseFloat(el.style.fontSize) * .1;
-      bild.style.top = oben + "px";
-      bild.style.height = Math.max(180, $(".fr-fuss", held).offsetTop + 10 - oben) + "px";
-    }
-  }
-  function beschriften(wurzel) {
-    $$("[data-name]", wurzel).forEach(function (el) {
-      el.textContent = anzeigeName();
-      if (el.hasAttribute("data-fit")) einpassen(el);
-    });
-  }
-  function neuesBeispiel() { return $("#tpl-" + wahl.branche).content.firstElementChild.cloneNode(true); }
-
-  function zeigen(animiert) {
-    $$(".fluegel", buehne).forEach(function (f) { f.remove(); });
-    var alt = $(".bsp", buehne), neu = neuesBeispiel();
-    neu.querySelectorAll("button").forEach(function (b) { b.addEventListener("click", oeffnen); });
-    if (alt) alt.remove();
-    buehne.appendChild(neu);
-    document.body.dataset.branche = wahl.branche;
-    $("meta[name=theme-color]").content = getComputedStyle(document.body).getPropertyValue("--ton").trim();
-    aktualisieren();
-    if (!alt || !animiert || ruhig) return;
-    [["l", -1], ["r", 1]].forEach(function (s) {
-      var f = document.createElement("div");
-      f.className = "fluegel " + s[0]; f.setAttribute("aria-hidden", "true"); f.inert = true;
-      f.appendChild(alt.cloneNode(true));
-      buehne.appendChild(f);
-      f.animate([{ transform: "rotateY(0)", filter: "brightness(1)" }, { transform: "rotateY(" + s[1] * 92 + "deg)", filter: "brightness(.6)" }],
-        { duration: 750, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = function () { f.remove(); };
-    });
-  }
-  function aktualisieren() {
-    beschriften(buehne);
-    $("#adresse").textContent = adresse(anzeigeName());
-    feld.placeholder = "z. B. " + BRANCHEN[wahl.branche].muster;
-    kontakt();
-  }
-
-  feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); });
-  $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
-  $$("[data-wahl]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      if (b.dataset.wahl === wahl.branche) return;
-      wahl.branche = b.dataset.wahl;
-      $$("[data-wahl]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      zeigen(true);
-    });
-  });
-  addEventListener("resize", function () { beschriften(buehne); if (voll.open) beschriften(vollInhalt); });
-  if (document.fonts) {
-    Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant"].map(function (f) { return document.fonts.load(f); }))
-      .then(function () { beschriften(buehne); }, function () {});
-  }
-
-  /* Ganze Beispiel-Website */
-  function oeffnen(e) {
-    var zumTermin = e && e.currentTarget.hasAttribute("data-termin");
-    var seite = neuesBeispiel();
-    vollInhalt.replaceChildren(seite);
-    voll.showModal();
-    document.documentElement.style.overflow = "hidden";
-    beschriften(vollInhalt);
-    var kal = $("[data-kalender]", seite);
-    if (kal) kalender(kal);
-    function hin() { $(".termin", seite).scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
-    $$("[data-termin]", seite).forEach(function (b) { b.addEventListener("click", hin); });
-    vollInhalt.scrollTop = 0;
-    if (zumTermin) hin();
-  }
-  $("#oeffnen").addEventListener("click", oeffnen);
-  $("#schliessen").addEventListener("click", function () { voll.close(); });
-  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); });
-
-  function kalender(ort) {
-    var tag = "", zeit = "", text = document.createElement("p");
-    text.className = "kal-text"; text.setAttribute("aria-live", "polite");
-    function melden() {
-      text.textContent = tag && zeit ? tag + " um " + zeit + " Uhr. Hier würde jetzt deine Terminanfrage ankommen."
-        : tag ? "Und welche Uhrzeit?" : zeit ? "Und an welchem Tag?" : "Such dir Tag und Uhrzeit aus.";
-    }
-    function zeile(werte, setzen) {
-      var z = document.createElement("div"); z.className = "kal-zeile";
-      werte.forEach(function (w) {
-        var b = document.createElement("button"); b.type = "button"; b.textContent = w; b.setAttribute("aria-pressed", "false");
-        b.addEventListener("click", function () {
-          $$("button", z).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setzen(w); melden();
-        });
-        z.appendChild(b);
+    var k = el("button", "cta", d.knopf); k.type = "button"; k.dataset.hin = ""; fuss.append(k); held.append(el("p", "geste", d.tipp)); spur.append(held); a.append(spur);
+    if (ganz) {
+      var m = el("div", "mehr");
+      d.listen.forEach(function (l, li) {
+        var s = el("section", li ? "" : "ziel"), u = el("ul", "posten"); s.append(el("h4", "", l[0]));
+        l.slice(1).forEach(function (z, i) { var p = el("li"); p.style.setProperty("--i", i); p.append(el("span", "", z[0]), el("b", "", z[1])); if (d.bestellung && !li) plus(p, z); u.append(p); }); s.append(u);
+        if (d.bestellung && !li) { var sum = el("p", "summe", "Tipp auf Plus und stell dir was zusammen."); sum.setAttribute("aria-live", "polite"); s.append(sum); } m.append(s);
       });
-      ort.appendChild(z);
+      if (d.termin) { var t = el("section", "termin ziel2"), o = el("div"); t.append(el("h4", "", d.termin), o); kalender(o, d.zeiten); m.append(t); }
+      a.append(m, el("p", "hinweis", "Beispiel von Seitenfalter. Preise und Zeiten sind erfunden."));
+    }
+    held.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse" || e.pressure > 0) SZ.zeiger(e); });
+    held.addEventListener("pointerdown", function (e) { halt(); SZ.zeiger(e); held.classList.add("benutzt"); });
+    held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); });
+    return a;
+  }
+  var korb = 0, anzahl = 0;
+  function plus(p, z) {
+    var b = el("button", "plus", "+"); b.type = "button"; b.setAttribute("aria-label", z[0] + " dazu"); p.append(b);
+    b.addEventListener("click", function () {
+      korb += parseFloat(z[1].replace(",", ".")); anzahl++; var s = $(".summe", p.closest("section")); s.textContent = anzahl + (anzahl === 1 ? " Teil" : " Teile") + ", zusammen " + euro(korb, true) + " €";
+      if (!ruhig) s.animate([{ transform: "scale(1.06)" }, { transform: "none" }], { duration: 260, easing: "ease-out" });
+    });
+  }
+  function kalender(ort, zeiten) {
+    var tag = "", zeit = "", text = el("p", "kal-text"); text.setAttribute("aria-live", "polite");
+    function melden() { text.textContent = tag && zeit ? tag + " um " + zeit + " Uhr. Hier würde jetzt deine Anfrage ankommen." : tag ? "Und welche Uhrzeit?" : zeit ? "Und an welchem Tag?" : "Such dir Tag und Uhrzeit aus."; }
+    function zeile(werte, setzen) {
+      var z = el("div", "kal-zeile");
+      werte.forEach(function (w) { var b = el("button", "", w); b.type = "button"; b.setAttribute("aria-pressed", "false"); b.addEventListener("click", function () { $$("button", z).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); setzen(w); melden(); }); z.append(b); }); ort.append(z);
     }
     var tage = [], d = new Date();
-    while (tage.length < 4) {
-      d.setDate(d.getDate() + 1);
-      if (d.getDay() > 1 && !(d.getMonth() === 0 && d.getDate() === 1)) tage.push(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + ".");
-    }
-    zeile(tage, function (w) { tag = w; });
-    zeile(["9:00", "10:30", "12:00", "13:30"], function (w) { zeit = w; });
-    ort.appendChild(text); melden();
+    while (tage.length < 4) { d.setDate(d.getDate() + 1); if (d.getDay() > 1 && !(d.getMonth() === 0 && d.getDate() === 1)) tage.push(["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"][d.getDay()] + " " + d.getDate() + "." + (d.getMonth() + 1) + "."); }
+    zeile(tage, function (w) { tag = w; }); zeile(zeiten || ["9:00", "10:30", "12:00", "13:30"], function (w) { zeit = w; }); ort.append(text); melden();
   }
 
-  /* Preise */
+  /* Der Name füllt die Breite. Lange Namen brechen um, statt winzig zu werden. */
+  function einpassen(n) {
+    var held = n.closest(".held"), breite = n.clientWidth, hoehe = held.clientHeight; if (!breite) return;
+    var c = getComputedStyle(n), max = Math.min(hoehe * parseFloat(c.getPropertyValue("--hoch") || .3), 260), min = Math.min(breite * parseFloat(c.getPropertyValue("--klein") || .15), 110);
+    n.style.overflowWrap = "normal"; n.style.whiteSpace = "nowrap"; n.style.width = "max-content"; n.style.fontSize = "100px"; var passt = 100 * breite / n.offsetWidth; n.style.width = "";
+    if (passt < min) { n.style.whiteSpace = "normal"; passt = min; n.style.fontSize = passt + "px"; while (n.scrollWidth > breite + 1 && passt > 20) { passt -= 2; n.style.fontSize = passt + "px"; } n.style.overflowWrap = ""; }
+    n.style.fontSize = Math.min(max, passt) + "px";
+  }
+  function beschriften(wurzel) { $$("[data-name]", wurzel).forEach(function (n) { n.textContent = anzeigeName(); einpassen(n); }); }
+  function szeneName(wurzel) { var n = $("[data-name]", wurzel), h = n && n.closest(".held"); if (!n) return; var u = (n.offsetTop + n.offsetHeight) / h.clientHeight; h.style.setProperty("--u", u.toFixed(3)); SZ.name(anzeigeName(), u); }
+  function szeneStart(wurzel) {
+    var h = $(".held", wurzel), ok = SZ.start(wahl.branche, h, anzeigeName()); h.classList.toggle("ohne", !ok); if (!ok) return;
+    if (wahl.option) SZ.wahl(wahl.option); szeneName(wurzel);
+  }
+
+  /* ---------- Vorschau: alte Seite klappt wie zwei Flügel auf ---------- */
+  function standbild(quelle) { var k = quelle.cloneNode(true), c = $("canvas", k); if (c) c.remove(); var f = SZ.foto(); if (f) { f.className = "szene"; $(".held", k).prepend(f); } $(".held", k).classList.add("fest"); return k; }
+  function zeigen(animiert) {
+    $$(".fluegel", buehne).forEach(function (f) { f.remove(); });
+    var alt = $(".bsp", buehne), bild = null; if (alt && animiert && !ruhig) bild = [standbild(alt), standbild(alt)];
+    var neu = beispiel(false); if (alt) alt.remove(); buehne.prepend(neu);
+    $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); });
+    document.body.style.setProperty("--ton", B[wahl.branche].ton); $("meta[name=theme-color]").content = B[wahl.branche].ton;
+    aktualisieren(); szeneStart(neu); spaeterBauen();
+    if (bild) bild.forEach(function (b, i) {
+      var f = el("div", "fluegel " + (i ? "r" : "l")); f.setAttribute("aria-hidden", "true"); f.inert = true; f.append(b); buehne.append(f);
+      f.animate([{ transform: "rotateY(0)", filter: "brightness(1)" }, { transform: "rotateY(" + (i ? 1 : -1) * 94 + "deg)", filter: "brightness(.55)" }], { duration: 800, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = function () { f.remove(); };
+    });
+  }
+  function aktualisieren() { beschriften(buehne); $("#adresse").textContent = adresse(anzeigeName()); feld.placeholder = "z. B. " + B[wahl.branche].muster; kontakt(); }
+  function waehle(b) {
+    if (b === wahl.branche) return; wahl.branche = b; wahl.option = 0; korb = anzahl = 0;
+    $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b; x.setAttribute("aria-pressed", an); if (an) { var l = x.parentNode; l.scrollTo({ left: x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2, behavior: ruhig ? "auto" : "smooth" }); } });
+    zeigen(true);
+  }
+  Object.keys(B).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { halt(); waehle(k); }); $("#branchen").append(b); });
+  feld.addEventListener("input", function () { halt(); wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
+  feld.addEventListener("focus", function () { halt(); });
+  $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
+
+  /* Solange niemand etwas berührt, blättert die Vorschau einmal durch alle Branchen */
+  var auto = 0, rest = Object.keys(B).length - 1, buehneDa = true;
+  function halt() { clearInterval(auto); auto = 0; }
+  if (!ruhig && SZ.kann) {
+    new IntersectionObserver(function (e) { buehneDa = e[0].isIntersecting; }, { threshold: .35 }).observe(buehne);
+    auto = setInterval(function () { if (!buehneDa || document.hidden || voll.open) return; var k = Object.keys(B); waehle(k[(k.indexOf(wahl.branche) + 1) % k.length]); if (--rest <= 0) halt(); }, 6500);
+  }
+  var breite = innerWidth;
+  addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); spaeterBauen(); });
+  if (document.fonts) Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(function () { beschriften(buehne); szeneName(buehne); }, function () {});
+
+  /* ---------- Ganze Beispiel-Website ---------- */
+  function oeffnen(springen) {
+    halt(); var seite = beispiel(true); vollInhalt.replaceChildren(seite); voll.showModal(); document.documentElement.style.overflow = "hidden"; beschriften(vollInhalt); szeneStart(vollInhalt); vollInhalt.scrollTop = 0;
+    function hin() { ($(".ziel2", seite) || $(".ziel", seite)).scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
+    $("[data-hin]", seite).addEventListener("click", hin);
+    if (springen) setTimeout(hin, 250);
+    if (!ruhig) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } }); }, { root: vollInhalt, rootMargin: "0px 0px -12% 0px" }); $$(".mehr section", seite).forEach(function (s) { s.classList.add("kommt"); io.observe(s); }); }
+  }
+  vollInhalt.addEventListener("scroll", function () {
+    var s = $(".spur", vollInhalt), h = $(".held", vollInhalt); if (!s) return; var p = clamp(vollInhalt.scrollTop / Math.max(1, s.offsetHeight - h.offsetHeight), 0, 1); SZ.scroll(p); h.classList.toggle("zwei", p > .42); h.classList.toggle("benutzt", p > .02);
+  }, { passive: true });
+  $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
+  $("#schliessen").addEventListener("click", function () { voll.close(); });
+  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); var alt = $(".bsp", buehne), neu = beispiel(false); alt.replaceWith(neu); $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); }); aktualisieren(); szeneStart(neu); spaeterBauen(); });
+
+  /* ---------- Bauplan und Falter zeigen immer das gewählte Beispiel ---------- */
+  var bau = $("#bau"), lagen = $$(".lage", bau), falter = $("#falter"), uhr = 0, offen = true, nah = false;
+  function spaeterBauen() { offen = true; if (nah) { clearTimeout(uhr); uhr = setTimeout(bauen, 500); } }
+  function bauen() {
+    if (!offen || voll.open || !$(".bsp", buehne)) return; offen = false; var s = standbild($(".bsp", buehne)), c = $("canvas", s);
+    function kopie() { var k = s.cloneNode(true), z = $("canvas", k); if (c && z) z.getContext("2d").drawImage(c, 0, 0); k.inert = true; return k; }
+    lagen.forEach(function (l) { l.replaceChildren(kopie()); beschriften(l); }); $$(".schwinge", falter).forEach(function (f) { f.replaceChildren(kopie()); beschriften(f); });
+    $("#bauAdresse").textContent = adresse(anzeigeName());
+  }
+  var nahIO = new IntersectionObserver(function (e) { nah = e.some(function (x) { return x.isIntersecting; }) || nah; if (nah) setTimeout(bauen, 60); }, { rootMargin: "70% 0px" }); nahIO.observe(bau); nahIO.observe(falter);
+
+  /* Lange Aufnahme als Ausschnitt malen: bleibt auch auf älteren Handys flüssig */
+  var langBild = null, langQ = -1;
+  function langMalen(q) {
+    var c = $("#lang"), r = c.getBoundingClientRect(); if (r.top > innerHeight * 1.6 || r.bottom < 0) return;
+    if (!langBild) { langBild = new Image(); langBild.onload = function () { langQ = -1; langMalen(anteil(probe)); }; langBild.src = c.dataset.bild; }
+    if (!langBild.naturalWidth || !c.clientWidth) return; var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; langQ = -1; }
+    if (q === langQ) return; langQ = q; var k = langBild.naturalWidth / w; c.getContext("2d").drawImage(langBild, 0, q * (langBild.naturalHeight - h * k) * .62, langBild.naturalWidth, h * k, 0, 0, w, h);
+  }
+
+  if (window.ResizeObserver) new ResizeObserver(function () { langQ = -1; langMalen(ruhig ? 0 : anteil(probe)); }).observe($("#lang"));
+
+  /* ---------- Scrollszenen der Hauptseite ---------- */
+  var probe = $("#probe"), schritte = $$(".schritt", bau), takt = 0;
+  function anteil(e) { var r = e.getBoundingClientRect(), g = r.height - innerHeight; return g > 0 ? clamp(-r.top / g, 0, 1) : 0; }
+  function scrollen() {
+    takt = 0; var p = ruhig ? 1 : anteil(bau), i = p < .34 ? 0 : p < .72 ? 1 : 2; bau.style.setProperty("--p", p.toFixed(4));
+    schritte.forEach(function (s, n) { s.classList.toggle("an", ruhig || n === i); }); bau.classList.toggle("fertig", p > .72);
+    { var q = ruhig ? 0 : anteil(probe); langMalen(q); probe.style.setProperty("--q", q.toFixed(4)); }
+    var f = falter.getBoundingClientRect(); falter.classList.toggle("fliegt", f.top < innerHeight && f.bottom > 0);
+  }
+  function anstossen() { if (!takt) takt = requestAnimationFrame(scrollen); }
+  addEventListener("scroll", anstossen, { passive: true }); addEventListener("resize", anstossen); scrollen();
+
+  /* Fenster neigt sich leicht zur Maus */
+  if (!ruhig && matchMedia("(hover: hover) and (min-width: 1000px)").matches) {
+    var fe = $(".fenster"); $(".start").addEventListener("pointermove", function (e) { fe.style.transform = "perspective(1600px) rotateY(" + ((e.clientX / innerWidth - .5) * 5).toFixed(2) + "deg) rotateX(" + ((.5 - e.clientY / innerHeight) * 3).toFixed(2) + "deg)"; });
+    $(".start").addEventListener("pointerleave", function () { fe.style.transform = ""; });
+  }
+
+  /* ---------- Preise ---------- */
   function preise() {
-    var abo = wahl.modus === "monatlich";
     $("#liste").replaceChildren.apply($("#liste"), CFG.pakete.map(function (p) {
-      var a = document.createElement("article"); a.className = "paket";
-      a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"></p></div><p class="paket-inhalt"></p><button type="button" class="knopf"></button>';
-      $("h3", a).innerHTML = p.name + (p.empfohlen ? "<small>Unsere Empfehlung</small>" : "");
-      $(".paket-preis", a).innerHTML = abo
-        ? "<b>" + euro(p.monatlich) + " € <small>im Monat</small></b>plus " + euro(p.einrichtung) + " € Einrichtung"
-        : "<b>" + (p.einmaligAb ? "<small>ab</small> " : "") + euro(p.einmalig) + " €</b>einmalig";
-      $(".paket-inhalt", a).textContent = p.inhalt + " " + (abo ? p.minuten + " Minuten Änderungen im Monat." : "30 Tage kleine Änderungen.");
-      var k = $("button", a); k.textContent = p.name + " anfragen";
-      k.addEventListener("click", function () {
-        wahl.paket = p.name + (abo ? " monatlich" : " einmalig"); kontakt();
-        $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" });
-      });
+      var a = el("article", "paket"); a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"><b><small class="ab">ab </small><span></span> € <small class="mo">im Monat</small></b><i></i></p></div><p class="paket-inhalt"></p><button type="button" class="knopf"></button>';
+      $("h3", a).innerHTML = p.name + (p.empfohlen ? "<small>Unsere Empfehlung</small>" : ""); var k = $("button", a); k.textContent = p.name + " anfragen";
+      k.addEventListener("click", function () { wahl.paket = p.name + (wahl.modus === "monatlich" ? " monatlich" : " einmalig"); kontakt(); $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); });
       return a;
-    }));
+    })); preiseSetzen(false);
+  }
+  function preiseSetzen(animiert) {
+    var abo = wahl.modus === "monatlich";
+    $$(".paket").forEach(function (a, i) {
+      var p = CFG.pakete[i], z = $("span", $("b", a)), soll = abo ? p.monatlich : p.einmalig, ist = parseInt((z.textContent || "0").replace(/\D/g, ""), 10) || 0, t0 = performance.now() + i * 70;
+      $(".ab", a).hidden = abo || !p.einmaligAb; $(".mo", a).hidden = !abo; $("i", a).textContent = abo ? "plus " + euro(p.einrichtung) + " € Einrichtung" : "einmalig";
+      $(".paket-inhalt", a).textContent = p.inhalt + " " + (abo ? p.minuten + " Minuten Änderungen im Monat." : "30 Tage kleine Änderungen.");
+      if (!animiert || ruhig) { z.textContent = euro(soll); return; }
+      a.lauf = (a.lauf || 0) + 1; var nr = a.lauf;
+      (function zaehl(t) { if (a.lauf !== nr) return; var k = clamp((t - t0) / 650, 0, 1); k = 1 - Math.pow(1 - k, 4); z.textContent = euro(Math.round(ist + (soll - ist) * k)); if (k < 1) requestAnimationFrame(zaehl); })(performance.now());
+    });
     $("#bedingung").textContent = abo
       ? "Hosting, Domain und Pflege sind enthalten. Das Abo läuft mindestens 12 Monate, danach kündigst du mit einem Monat Frist. Alle Preise zzgl. USt., nur für Unternehmen."
       : "Hosting und Domain sind im ersten Jahr enthalten, danach zahlst du beides direkt beim Anbieter. Die Hälfte zahlst du bei Auftrag, den Rest vor der Veröffentlichung. Alle Preise zzgl. USt., nur für Unternehmen.";
   }
-  $$("[data-modus]").forEach(function (b) {
-    b.addEventListener("click", function () {
-      wahl.modus = b.dataset.modus;
-      $$("[data-modus]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); });
-      preise();
-    });
-  });
+  $$("[data-modus]").forEach(function (b) { b.addEventListener("click", function () { if (wahl.modus === b.dataset.modus) return; wahl.modus = b.dataset.modus; $$("[data-modus]").forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); preiseSetzen(true); }); });
 
-  /* Kontakt */
+  /* ---------- Kontakt ---------- */
   function kontakt() {
-    var teile = [];
-    if (wahl.name.trim()) teile.push("Betrieb: " + wahl.name.trim(), "Branche: " + BRANCHEN[wahl.branche].titel);
-    if (wahl.paket) teile.push("Paket: " + wahl.paket);
-    $("#auswahl").textContent = teile.join(", ");
-    var text = encodeURIComponent(["Hallo Dominik, ich möchte einen kostenlosen Website-Entwurf."].concat(teile).join("\n"));
-    var w = $("#whatsapp"), m = $("#mail");
-    w.hidden = !CFG.whatsapp; m.hidden = !CFG.email;
-    if (CFG.whatsapp) w.href = "https://wa.me/" + CFG.whatsapp + "?text=" + text;
-    if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf") + "&body=" + text;
-    $("#bald").hidden = !!(CFG.whatsapp || CFG.email);
+    var teile = []; if (wahl.name.trim()) teile.push("Betrieb: " + wahl.name.trim(), "Branche: " + B[wahl.branche].titel); if (wahl.paket) teile.push("Paket: " + wahl.paket);
+    $("#auswahl").textContent = teile.join(", "); var text = encodeURIComponent(["Hallo Dominik, ich möchte einen kostenlosen Website-Entwurf."].concat(teile).join("\n")), w = $("#whatsapp"), m = $("#mail");
+    w.hidden = !CFG.whatsapp; m.hidden = !CFG.email; if (CFG.whatsapp) w.href = "https://wa.me/" + CFG.whatsapp + "?text=" + text;
+    if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf") + "&body=" + text; $("#bald").hidden = !!(CFG.whatsapp || CFG.email);
   }
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
-  preise();
-  zeigen(false);
-
-  /* Sanftes Einblenden beim Scrollen */
-  if (!ruhig && "IntersectionObserver" in window) {
-    var ziele = $$(".probe-text, .probe-bild, .pakete-kopf, .paket, .fragen h2, .fragen details, .kontakt h2, .kontakt p");
-    ziele.forEach(function (el) { el.classList.add("auftritt"); });
-    var beobachter = new IntersectionObserver(function (eintraege) {
-      eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("da"); beobachter.unobserve(e.target); } });
-    }, { threshold: 0.1 });
-    ziele.forEach(function (el) { beobachter.observe(el); });
-  }
+  preise(); zeigen(false);
 })();

@@ -17,10 +17,9 @@
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/img/friseur.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
-<body data-branche="friseur">
+<body>
 
 <header class="kopf">
   <a class="marke" href="#start" aria-label="Seitenfalter, zum Anfang">
@@ -38,41 +37,52 @@
 <section class="start" id="start">
   <div class="start-text">
     <h1>So sieht dein Betrieb online aus.</h1>
-    <p class="unter">Tipp deinen Namen ein und schau zu.</p>
+    <p class="unter">Tipp deinen Namen ein. Dann fass die Website an.</p>
     <form class="eingabe" id="eingabe" autocomplete="off">
       <label for="name">Name deines Betriebs</label>
       <input id="name" type="text" maxlength="32" spellcheck="false" enterkeyhint="done" placeholder="z. B. Salon Kante">
-      <div class="branchen" role="group" aria-label="Branche">
-        <button type="button" data-wahl="friseur" aria-pressed="true">Friseur</button>
-        <button type="button" data-wahl="kosmetik" aria-pressed="false">Kosmetik</button>
-        <button type="button" data-wahl="imbiss" aria-pressed="false">Imbiss</button>
-        <button type="button" data-wahl="handwerk" aria-pressed="false">Handwerk</button>
-        <button type="button" data-wahl="cafe" aria-pressed="false">Café</button>
-        <button type="button" data-wahl="hund" aria-pressed="false">Hundesalon</button>
-        <button type="button" data-wahl="praxis" aria-pressed="false">Praxis</button>
-        <button type="button" data-wahl="fahrrad" aria-pressed="false">Fahrrad</button>
-        <button type="button" data-wahl="restaurant" aria-pressed="false">Restaurant</button>
-      </div>
+      <div class="branchen" id="branchen" role="group" aria-label="Branche"></div>
     </form>
     <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
   </div>
 
   <div class="fenster">
-    <div class="leiste"><span id="adresse">salon-kante.de</span></div>
+    <div class="leiste"><span id="adresse">salon-kante.de</span><small>So gebaut im Premium-Paket</small></div>
     <div class="buehne" id="buehne" aria-live="off"></div>
     <button type="button" class="knopf ganz" id="oeffnen">Ganze Website ansehen</button>
   </div>
 </section>
 
-<section class="probe">
-  <div class="probe-text">
-    <h2>Und so sieht eine echte aus.</h2>
-    <p>CUNUMA ist unsere eigene Marke für Laufräder. Kein Kundenauftrag, aber eine komplette Website, die wir selbst gebaut haben und selbst pflegen.</p>
-    <p id="probeLink" hidden><a class="knopf hell" target="_blank" rel="noopener">CUNUMA ansehen</a></p>
+<section class="bau" id="bau">
+  <div class="klebt">
+    <div class="bau-text">
+      <h2>Aus deinem Namen wird eine Website.</h2>
+      <ol>
+        <li class="schritt"><b>Du schickst uns das Wichtigste.</b> Name, Angebot, Zeiten und ein paar Fotos vom Handy.</li>
+        <li class="schritt"><b>Wir bauen deinen Entwurf.</b> Kostenlos und meist innerhalb von 5 Werktagen.</li>
+        <li class="schritt"><b>Gefällt er dir, geht er online.</b> In der Regel 2 Wochen, nachdem alle Inhalte da sind.</li>
+      </ol>
+    </div>
+    <div class="modell" aria-hidden="true">
+      <div class="stapel">
+        <div class="bau-leiste"><span id="bauAdresse"></span></div>
+        <div class="lage grundlage"></div><div class="lage bildlage"></div><div class="lage namenlage"></div><div class="lage textlage"></div>
+      </div>
+    </div>
   </div>
-  <div class="probe-bild">
-    <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
-    <img class="handy" src="assets/img/cunuma-handy.webp" width="780" height="1688" loading="lazy" alt="Dieselbe Startseite am Handy">
+</section>
+
+<section class="probe" id="probe">
+  <div class="klebt">
+    <div class="probe-text">
+      <h2>Und so sieht eine echte aus.</h2>
+      <p>CUNUMA ist unsere eigene Marke für Laufräder. Kein Kundenauftrag, aber eine komplette Website, die wir selbst gebaut haben und selbst pflegen.</p>
+      <p id="probeLink" hidden><a class="knopf hell" target="_blank" rel="noopener">CUNUMA ansehen</a></p>
+    </div>
+    <div class="probe-bild">
+      <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
+      <div class="telefon"><div><canvas id="lang" data-bild="assets/img/cunuma-lang.webp" role="img" aria-label="Die ganze CUNUMA-Website am Handy, sie läuft beim Scrollen durch"></canvas></div></div>
+    </div>
   </div>
 </section>
 
@@ -102,6 +112,8 @@
 </section>
 
 <section class="kontakt" id="kontakt">
+  <div class="falter" id="falter" aria-hidden="true"><div class="schwinge l"></div><div class="schwinge r"></div></div>
+  <div class="kontakt-text">
   <h2>Der erste Entwurf kostet nichts.</h2>
   <p>Du siehst deine Startseite und entscheidest dann. Dein Ansprechpartner ist Dominik Böhm aus Uttenreuth bei Erlangen.</p>
   <p class="auswahl" id="auswahl" aria-live="polite"></p>
@@ -110,6 +122,7 @@
     <a class="knopf hell" id="mail" hidden>Per E-Mail anfragen</a>
   </div>
   <p id="bald" hidden>Anfragen sind in Kürze möglich.</p>
+  </div>
 </section>
 </main>
 
@@ -123,170 +136,9 @@
   <div class="voll-inhalt" id="vollInhalt"></div>
 </dialog>
 
-<!-- Beispiel: Friseur -->
-<template id="tpl-friseur">
-<article class="bsp fr">
-  <div class="fr-held">
-    <p class="fr-name" data-name data-fit></p>
-    <img src="assets/img/friseur.webp" width="1280" height="885" alt="">
-    <div class="fr-fuss"><h3>Sitzt. Auch morgen früh.</h3><button type="button" class="fr-knopf" data-termin>Termin sichern</button></div>
-  </div>
-  <div class="mehr fr-mehr">
-    <section><h4>Leistungen</h4><ul class="posten"><li>Schnitt und Styling<b>38 €</b></li><li>Balayage<b>ab 85 €</b></li><li>Bart und Konturen<b>18 €</b></li><li>Kinder bis 12<b>22 €</b></li></ul></section>
-    <section><h4>Offen</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 19 Uhr</b></li><li>Samstag<b>9 bis 15 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Termin</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Kosmetik -->
-<template id="tpl-kosmetik">
-<article class="bsp ko">
-  <div class="ko-held">
-    <img src="assets/img/kosmetik.webp" width="1600" height="1200" alt="">
-    <div class="ko-text"><p class="ko-name" data-name></p><h3>Eine Stunde nur für dich.</h3><button type="button" class="ko-knopf" data-termin>Termin wählen</button></div>
-  </div>
-  <div class="mehr ko-mehr">
-    <section><h4>Behandlungen</h4><ul class="posten"><li>Gesichtsbehandlung, 60 Min.<b>59 €</b></li><li>Fußpflege, 45 Min.<b>39 €</b></li><li>Maniküre, 40 Min.<b>35 €</b></li><li>Brauen und Wimpern, 30 Min.<b>25 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 18 Uhr</b></li><li>Samstag<b>9 bis 14 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Dein Termin</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Imbiss -->
-<template id="tpl-imbiss">
-<article class="bsp im">
-  <div class="im-held">
-    <div class="im-text"><p class="im-name" data-name data-fit></p><h3>Heiß, knusprig, gleich fertig.</h3></div>
-    <img src="assets/img/imbiss.webp" width="705" height="948" alt="">
-    <p class="im-offen">Heute bis 21 Uhr</p>
-  </div>
-  <div class="mehr im-mehr">
-    <section><h4>Karte</h4><ul class="posten"><li>Pommes rot-weiß<b>4,20 €</b></li><li>Currywurst mit Pommes<b>8,50 €</b></li><li>Smash Burger<b>9,90 €</b></li><li>Veggie Burger<b>9,50 €</b></li></ul></section>
-    <section><h4>Offen</h4><ul class="posten"><li>Montag bis Samstag<b>11 bis 21 Uhr</b></li><li>Sonntag<b>12 bis 20 Uhr</b></li></ul></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-
-<!-- Beispiel: Handwerk -->
-<template id="tpl-handwerk">
-<article class="bsp hw">
-  <div class="hw-held">
-    <p class="hw-kicker">Meisterbetrieb · Festpreis vor Beginn</p>
-    <p class="hw-name" data-name></p>
-    <h3>Sauber gemacht. Termintreu. Ohne Überraschungen.</h3>
-    <button type="button" class="hw-knopf" data-termin>Kostenlos anfragen</button>
-    <p class="hw-badge">Notdienst<br>bis 20 Uhr</p>
-  </div>
-  <div class="mehr hw-mehr">
-    <section><h4>Leistungen</h4><ul class="posten"><li>Bad komplett<b>ab 8.900 €</b></li><li>Heizung warten<b>129 €</b></li><li>Rohr reinigen<b>ab 149 €</b></li><li>Kleinreparatur<b>ab 69 €</b></li></ul></section>
-    <section><h4>Erreichbar</h4><ul class="posten"><li>Montag bis Freitag<b>7 bis 17 Uhr</b></li><li>Notdienst<b>bis 20 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Rückruf</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Café -->
-<template id="tpl-cafe">
-<article class="bsp ca">
-  <div class="ca-held">
-    <p class="ca-kicker">Café · Frühstück · Kuchen</p>
-    <p class="ca-name" data-name></p>
-    <h3>Der erste Kaffee des Tages, wie er sein soll.</h3>
-    <p class="ca-offen">Heute ab 8 Uhr geöffnet</p>
-    <div class="ca-tasse" aria-hidden="true"><span></span></div>
-  </div>
-  <div class="mehr ca-mehr">
-    <section><h4>Auf der Karte</h4><ul class="posten"><li>Frühstück für zwei<b>24 €</b></li><li>Cappuccino<b>3,80 €</b></li><li>Kuchen des Tages<b>4,20 €</b></li><li>Quiche mit Salat<b>9,50 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>8 bis 18 Uhr</b></li><li>Samstag und Sonntag<b>9 bis 17 Uhr</b></li></ul></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Hundesalon -->
-<template id="tpl-hund">
-<article class="bsp hu">
-  <div class="hu-held">
-    <p class="hu-name" data-name></p>
-    <h3>Wellness für deinen besten Freund.</h3>
-    <button type="button" class="hu-knopf" data-termin>Termin sichern</button>
-    <p class="hu-pfote" aria-hidden="true">● ●<br>● ● ●</p>
-  </div>
-  <div class="mehr hu-mehr">
-    <section><h4>Pflege</h4><ul class="posten"><li>Waschen und Föhnen<b>ab 35 €</b></li><li>Schneiden und Stylen<b>ab 55 €</b></li><li>Welpen-Eingewöhnung<b>25 €</b></li><li>Krallen und Pfoten<b>15 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 17 Uhr</b></li><li>Samstag<b>nach Termin</b></li></ul></section>
-    <section class="termin"><h4>Termin</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Praxis -->
-<template id="tpl-praxis">
-<article class="bsp pr">
-  <div class="pr-held">
-    <p class="pr-kicker">Physiotherapie · Alle Kassen</p>
-    <p class="pr-name" data-name></p>
-    <h3>Wieder bewegen, wie es sich gehört.</h3>
-    <button type="button" class="pr-knopf" data-termin>Termin online wählen</button>
-  </div>
-  <div class="mehr pr-mehr">
-    <section><h4>Behandlungen</h4><ul class="posten"><li>Krankengymnastik<b>auf Rezept</b></li><li>Manuelle Therapie<b>auf Rezept</b></li><li>Massage 30 Min.<b>35 €</b></li><li>Präventionskurs<b>ab 89 €</b></li></ul></section>
-    <section><h4>Sprechzeiten</h4><ul class="posten"><li>Montag bis Donnerstag<b>8 bis 19 Uhr</b></li><li>Freitag<b>8 bis 14 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Dein Termin</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<!-- Beispiel: Fahrrad -->
-<template id="tpl-fahrrad">
-<article class="bsp fa">
-  <div class="fa-held">
-    <p class="fa-kicker">Verkauf · Werkstatt · Bikefitting</p>
-    <p class="fa-name" data-name></p>
-    <h3>Dein Rad. Perfekt eingestellt.</h3>
-    <button type="button" class="fa-knopf" data-termin>Werkstatt-Termin</button>
-    <div class="fa-linien" aria-hidden="true"><i></i><i></i><i></i></div>
-  </div>
-  <div class="mehr fa-mehr">
-    <section><h4>Service</h4><ul class="posten"><li>Inspektion<b>59 €</b></li><li>Bikefitting<b>149 €</b></li><li>Schlauch wechseln<b>ab 19 €</b></li><li>E-Bike-Check<b>79 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 18 Uhr</b></li><li>Samstag<b>9 bis 14 Uhr</b></li></ul></section>
-    <section class="termin"><h4>Werkstatt</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-
-<!-- Beispiel: Restaurant -->
-<template id="tpl-restaurant">
-<article class="bsp re">
-  <div class="re-held">
-    <p class="re-kicker">Küche · Wein · Gastgarten</p>
-    <p class="re-name" data-name></p>
-    <div class="re-linie" aria-hidden="true"></div>
-    <h3>Abends wird es bei uns richtig gut.</h3>
-    <button type="button" class="re-knopf" data-termin>Tisch reservieren</button>
-    <p class="re-offen">Küche heute bis 22 Uhr</p>
-  </div>
-  <div class="mehr re-mehr">
-    <section><h4>Aus der Küche</h4><ul class="posten"><li>Rinderfilet, Trüffeljus<b>34 €</b></li><li>Handgemachte Pasta<b>19 €</b></li><li>Gebratener Zander<b>27 €</b></li><li>Menü in vier Gängen<b>59 €</b></li></ul></section>
-    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Samstag<b>17 bis 23 Uhr</b></li><li>Sonntag<b>11 bis 15 Uhr</b></li><li>Montag<b>Ruhetag</b></li></ul></section>
-    <section class="termin"><h4>Dein Tisch</h4><div data-kalender></div></section>
-  </div>
-  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
-</article>
-</template>
-
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/app.js?v=4"></script>
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/beispiele.js?v=5"></script>
+<script src="assets/js/szenen.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>
