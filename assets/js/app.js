@@ -70,7 +70,9 @@
   function einpassen(n) {
     var held = n.closest(".held"), breite = n.clientWidth, hoehe = held.clientHeight; if (!breite) return;
     var c = getComputedStyle(n), max = Math.min(hoehe * parseFloat(c.getPropertyValue("--hoch") || .3), 260), min = Math.min(breite * parseFloat(c.getPropertyValue("--klein") || .15), 110);
-    n.style.overflowWrap = "normal"; n.style.whiteSpace = "nowrap"; n.style.width = "max-content"; n.style.fontSize = "100px"; var passt = 100 * breite / n.offsetWidth; n.style.width = "";
+    n.style.overflowWrap = "normal"; n.style.whiteSpace = "nowrap"; n.style.width = "max-content"; n.style.fontSize = "100px"; var passt = 100 * breite / n.offsetWidth;
+    /* Manche Schriften laufen klein breiter als groß, deshalb in der echten Größe nachmessen */
+    for (var r = 0; r < 2; r++) { n.style.fontSize = passt + "px"; passt *= breite / n.offsetWidth; } passt *= .995; n.style.width = "";
     if (passt < min) { n.style.whiteSpace = "normal"; passt = min; n.style.fontSize = passt + "px"; while (n.scrollWidth > breite + 1 && passt > 20) { passt -= 2; n.style.fontSize = passt + "px"; } n.style.overflowWrap = ""; }
     n.style.fontSize = Math.min(max, passt) + "px";
   }
@@ -116,6 +118,8 @@
   var breite = innerWidth;
   addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); spaeterBauen(); });
   if (document.fonts) Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(function () { beschriften(buehne); szeneName(buehne); }, function () {});
+
+  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { var w = voll.open ? vollInhalt : buehne; beschriften(w); szeneName(w); });
 
   /* ---------- Ganze Beispiel-Website ---------- */
   function oeffnen(springen) {

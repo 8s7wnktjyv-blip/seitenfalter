@@ -536,6 +536,98 @@ window.Szenen = (function () {
     };
   };
 
+  /* ===== BÄCKEREI: Breze mit Salz ===== */
+  function roehre(ort, dicke, n, seg, farbe) {
+    var v = [], ix = [], i, j;
+    for (i = 0; i <= n; i++) {
+      var t = i / n, a = ort(t), T = norm(ort(Math.min(1, t + .004)).map(function (x, k) { return x - ort(Math.max(0, t - .004))[k]; })), X = norm(kreuz(T, [0, 0, 1])), Y = kreuz(X, T), r = dicke(t);
+      for (j = 0; j <= seg; j++) { var w = j / seg * PI * 2, q = [X[0] * cos(w) + Y[0] * sin(w), X[1] * cos(w) + Y[1] * sin(w), X[2] * cos(w) + Y[2] * sin(w)], c = farbe(t, w, q); v.push(a[0] + q[0] * r, a[1] + q[1] * r, a[2] + q[2] * r, q[0], q[1], q[2], c[0], c[1], c[2]); }
+    }
+    for (i = 0; i < n; i++) for (j = 0; j < seg; j++) { var k = i * (seg + 1) + j; ix.push(k, k + seg + 1, k + 1, k + 1, k + seg + 1, k + seg + 2); }
+    return [v, ix];
+  }
+  var HALB = [[0, -.98, 0], [.62, -.90, 0], [1.16, -.42, 0], [1.30, .30, 0], [.98, .88, 0], [.44, .86, .02], [.02, .40, .15], [-.30, -.14, .17], [-.58, -.62, .27], [-.74, -.90, .22]];
+  function brezenweg(t) {
+    var s = t < .5 ? -1 : 1, u = Math.abs(t - .5) * 2 * (HALB.length - 1), i = Math.min(HALB.length - 2, Math.floor(u)), f = u - i, g = function (k) { var p = HALB[Math.abs(k)] || HALB[HALB.length - 1]; return k < 0 ? [-p[0], p[1], p[2]] : p; }, a = g(i - 1), b = g(i), c = g(i + 1), d = g(i + 2), o = [];
+    for (var k = 0; k < 3; k++) o.push(.5 * (2 * b[k] + (c[k] - a[k]) * f + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * f * f + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * f * f * f));
+    o[0] *= s; if (s < 0 && u > 5) o[2] -= .34 * Math.exp(-Math.pow((u - 6) / .9, 2)); return o;
+  }
+  function brezendicke(t) { var u = Math.abs(t - .5) * 2; return mix(.275, .125, weich(.06, .62, u)) * (u > .985 ? Math.sqrt(Math.max(.02, 1 - Math.pow((u - .985) / .015, 2))) : 1); }
+  S.baeckerei = function () {
+    var m = einmal("breze", function () {
+      var b = roehre(brezenweg, brezendicke, 260, 30, function (t, w, q) {
+        var u = Math.abs(t - .5) * 2, x = brezenweg(t)[0], riss = weich(.20, .06, Math.abs(q[1] * .75 + q[2] * -.35 + .22 + .07 * sin(x * 17)) ) * weich(.62, .44, Math.abs(x)) * (u < .3 ? 1 : 0) * (q[2] > 0 ? 1 : 0), n = .92 + .12 * zufall(Math.floor(t * 90) + Math.floor(w * 5) * 7);
+        return [mix(.72 * n, 1, riss), mix(.40 * n, .88, riss), mix(.16 * n, .64, riss)];
+      }), k = kasten(.032, .026, .028, .008, null, 3); return { b: netz(b[0], b[1]), s: netz(k[0], k[1]) };
+    });
+    var salz = [], i, z = { dreh: 0, kipp: 0 }; for (i = 0; i < 74; i++) { var t = .12 + .76 * zufall(i * 3.3), w = (zufall(i * 7.1) - .5) * 1.7, a = brezenweg(t), T = norm(brezenweg(t + .004).map(function (x, k) { return x - brezenweg(t - .004)[k]; })), X = norm(kreuz(T, [0, 0, 1])), Y = kreuz(X, T), r = brezendicke(t) + .012, vz = Y[2] > 0 ? 1 : -1, q = [0, 1, 2].map(function (k) { return Y[k] * vz * cos(w) + X[k] * sin(w); }); salz.push({ o: [a[0] + q[0] * r, a[1] + q[1] * r, a[2] + q[2] * r], h: 0, v: 0, d: .5 + zufall(i) * .9, r: zufall(i * 9) * 6 }); }
+    return {
+      tipp: function () { salz.forEach(function (s, i) { s.v = 1.6 + 2.4 * zufall(i * 5.5); }); }, wahl: function () {},
+      bild: function (st, dt) {
+        feder(z, "dreh", (st.x - .5) * 1.5 + (st.ruhe ? sin(st.t * .8) * .42 : 0) + st.p * PI * 2, 40, 7, dt); feder(z, "kipp", (st.y - .5) * .7, 40, 7, dt);
+        var an = clamp(st.alter / 1, 0, 1), s = Math.max(.001, 1 + 2.2 * Math.pow(an - 1, 3) + 1.2 * Math.pow(an - 1, 2)), M = kette(lage(0, sin(st.t * 1.1) * .03, 0), dreh(0, -.10 + z.kipp), dreh(1, z.dreh - (1 - an) * 3), dreh(2, -.10), lage(0, 0, 0, s)), k = [];
+        salz.forEach(function (q) { q.v -= 9 * dt; q.h += q.v * dt; if (q.h < 0) { q.h = 0; q.v = q.v < -1 ? -q.v * .25 : 0; } var f = (1 - hop((st.alter - q.d) / .6)) * 2.6; k.push([kette(M, lage(q.o[0], q.o[1], q.o[2] + q.h + f), dreh(2, q.r), dreh(0, q.r + q.h * 6)), 1, .99, .96, .9]); });
+        var b = st.breit; koerper([{ m: m.b, d: [[M, 1, 1, 1, .72]] }, { m: m.s, d: k }], { linse: linse(.62, st.asp, b ? .40 : 0, b ? .02 : .12 - Math.max(0, (st.unten || 0) - .2) * .9), von: [0, .1, (b ? 6.1 : Math.max(5.4, 4.7 / st.asp)) - st.p * .8], auf: [0, 0, 0], himmel: [1, .97, .90], boden: [.72, .50, .28], radius: 2.2, licht: [-.55, .8, .75] });
+      }
+    };
+  };
+
+  /* ===== AUTOWERKSTATT: Zahnräder, die wirklich ineinandergreifen ===== */
+  S.auto = function () {
+    var MO = .17;
+    function rad(n, b, loch) {
+      var R = MO * n / 2, v = [], ix = [], um = [], i, k; for (i = 0; i < n; i++) [[-.36, -1.05], [-.25, -.2], [-.13, .88], [.13, .88], [.25, -.2], [.36, -1.05]].forEach(function (p) { var w = (i + p[0]) / n * PI * 2, r = R + p[1] * MO; um.push([cos(w) * r, sin(w) * r]); });
+      function fl(a, c, d, e, N, f) { var o = v.length / 9; [a, c, d, e].forEach(function (p) { v.push(p[0], p[1], p[2], N[0], N[1], N[2], f, f, f); }); ix.push(o, o + 1, o + 2, o, o + 2, o + 3); }
+      var L = um.length, FA = .035; for (i = 0; i < L; i++) { var a = um[i], c = um[(i + 1) % L], N = norm([c[1] - a[1], -(c[0] - a[0]), 0]), s = 1 - FA / R * .8, a2 = [a[0] * s, a[1] * s], c2 = [c[0] * s, c[1] * s], w = Math.atan2(a[1], a[0]), w2 = Math.atan2(c[1], c[0]);
+        fl([a[0], a[1], -b], [c[0], c[1], -b], [c[0], c[1], b - FA], [a[0], a[1], b - FA], N, 1); fl([a[0], a[1], b - FA], [c[0], c[1], b - FA], [c2[0], c2[1], b], [a2[0], a2[1], b], norm([N[0], N[1], 1]), 1);
+        var r1 = R * .80, r2 = R * .74, r3 = Math.max(loch + .10, R * .36); var P = function (w, r, z) { return [cos(w) * r, sin(w) * r, z]; };
+        fl([a2[0], a2[1], b], [c2[0], c2[1], b], P(w2, r1, b), P(w, r1, b), [0, 0, 1], 1); fl(P(w, r1, b), P(w2, r1, b), P(w2, r2, b - .09), P(w, r2, b - .09), norm([-cos(w), -sin(w), .7]), 1); fl(P(w, r2, b - .09), P(w2, r2, b - .09), P(w2, r3, b - .09), P(w, r3, b - .09), [0, 0, 1], .86); fl(P(w, r3, b - .09), P(w2, r3, b - .09), P(w2, r3 - .04, b + .03), P(w, r3 - .04, b + .03), norm([cos(w), sin(w), .5]), 1); fl(P(w, r3 - .04, b + .03), P(w2, r3 - .04, b + .03), P(w2, loch, b + .03), P(w, loch, b + .03), [0, 0, 1], 1); fl(P(w, loch, b + .03), P(w2, loch, b + .03), P(w2, loch, -b), P(w, loch, -b), [-cos(w), -sin(w), 0], .5); }
+      return netz(v, ix);
+    }
+    var Z = [{ n: 22, w: 0 }, { n: 13, an: 0, phi: .62 }, { n: 10, an: 0, phi: 2.45 }, { n: 16, an: 1, phi: 2.02 }, { n: 9, an: 0, phi: -.72 }, { n: 12, an: 0, phi: -1.72 }];
+    var m = einmal("getriebe", function () { var bo = drehteil([[.001, .30], [.10, .30], [.12, .28], [.12, -.3]], 24); return { r: Z.map(function (q) { return rad(q.n, .15, .13); }), b: netz(bo[0], bo[1]) }; });
+    var pos = [[0, 0]], z = { v: 2.5, w: 0, x: 0, y: 0 }; Z.forEach(function (q, i) { if (i) { var d = MO * (Z[q.an].n + q.n) / 2 + .012; pos[i] = [pos[q.an][0] + cos(q.phi) * d, pos[q.an][1] + sin(q.phi) * d]; } });
+    return {
+      tipp: function () { z.v += 7; }, wahl: function () {},
+      bild: function (st, dt) {
+        if (st.aktiv) z.v += st.vx * dt * 16; z.v += ((z.v < 0 ? -.55 : .55) - z.v) * (1 - Math.exp(-.8 * dt)); z.v = clamp(z.v, -9, 9); z.w += z.v * dt + st.dp * 5; folge(z, "x", st.x - .5, 4, dt); folge(z, "y", st.y - .5, 4, dt);
+        var W = [], G = kette(dreh(1, -.34 + z.x * .5), dreh(0, -.30 + z.y * .35)), D = [], bo = [];
+        Z.forEach(function (q, i) { if (!i) W[0] = z.w; else { var o = Z[q.an]; W[i] = -(W[q.an] - q.phi) * o.n / q.n + q.phi + PI + PI / q.n; } var an = hop((st.alter - .1 - i * .13) / .75), zz = (1 - an) * 6 + st.p * [0, .9, 1.5, .4, 1.2, .7][i]; var M = kette(G, lage(pos[i][0], pos[i][1], zz)); var f = i === 1 ? [1, .80, .18, .75] : i === 5 ? [.10, .10, .11, .8] : [.50, .52, .56, -.6]; D.push({ m: m.r[i], d: [[kette(M, dreh(2, W[i])), f[0], f[1], f[2], f[3]]] }); bo.push([kette(M, dreh(0, PI / 2)), .16, .16, .18, .9]); });
+        D.push({ m: m.b, d: bo }); var b = st.breit; koerper(D, { linse: linse(.62, st.asp, b ? .40 : .12, b ? 0 : .04 - Math.max(0, (st.unten || 0) - .2) * .7), von: [.1, .1, (b ? 7.4 : Math.max(7, 6.4 / st.asp)) - st.p * .6], auf: [.1, .1, 0], himmel: [.98, .95, .93], boden: [.62, .26, .17], radius: 3.4, licht: [-.5, .75, .85] });
+      }
+    };
+  };
+
+  /* ===== BLUMENLADEN: ein Strauß, der aufblüht ===== */
+  S.blumen = function () {
+    var PAL = [["#f0567f", "#ffb3a7", "#fff1e6"], ["#ffb81f", "#ff7a3c", "#fff3c9"], ["#ffffff", "#fbe3ea", "#f3f0ff"], ["#7a4fd0", "#c79bf2", "#ff9ccb"]].map(function (a) { return a.map(hex); }), fi = 0;
+    var m = einmal("blume", function () {
+      function blatt(sp, br, wo) { var v = [], ix = [], U = 12, V = 6, i, j, P = function (u, w) { var b = br * Math.pow(sin(PI * Math.pow(u, .72) * .96 + .02), .8), x = w * b; return [x, u - .0, sp * u * u - .55 * x * x / Math.max(.05, br) * (1 - u * .4) * -1 + wo * sin(w * 6) * u * u]; };
+        for (i = 0; i <= U; i++) for (j = 0; j <= V; j++) { var u = i / U, w = j / V * 2 - 1, p = P(u, w), a = P(Math.min(1, u + .02), w), b = P(Math.max(0, u - .02), w), c = P(u, w + .05), d = P(u, w - .05), n = norm(kreuz([c[0] - d[0], c[1] - d[1], c[2] - d[2]], [a[0] - b[0], a[1] - b[1], a[2] - b[2]])), h = mix(.72, 1, weich(0, .55, u)) * (1 - .07 * Math.abs(sin(w * 9)) * (1 - u)); v.push(p[0], p[1], p[2], n[0], n[1], n[2], h, h, h); }
+        for (i = 0; i < U; i++) for (j = 0; j < V; j++) { var q = i * (V + 1) + j; ix.push(q, q + 1, q + V + 2, q, q + V + 2, q + V + 1); } return netz(v, ix); }
+      var st = drehteil([[1, 0], [1, 1]], 8), pa = [], k = drehteil([[.001, 0], [.20, .02], [.23, .25], [.40, .85], [.82, 1.62], [.80, 1.63], [.38, .88], [.20, .3]], 60);
+      for (var i = 0; i < k[0].length; i += 9) { var w = Math.atan2(k[0][i + 2], k[0][i]), f = 1 + .055 * sin(w * 11) * weich(.2, 1.6, k[0][i + 1]); k[0][i] *= f; k[0][i + 2] *= f; k[0][i + 1] += .10 * sin(w * 5 + 1) * weich(1, 1.6, k[0][i + 1]); var c = .95 + .05 * sin(w * 11); k[0][i + 6] = c; k[0][i + 7] = c; k[0][i + 8] = c; }
+      return { p: blatt(.20, .36, .012), l: blatt(-.25, .24, 0), s: netz(st[0], st[1]), k: netz.apply(0, kugel(8)), t: netz(k[0], k[1]) };
+    });
+    var BL = [[0, .92, .32, .60, 0], [-.74, .70, .22, .52, 1], [.76, .74, .16, .54, 2], [-.40, 1.40, -.10, .46, 2], [.42, 1.42, -.08, .50, 1], [-1.05, 1.22, -.22, .38, 0], [1.08, 1.26, -.26, .38, 0], [.02, 1.86, -.30, .38, 1]], z = { zu: 0, dreh: 0 }, feld = BL.map(function () { return { x: 0, y: 0 }; }), far = BL.map(function (b) { return PAL[0][b[4]].slice(); });
+    return {
+      wahl: function (i) { fi = i; z.zu = .8; }, tipp: function () { z.zu = 1; },
+      bild: function (st, dt) {
+        z.zu = Math.max(0, z.zu - dt * 1.1); folge(z, "dreh", (st.x - .5) * .7 + (st.ruhe ? sin(st.t * .5) * .16 : 0), 4, dt); var B = dreh(1, z.dreh), pet = [], bl = [], stl = [], kn = [], fuss = [0, -1.25, 0], b = st.breit, W = b ? 5.6 : 3.1;
+        BL.forEach(function (q, i) {
+          var mx = (st.x - (b ? .72 : .5)) * W * (b ? 1.2 : 1), my = (.45 - st.y) * 5 + 1, nah = Math.exp(-(Math.pow(q[0] - mx, 2) + Math.pow(q[1] - my, 2)) * .8), f = feld[i]; feder(f, "x", clamp(st.vx * .28 * nah, -.5, .5) + sin(st.t * 1.1 + i) * .022, 55, 5, dt); feder(f, "y", clamp(-st.vy * .22 * nah, -.4, .4) + cos(st.t * .9 + i * 2) * .015, 55, 5, dt);
+          var rein = clamp((st.alter - .1 - i * .10) / 1.1, 0, 1), w = 1 - Math.pow(1 - rein, 3), auf = weich(.35, 1.5, st.alter - i * .10) * (1 - weich(0, 1, z.zu) * .8), sp = 1 + st.p * .22, X = q[0] * sp + f.x, Y = mix(-.7, q[1] * (1 + st.p * .10), w) + f.y, Zz = q[2] + st.p * .2, g = q[3] * w * (1 + st.p * .18) + .001;
+          var ri = norm([X * .55 + f.x, .42 + f.y, 1.05 + q[2]]), xx = norm(kreuz([0, 1, 0], ri)), yy = kreuz(ri, xx), K = kette(B, new Float32Array([xx[0], xx[1], xx[2], 0, yy[0], yy[1], yy[2], 0, ri[0], ri[1], ri[2], 0, X, Y, Zz, 1]), lage(0, 0, 0, g)), c = far[i]; for (var a = 0; a < 3; a++) c[a] += (PAL[fi][q[4]][a] - c[a]) * (1 - Math.exp(-3 * dt));
+          [[5, .50, .40, .10], [8, .78, .78, .04], [11, 1.0, 1.22, 0]].forEach(function (r, ri2) { for (var j = 0; j < r[0]; j++) { var o = r[2] * mix(.25, 1, auf) + (zufall(i * 31 + j * 7 + ri2) - .5) * .14, s = r[1] * (.94 + .12 * zufall(i + j * 3)), h = 1 - ri2 * .05 + (zufall(j + ri2 * 5 + i) - .5) * .08; pet.push([kette(K, dreh(2, (j + ri2 * .5) / r[0] * PI * 2 + i), lage(0, .05, r[3]), dreh(0, PI / 2 - o), lage(0, 0, 0, s, s, s)), c[0] * h, c[1] * h, c[2] * h, .16]); } });
+          for (var j = 0; j < 14; j++) { var aa = j * 2.4, rr = .035 * Math.sqrt(j); kn.push([kette(K, lage(cos(aa) * rr, sin(aa) * rr, .15 - rr * .3, .032)), .98, .80, .28, .3]); }
+          var e = [fuss[0] - X, fuss[1] - Y, fuss[2] - Zz], l = Math.hypot(e[0], e[1], e[2]), y = [e[0] / l, e[1] / l, e[2] / l], x = norm(kreuz(y, [0, 0, 1])), k = kreuz(x, y), t = .024; stl.push([mul(B, new Float32Array([x[0] * t, x[1] * t, x[2] * t, 0, e[0], e[1], e[2], 0, k[0] * t, k[1] * t, k[2] * t, 0, X, Y, Zz, 1])), .34, .56, .28, .3]);
+        });
+        for (var i = 0; i < 16; i++) { var w = i / 16 * PI * 2 + .3, an = 1 - Math.pow(1 - clamp((st.alter - .2 - i * .03) / 1, 0, 1), 3), gr = (.55 + .28 * zufall(i)) * an + .001, h = .9 + .25 * zufall(i * 3); bl.push([kette(B, lage(cos(w) * .55, -.05 + .35 * zufall(i * 7), sin(w) * .40 - .05), dreh(1, PI / 2 - w), dreh(0, .55 + .25 * zufall(i * 5) + sin(st.t * 1.2 + i) * .03), lage(0, 0, 0, gr)), .30 * h, .52 * h, .30 * h, .35]); }
+        koerper([{ m: m.p, d: pet }, { m: m.l, d: bl }, { m: m.s, d: stl }, { m: m.k, d: kn }, { m: m.t, d: [[kette(B, lage(0, -1.62, 0, 1.08, 1, .95)), .99, .95, .88, .12]] }], { linse: linse(.62, st.asp, b ? .42 : .04, b ? -.02 : .06 - Math.max(0, (st.unten || 0) - .2) * .8), von: [0, .9, (b ? 6.3 : Math.max(6.4, 4.5 / st.asp)) - st.p * 1.1], auf: [0, .32 + st.p * .4, 0], himmel: [1, .97, 1], boden: [.60, .50, .66], radius: 2.7, licht: [-.5, .8, .8] });
+      }
+    };
+  };
+
   /* ---------- Ablauf ---------- */
   var akt = null, st = null, lauf = 0, vorher = 0, sicht = true, ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches, guete = 1, lang = 0, io = null, tot = false;
   if (gl) { leer = gl.createVertexArray(); cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); tot = true; stopp(); cv.remove(); }); }

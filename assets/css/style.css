@@ -51,6 +51,8 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .branchen [aria-pressed=true]{background:var(--tinte);color:#fff}
 .preis{font-size:.95rem;margin-top:.9rem}
 .preis b{display:block;font-size:1.0625rem;font-weight:700}
+.fehlt{font-size:.95rem;margin-top:.7rem;max-width:34rem}
+@media(max-width:999px){.fehlt{display:none}}
 .fenster{position:relative;border-radius:8px;background:#fff;box-shadow:0 30px 60px -28px rgba(20,32,43,.55);transition:transform .35s ease-out}
 .leiste{display:flex;justify-content:space-between;gap:1rem;padding:.6rem 1rem;font-size:.95rem;font-weight:600;white-space:nowrap}
 .leiste span{overflow:hidden;text-overflow:ellipsis}.leiste small{color:var(--leise);font-size:.85rem;font-weight:500}
@@ -129,11 +131,18 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .b-restaurant h3{font-size:clamp(1.9rem,8.4cqw,3.4rem);max-width:8em}
 .b-restaurant .cta{border-radius:99px;font-size:1.25rem}
 /* Objekt rechts, Text links; im Hochformat steht der Text auf ruhigem Grund */
-.b-imbiss .held::before,.b-fahrrad .held::before,.b-praxis .held::before{content:"";position:absolute;inset:auto 0 0;height:36%;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--g) 34%,color-mix(in srgb,var(--g) 78%,transparent) 66%,color-mix(in srgb,var(--g) 0%,transparent))}
-.b-imbiss .fuss,.b-fahrrad .fuss,.b-praxis .fuss,.b-imbiss .name,.b-fahrrad .name,.b-praxis .name{z-index:2}
-@container (min-aspect-ratio:1/1){.bsp:not(.b-friseur,.b-handwerk) .fuss{right:50%;justify-content:flex-start}.b-friseur h3,.b-handwerk h3{max-width:none}.b-imbiss .fuss h3{flex-basis:100%}.b-imbiss .held::before,.b-fahrrad .held::before,.b-praxis .held::before,.b-hund .held::before{display:none}
+.b-imbiss .held::before,.b-fahrrad .held::before,.b-praxis .held::before,.b-auto .held::before,.b-blumen .held::before{content:"";position:absolute;inset:auto 0 0;height:36%;z-index:1;pointer-events:none;background:linear-gradient(0deg,var(--g) 34%,color-mix(in srgb,var(--g) 78%,transparent) 66%,color-mix(in srgb,var(--g) 0%,transparent))}
+.b-auto .fuss,.b-blumen .fuss,.b-auto .name,.b-blumen .name,.b-imbiss .fuss,.b-fahrrad .fuss,.b-praxis .fuss,.b-imbiss .name,.b-fahrrad .name,.b-praxis .name{z-index:2}
+@container (min-aspect-ratio:1/1){.bsp:not(.b-friseur,.b-handwerk) .fuss{right:50%;justify-content:flex-start}.b-friseur h3,.b-handwerk h3{max-width:none}.b-imbiss .fuss h3{flex-basis:100%}.b-imbiss .held::before,.b-fahrrad .held::before,.b-praxis .held::before,.b-hund .held::before,.b-auto .held::before,.b-blumen .held::before{display:none}
 .b-kosmetik.bsp .fuss{right:36%}
-.b-cafe .name,.b-hund .name,.b-praxis .name,.b-imbiss .name{right:46%}.b-kosmetik .held::before{background:linear-gradient(90deg,#f3e6df,#f3e6dfd0 34%,#f3e6df00 66%)}}
+.b-cafe .name,.b-baeckerei .name,.b-auto .name,.b-blumen .name,.b-hund .name,.b-praxis .name,.b-imbiss .name{right:46%}.b-kosmetik .held::before{background:linear-gradient(90deg,#f3e6df,#f3e6dfd0 34%,#f3e6df00 66%)}}
+.b-baeckerei{--g:#ffe1a0;--t:#4a230c;--a:#8a3d0f;font-family:Fraunces,Georgia,serif;font-weight:500}
+.b-baeckerei .name{--klein:.16;font-weight:600;letter-spacing:-.045em;line-height:.9;color:var(--a)}.b-baeckerei h3{letter-spacing:-.03em}.b-baeckerei .cta{border-radius:99px;color:#fff}.b-baeckerei .plus{color:#8a3d0f}
+.b-auto{--g:#ff6a45;--t:#1a0f0c;font-family:Archivo,sans-serif}
+.b-auto .name{font-weight:900;font-stretch:75%;letter-spacing:-.035em;line-height:.88}.b-auto h3{font-weight:750;letter-spacing:-.03em}.b-auto .cta{color:#fff}
+.b-blumen{--g:#d6c4f7;--t:#3a1446;font-family:Cormorant,Georgia,serif}
+.b-blumen .name{--hoch:.2;--klein:.17;line-height:.86;letter-spacing:-.035em}.b-blumen h3{font-size:clamp(1.9rem,8.4cqw,3.2rem);max-width:9em;line-height:.95}.b-blumen .cta{border-radius:99px;font-size:1.25rem;color:#fff}
+.b-blumen .posten{font-size:1.5rem}.b-blumen .kal-zeile,.b-blumen .kal-text{font-size:1.35rem}.b-blumen .kal-zeile button,.b-baeckerei .kal-zeile button{border-radius:99px}
 .ohne .name{color:var(--t)}
 
 /* Vollbild */

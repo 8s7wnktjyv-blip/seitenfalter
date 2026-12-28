@@ -1,4 +1,4 @@
-/* SEITENFALTER: Inhalte der neun Beispiele. Texte, Preise und Zeiten sind erfunden. */
+/* SEITENFALTER: Inhalte der zwölf Beispiele. Texte, Preise und Zeiten sind erfunden. */
 window.BEISPIELE = {
   friseur: { titel: "Friseur", muster: "Salon Kante", ton: "#cfe0ea", satz: "Sitzt. Auch morgen früh.", satz2: "Deine neue Farbe, gleich hier ausprobiert.", tipp: "Streich durchs Haar", knopf: "Termin sichern", termin: "Termin",
     wahl: ["Haarfarbe", ["Kupfer", "#a5562c"], ["Blond", "#dcb67c"], ["Schwarz", "#23202a"], ["Rot", "#b3251c"], ["Rosé", "#dd86ab"]],
@@ -24,5 +24,12 @@ window.BEISPIELE = {
     listen: [["Service", ["Inspektion", "59 €"], ["Bikefitting", "149 €"], ["Schlauch wechseln", "ab 19 €"], ["E-Bike-Check", "79 €"]], ["Offen", ["Dienstag bis Freitag", "9 bis 18 Uhr"], ["Samstag", "9 bis 14 Uhr"]]] },
   restaurant: { titel: "Restaurant", muster: "Gasthaus zur Linde", ton: "#ecd3cd", satz: "Abends wird es hier richtig gut.", satz2: "Dein Glas ist schon voll.", tipp: "Schwenk das Glas", knopf: "Tisch reservieren", termin: "Dein Tisch", zeiten: ["17:30", "18:30", "19:30", "20:30"],
     wahl: ["Wein", ["Rot", "#7d0f22"], ["Rosé", "#ec8d78"], ["Weiß", "#e3c65a"]],
-    listen: [["Aus der Küche", ["Rinderfilet, Trüffeljus", "34 €"], ["Handgemachte Pasta", "19 €"], ["Gebratener Zander", "27 €"], ["Menü in vier Gängen", "59 €"]], ["Geöffnet", ["Dienstag bis Samstag", "17 bis 23 Uhr"], ["Sonntag", "11 bis 15 Uhr"]]] }
+    listen: [["Aus der Küche", ["Rinderfilet, Trüffeljus", "34 €"], ["Handgemachte Pasta", "19 €"], ["Gebratener Zander", "27 €"], ["Menü in vier Gängen", "59 €"]], ["Geöffnet", ["Dienstag bis Samstag", "17 bis 23 Uhr"], ["Sonntag", "11 bis 15 Uhr"]]] },
+  baeckerei: { titel: "Bäckerei", muster: "Bäckerei Krume", ton: "#fdebc4", satz: "Frisch aus dem Ofen, ab sechs.", satz2: "Außen kross, innen weich.", tipp: "Tipp auf die Breze", knopf: "Vorbestellen", termin: "Abholung", zeiten: ["6:30", "7:30", "9:00", "11:00"], bestellung: true,
+    listen: [["Aus dem Ofen", ["Breze", "1,20 €"], ["Buttercroissant", "2,90 €"], ["Sauerteigbrot", "5,80 €"], ["Kuchenstück", "3,90 €"]], ["Geöffnet", ["Montag bis Freitag", "6 bis 18 Uhr"], ["Samstag", "6 bis 13 Uhr"]]] },
+  auto: { titel: "Autowerkstatt", muster: "Werkstatt Adler", ton: "#ffd3c6", satz: "Greift wieder alles ineinander.", satz2: "Zahn für Zahn geprüft.", tipp: "Dreh am Getriebe", knopf: "Termin anfragen", termin: "Werkstatt-Termin",
+    listen: [["Leistungen", ["Inspektion", "ab 149 €"], ["Hauptuntersuchung", "139 €"], ["Reifenwechsel", "39 €"], ["Klimaservice", "89 €"]], ["Erreichbar", ["Montag bis Freitag", "7:30 bis 17:30 Uhr"], ["Samstag", "9 bis 13 Uhr"]]] },
+  blumen: { titel: "Blumenladen", muster: "Blumen & Blatt", ton: "#e5d9fa", satz: "Blumen, die den Tag besser machen.", satz2: "Jeder Strauß ein Einzelstück.", tipp: "Streich über die Blüten", knopf: "Strauß bestellen", termin: "Abholung",
+    wahl: ["Strauß", ["Rosé", "#f0567f"], ["Sonne", "#ffb81f"], ["Weiß", "#ffffff"], ["Lila", "#7a4fd0"]],
+    listen: [["Aus dem Laden", ["Strauß der Woche", "ab 19 €"], ["Trockenstrauß", "ab 24 €"], ["Zimmerpflanzen", "ab 9 €"], ["Hochzeitsblumen", "auf Anfrage"]], ["Offen", ["Dienstag bis Freitag", "9 bis 18 Uhr"], ["Samstag", "9 bis 14 Uhr"]]] }
 };
