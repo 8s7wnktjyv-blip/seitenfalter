@@ -79,7 +79,7 @@
   function beschriften(wurzel) { $$("[data-name]", wurzel).forEach(function (n) { n.textContent = anzeigeName(); einpassen(n); }); }
   function szeneName(wurzel) { var n = $("[data-name]", wurzel), h = n && n.closest(".held"); if (!n) return; var u = (n.offsetTop + n.offsetHeight) / h.clientHeight; h.style.setProperty("--u", u.toFixed(3)); SZ.name(anzeigeName(), u); }
   function szeneStart(wurzel) {
-    var h = $(".held", wurzel), ok = SZ.start(wahl.branche, h, anzeigeName()); h.classList.toggle("ohne", !ok); if (!ok) return;
+    var h = $(".held", wurzel), ok = SZ.start(wahl.branche, h, anzeigeName()); h.classList.toggle("ohne", !ok); if (!ok) { h.style.setProperty("--bild", "url(" + new URL("assets/img/standbild/" + wahl.branche + ".webp", document.baseURI).href + ")"); return; }
     if (wahl.option) SZ.wahl(wahl.option); szeneName(wurzel);
   }
 

@@ -143,7 +143,10 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .b-blumen{--g:#d6c4f7;--t:#3a1446;font-family:Cormorant,Georgia,serif}
 .b-blumen .name{--hoch:.2;--klein:.17;line-height:.86;letter-spacing:-.035em}.b-blumen h3{font-size:clamp(1.9rem,8.4cqw,3.2rem);max-width:9em;line-height:.95}.b-blumen .cta{border-radius:99px;font-size:1.25rem;color:#fff}
 .b-blumen .posten{font-size:1.5rem}.b-blumen .kal-zeile,.b-blumen .kal-text{font-size:1.35rem}.b-blumen .kal-zeile button,.b-baeckerei .kal-zeile button{border-radius:99px}
-.ohne .name{color:var(--t)}
+.ohne .wahl{display:none}
+.ohne{background:var(--bild) 50% 50%/cover no-repeat}
+@container (min-aspect-ratio:1/1){.ohne .fuss{max-width:46%}}
+@media(min-width:760px){.ohne{background-size:contain;background-position:100% 50%}}
 
 /* Vollbild */
 .voll{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#fff;color:var(--tinte)}
