@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/friseur.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=4">
+<link rel="stylesheet" href="assets/css/style.css?v=5">
 </head>
 <body data-branche="friseur">
 
@@ -52,9 +52,13 @@
         <button type="button" data-wahl="praxis" aria-pressed="false">Praxis</button>
         <button type="button" data-wahl="fahrrad" aria-pressed="false">Fahrrad</button>
         <button type="button" data-wahl="restaurant" aria-pressed="false">Restaurant</button>
+        <button type="button" data-wahl="baeckerei" aria-pressed="false">Bäckerei</button>
+        <button type="button" data-wahl="auto" aria-pressed="false">Auto</button>
+        <button type="button" data-wahl="blumen" aria-pressed="false">Blumen</button>
       </div>
     </form>
     <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
+    <p class="fehlt">Deine Branche ist nicht dabei? Kein Problem: Dein Entwurf entsteht trotzdem kostenlos, genau für deinen Betrieb.</p>
   </div>
 
   <div class="fenster">
@@ -98,6 +102,8 @@
     <details><summary>Gehört mir die Domain?</summary><p>Ja. Eine neue Domain registrieren wir auf deinen Namen. Sie gehört dir auch nach der Kündigung. Eine vorhandene Domain kannst du behalten.</p></details>
     <details><summary>Was passiert, wenn ich kündige?</summary><p>Die Website geht zum Vertragsende offline. Du kannst sie vorher kaufen und behalten. Deine letzten 3 Monatsbeiträge rechnen wir auf den Kaufpreis an.</p></details>
     <details><summary>Was kostet die Website nach dem Kauf?</summary><p>Hosting und Domain sind im ersten Jahr enthalten, danach zahlst du beides direkt beim Anbieter. Änderungen kosten nach den ersten 30 Tagen 60 € pro Stunde zzgl. USt.</p></details>
+    <details><summary>Muss ich mich um Technik kümmern?</summary><p>Nein. Im Abo sind Hosting, Domain und Pflege enthalten. Neue Öffnungszeiten, Preise oder Fotos schickst du uns einfach zu, wir bauen sie ein.</p></details>
+    <details><summary>Ich habe schon eine Website. Geht das trotzdem?</summary><p>Ja. Deine Domain kannst du behalten, und wir schauen uns an, welche Inhalte und Bilder wir übernehmen können. Der erste Entwurf ist auch dann kostenlos.</p></details>
   </div>
 </section>
 
@@ -286,7 +292,65 @@
 </article>
 </template>
 
-<script src="assets/js/config.js?v=4"></script>
-<script src="assets/js/app.js?v=4"></script>
+<!-- Beispiel: Bäckerei -->
+<template id="tpl-baeckerei">
+<article class="bsp ba">
+  <div class="ba-held">
+    <p class="ba-kicker">Bäckerei · Konditorei</p>
+    <p class="ba-name" data-name></p>
+    <h3>Frisch aus dem Ofen. Jeden Morgen ab sechs.</h3>
+    <button type="button" class="ba-knopf" data-termin>Vorbestellen</button>
+    <p class="ba-offen">Heute bis 18 Uhr</p>
+    <div class="ba-sonne" aria-hidden="true"></div>
+  </div>
+  <div class="mehr ba-mehr">
+    <section><h4>Aus dem Ofen</h4><ul class="posten"><li>Sauerteigbrot<b>5,80 €</b></li><li>Buttercroissant<b>2,90 €</b></li><li>Breze<b>1,20 €</b></li><li>Kuchenstück<b>3,90 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Montag bis Freitag<b>6 bis 18 Uhr</b></li><li>Samstag<b>6 bis 13 Uhr</b></li><li>Sonntag<b>7 bis 11 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Vorbestellung</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Autowerkstatt -->
+<template id="tpl-auto">
+<article class="bsp au">
+  <div class="au-held">
+    <p class="au-kicker">Meisterwerkstatt · TÜV · Reifen</p>
+    <p class="au-name" data-name></p>
+    <h3>Heute gebracht. Morgen wieder auf der Straße.</h3>
+    <button type="button" class="au-knopf" data-termin>Termin anfragen</button>
+    <p class="au-badge">Leihwagen<br>kostenlos</p>
+  </div>
+  <div class="mehr au-mehr">
+    <section><h4>Leistungen</h4><ul class="posten"><li>Inspektion<b>ab 149 €</b></li><li>TÜV und AU<b>139 €</b></li><li>Reifenwechsel<b>39 €</b></li><li>Klimaservice<b>89 €</b></li></ul></section>
+    <section><h4>Erreichbar</h4><ul class="posten"><li>Montag bis Freitag<b>7.30 bis 17.30 Uhr</b></li><li>Samstag<b>9 bis 13 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Werkstatt-Termin</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Blumenladen -->
+<template id="tpl-blumen">
+<article class="bsp bl">
+  <div class="bl-held">
+    <p class="bl-kicker">Blumen · Sträuße · Hochzeiten</p>
+    <p class="bl-name" data-name></p>
+    <h3>Blumen, die den Tag besser machen.</h3>
+    <button type="button" class="bl-knopf" data-termin>Strauß vorbestellen</button>
+    <div class="bl-blueten" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="mehr bl-mehr">
+    <section><h4>Aus dem Laden</h4><ul class="posten"><li>Strauß der Woche<b>ab 19 €</b></li><li>Hochzeitsblumen<b>auf Anfrage</b></li><li>Trauerfloristik<b>ab 45 €</b></li><li>Zimmerpflanzen<b>ab 9 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 18 Uhr</b></li><li>Samstag<b>9 bis 14 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Vorbestellung</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<script src="assets/js/config.js?v=5"></script>
+<script src="assets/js/app.js?v=5"></script>
 </body>
 </html>

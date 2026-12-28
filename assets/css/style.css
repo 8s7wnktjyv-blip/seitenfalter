@@ -277,7 +277,7 @@ body[data-branche=fahrrad]{--ton:#dbe7f5}
 
 /* Restaurant: dunkel, ruhig, hochwertig */
 body[data-branche=restaurant]{--ton:#e9e0d2}
-.branchen button:nth-child(9){grid-column:1/-1;border-left:0;border-top:2px solid var(--tinte)}
+.branchen button:nth-child(9){border-left:0}
 .re{background:#1d1712;color:#f3ead9;--voll:#f3ead9;--leer:#1d1712;font-family:Cormorant,Georgia,serif}
 .re-held{position:relative;height:100%;min-height:520px;padding:8% 7%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;background:radial-gradient(560px 380px at 88% -8%,rgba(201,148,74,.35),transparent 62%),linear-gradient(180deg,#241b13,#17110c)}
 .voll .re-held{height:min(86svh,900px)}
@@ -293,3 +293,49 @@ body[data-branche=restaurant]{--ton:#e9e0d2}
 .re-mehr .posten li{font-size:1.4rem}
 .re .kal-text{font-size:1.3rem}
 .re .kal-zeile{font-size:1.15rem}
+
+/* Zwölf Branchen: Bäckerei, Autowerkstatt, Blumenladen */
+body[data-branche=baeckerei]{--ton:#f7e8cf}
+body[data-branche=auto]{--ton:#e3e6ea}
+body[data-branche=blumen]{--ton:#e9eee2}
+.fehlt{margin-top:.6rem;color:var(--leise);font-size:.95rem;max-width:44ch}
+
+.ba{background:#fff7e8;color:#5a3418;--voll:#5a3418;--leer:#fff;font-family:Fredoka,sans-serif;font-weight:600}
+.ba-held{position:relative;height:100%;min-height:520px;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.voll .ba-held{height:min(86svh,900px)}
+.ba-kicker{letter-spacing:.18em;text-transform:uppercase;font-size:.95rem;color:#c06a1d}
+.ba-name{font-size:clamp(2.7rem,12.5cqw,5.2rem);font-weight:700;line-height:.92;margin:1rem 0;color:#8a4b16}
+.ba-held h3{position:relative;z-index:1;font-size:clamp(1.8rem,5cqw,3rem);max-width:12em}
+.ba-knopf{position:relative;z-index:1;margin-top:auto;min-height:52px;padding:.6rem 1.6rem;border-radius:99px;background:#5a3418;color:#fff;font-weight:700}
+.ba-offen{position:relative;z-index:1;margin-top:1rem;padding:.5rem 1.1rem;border-radius:99px;background:#fff;font-size:1.05rem}
+.ba-sonne{position:absolute;right:-80px;bottom:-80px;width:280px;height:280px;border-radius:50%;background:radial-gradient(circle at 40% 36%,#ffd98a,#f2a93b 62%,#e07b24);box-shadow:0 0 0 24px rgba(255,255,255,.65)}
+.ba-mehr section:nth-child(2){background:#5a3418;color:#fff}
+
+.au{background:#16181d;color:#f2f4f7;--voll:#f2f4f7;--leer:#16181d}
+.au-held{position:relative;height:100%;min-height:520px;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;background:repeating-linear-gradient(-45deg,transparent 0 54px,rgba(255,196,0,.07) 54px 56px),#16181d}
+.voll .au-held{height:min(86svh,900px)}
+.au-kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#ffc400}
+.au-name{font-size:clamp(2.7rem,12.5cqw,5.2rem);font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.9;margin:1rem 0;color:#fff}
+.au-held h3{position:relative;z-index:1;font-size:clamp(1.7rem,4.6cqw,2.8rem);font-weight:750;max-width:14em}
+.au-knopf{position:relative;z-index:1;margin-top:auto;min-height:52px;padding:.6rem 1.5rem;background:#ffc400;color:#16181d;font-weight:800;border-radius:4px}
+.au-badge{position:absolute;right:5%;bottom:6%;background:#fff;color:#16181d;font-weight:800;text-align:center;padding:.8rem 1rem;border-radius:4px;line-height:1.15;transform:rotate(3deg)}
+.au-held::after{content:"AUTO";position:absolute;right:-.05em;top:30%;font-weight:900;font-style:italic;font-stretch:70%;font-size:10rem;color:transparent;-webkit-text-stroke:2px rgba(255,196,0,.28);pointer-events:none}
+.au-mehr section{background:#1e2129}
+.au-mehr section:nth-child(2){background:#ffc400;color:#16181d}
+
+.bl{background:#f7f3ec;color:#3d4a35;--voll:#3d4a35;--leer:#fff;font-family:Cormorant,Georgia,serif}
+.bl-held{position:relative;height:100%;min-height:520px;padding:7% 6%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;background:radial-gradient(520px 340px at 92% -6%,#e5d9e2,transparent 65%),#f7f3ec}
+.voll .bl-held{height:min(86svh,900px)}
+.bl-kicker{letter-spacing:.22em;text-transform:uppercase;font-size:1rem;color:#9a5f74}
+.bl-name{font-size:clamp(3rem,11cqw,5.5rem);line-height:.95;margin:1rem 0}
+.bl-held h3{position:relative;z-index:1;font-size:clamp(1.9rem,5.4cqw,3rem);line-height:1.05;max-width:11em}
+.bl-knopf{position:relative;z-index:1;margin-top:auto;min-height:52px;padding:.5rem 1.7rem;border-radius:99px;background:#3d4a35;color:#fff;font-size:1.25rem}
+.bl-blueten{position:absolute;right:-30px;bottom:6%;width:230px;height:230px}
+.bl-blueten i{position:absolute;border-radius:50% 50% 50% 4px;background:rgba(181,101,118,.4)}
+.bl-blueten i:nth-child(1){width:150px;height:150px;right:20px;bottom:40px;transform:rotate(38deg)}
+.bl-blueten i:nth-child(2){width:105px;height:105px;right:120px;bottom:0;background:rgba(122,143,106,.45);transform:rotate(-24deg)}
+.bl-blueten i:nth-child(3){width:74px;height:74px;right:8px;bottom:150px;background:rgba(201,148,74,.45);transform:rotate(70deg)}
+.bl-mehr .posten li{font-size:1.4rem}
+.bl-mehr section:nth-child(2){background:#fff}
+.bl .kal-text{font-size:1.3rem}
+.bl .kal-zeile{font-size:1.15rem}

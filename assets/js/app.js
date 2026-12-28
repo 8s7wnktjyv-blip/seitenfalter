@@ -16,7 +16,10 @@
     hund: { titel: "Hundesalon", muster: "Fell & Fein" },
     praxis: { titel: "Praxis", muster: "Praxis Bewegt" },
     fahrrad: { titel: "Fahrradladen", muster: "Radhaus Nord" },
-    restaurant: { titel: "Restaurant", muster: "Gasthaus zur Linde" }
+    restaurant: { titel: "Restaurant", muster: "Gasthaus zur Linde" },
+    baeckerei: { titel: "Bäckerei", muster: "Bäckerei Krume" },
+    auto: { titel: "Autowerkstatt", muster: "Werkstatt Adler" },
+    blumen: { titel: "Blumenladen", muster: "Blumen & Blatt" }
   };
   var wahl = { name: "", branche: "friseur", paket: "", modus: "monatlich" };
   var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
