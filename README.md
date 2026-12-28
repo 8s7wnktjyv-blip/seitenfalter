@@ -6,6 +6,7 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Kontakt, Impressum-Angaben, Preise und Pakete: `assets/js/config.js`
 - Texte und die drei Beispiele: `index.html`
 - „ab 39 €“ steht zusätzlich in `index.html` (Titel, Beschreibung, Einstieg)
+- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=2` hochzählen, sonst zeigen Handys noch die alte Fassung
 
 ## Aufbau
 1. Einstieg mit Live-Vorschau: Name und Branche eingeben, das Beispiel klappt wie zwei Flügel auf. Die Seite nimmt die Farbe der Branche an.
