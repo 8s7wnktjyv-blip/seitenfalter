@@ -646,7 +646,7 @@ window.Szenen = (function () {
       var b = new Image(); b.crossOrigin = "anonymous"; b.onload = function () {
         if (tot2) return; gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); fa[i] = b.naturalWidth / b.naturalHeight; da[i] = 1; los(); if (api.fertig) api.fertig();
-      }; b.src = url;
+      }; b.onerror = function () { /* Notfall: Foto als normaler Hintergrund */ if (!tot2 && i === 0) { cv.parentNode.style.background = "url('" + url + "') 50% 50%/cover"; } }; b.src = url;
     });
     function lauf(p, z, setz) { gl.useProgram(p); if (p.u.px) gl.uniform2f(p.u.px, 1 / z.a.w, 1 / z.a.h); setz(p.u); flaeche(p, z.b); z.tausch(); }
     return {
