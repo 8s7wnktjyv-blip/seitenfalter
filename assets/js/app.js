@@ -10,7 +10,12 @@
   var BRANCHEN = {
     friseur: { titel: "Friseur", muster: "Salon Kante" },
     kosmetik: { titel: "Kosmetik", muster: "Studio Mira" },
-    imbiss: { titel: "Imbiss", muster: "Heiß & Fettig" }
+    imbiss: { titel: "Imbiss", muster: "Heiß & Fettig" },
+    handwerk: { titel: "Handwerk", muster: "Meisterbetrieb Wolf" },
+    cafe: { titel: "Café", muster: "Café Sonnenschein" },
+    hund: { titel: "Hundesalon", muster: "Fell & Fein" },
+    praxis: { titel: "Praxis", muster: "Praxis Bewegt" },
+    fahrrad: { titel: "Fahrradladen", muster: "Radhaus Nord" }
   };
   var wahl = { name: "", branche: "friseur", paket: "", modus: "monatlich" };
   var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
@@ -188,4 +193,14 @@
 
   preise();
   zeigen(false);
+
+  /* Sanftes Einblenden beim Scrollen */
+  if (!ruhig && "IntersectionObserver" in window) {
+    var ziele = $$(".probe-text, .probe-bild, .pakete-kopf, .paket, .fragen h2, .fragen details, .kontakt h2, .kontakt p");
+    ziele.forEach(function (el) { el.classList.add("auftritt"); });
+    var beobachter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("da"); beobachter.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    ziele.forEach(function (el) { beobachter.observe(el); });
+  }
 })();

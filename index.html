@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/friseur.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=2">
+<link rel="stylesheet" href="assets/css/style.css?v=3">
 </head>
 <body data-branche="friseur">
 
@@ -46,6 +46,11 @@
         <button type="button" data-wahl="friseur" aria-pressed="true">Friseur</button>
         <button type="button" data-wahl="kosmetik" aria-pressed="false">Kosmetik</button>
         <button type="button" data-wahl="imbiss" aria-pressed="false">Imbiss</button>
+        <button type="button" data-wahl="handwerk" aria-pressed="false">Handwerk</button>
+        <button type="button" data-wahl="cafe" aria-pressed="false">Café</button>
+        <button type="button" data-wahl="hund" aria-pressed="false">Hundesalon</button>
+        <button type="button" data-wahl="praxis" aria-pressed="false">Praxis</button>
+        <button type="button" data-wahl="fahrrad" aria-pressed="false">Fahrrad</button>
       </div>
     </form>
     <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
@@ -86,6 +91,7 @@
   <h2>Gut zu wissen.</h2>
   <div>
     <details><summary>Wie lange dauert es?</summary><p>Den ersten Entwurf bekommst du meist innerhalb von 5 Werktagen. Online geht deine Website in der Regel 2 Wochen, nachdem alle Inhalte da sind.</p></details>
+    <details><summary>Kostet der erste Entwurf etwas?</summary><p>Nein. Der erste Entwurf deiner Startseite ist kostenlos und unverbindlich. Du entscheidest erst, wenn du ihn gesehen hast.</p></details>
     <details><summary>Wer liefert Texte und Bilder?</summary><p>Du gibst uns die wichtigsten Infos, wir schreiben die Texte. Eigene Fotos wirken am besten. Fehlen sie, nutzen wir passende lizenzierte Bilder.</p></details>
     <details><summary>Was zählt als kleine Änderung?</summary><p>Zum Beispiel neue Öffnungszeiten, Preise, Texte oder Fotos. Im Abo sind je nach Paket 30, 60 oder 120 Minuten im Monat enthalten. Nicht genutzte Zeit verfällt. Alles darüber kostet 60 € pro Stunde zzgl. USt., und wir fangen erst nach deiner Freigabe an.</p></details>
     <details><summary>Gehört mir die Domain?</summary><p>Ja. Eine neue Domain registrieren wir auf deinen Namen. Sie gehört dir auch nach der Kündigung. Eine vorhandene Domain kannst du behalten.</p></details>
@@ -165,7 +171,100 @@
 </article>
 </template>
 
-<script src="assets/js/config.js?v=2"></script>
-<script src="assets/js/app.js?v=2"></script>
+
+<!-- Beispiel: Handwerk -->
+<template id="tpl-handwerk">
+<article class="bsp hw">
+  <div class="hw-held">
+    <p class="hw-kicker">Meisterbetrieb · Festpreis vor Beginn</p>
+    <p class="hw-name" data-name></p>
+    <h3>Sauber gemacht. Termintreu. Ohne Überraschungen.</h3>
+    <button type="button" class="hw-knopf" data-termin>Kostenlos anfragen</button>
+    <p class="hw-badge">Notdienst<br>bis 20 Uhr</p>
+  </div>
+  <div class="mehr hw-mehr">
+    <section><h4>Leistungen</h4><ul class="posten"><li>Bad komplett<b>ab 8.900 €</b></li><li>Heizung warten<b>129 €</b></li><li>Rohr reinigen<b>ab 149 €</b></li><li>Kleinreparatur<b>ab 69 €</b></li></ul></section>
+    <section><h4>Erreichbar</h4><ul class="posten"><li>Montag bis Freitag<b>7 bis 17 Uhr</b></li><li>Notdienst<b>bis 20 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Rückruf</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Café -->
+<template id="tpl-cafe">
+<article class="bsp ca">
+  <div class="ca-held">
+    <p class="ca-kicker">Café · Frühstück · Kuchen</p>
+    <p class="ca-name" data-name></p>
+    <h3>Der erste Kaffee des Tages, wie er sein soll.</h3>
+    <p class="ca-offen">Heute ab 8 Uhr geöffnet</p>
+    <div class="ca-tasse" aria-hidden="true"><span></span></div>
+  </div>
+  <div class="mehr ca-mehr">
+    <section><h4>Auf der Karte</h4><ul class="posten"><li>Frühstück für zwei<b>24 €</b></li><li>Cappuccino<b>3,80 €</b></li><li>Kuchen des Tages<b>4,20 €</b></li><li>Quiche mit Salat<b>9,50 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>8 bis 18 Uhr</b></li><li>Samstag und Sonntag<b>9 bis 17 Uhr</b></li></ul></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Hundesalon -->
+<template id="tpl-hund">
+<article class="bsp hu">
+  <div class="hu-held">
+    <p class="hu-name" data-name></p>
+    <h3>Wellness für deinen besten Freund.</h3>
+    <button type="button" class="hu-knopf" data-termin>Termin sichern</button>
+    <p class="hu-pfote" aria-hidden="true">● ●<br>● ● ●</p>
+  </div>
+  <div class="mehr hu-mehr">
+    <section><h4>Pflege</h4><ul class="posten"><li>Waschen und Föhnen<b>ab 35 €</b></li><li>Schneiden und Stylen<b>ab 55 €</b></li><li>Welpen-Eingewöhnung<b>25 €</b></li><li>Krallen und Pfoten<b>15 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 17 Uhr</b></li><li>Samstag<b>nach Termin</b></li></ul></section>
+    <section class="termin"><h4>Termin</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Praxis -->
+<template id="tpl-praxis">
+<article class="bsp pr">
+  <div class="pr-held">
+    <p class="pr-kicker">Physiotherapie · Alle Kassen</p>
+    <p class="pr-name" data-name></p>
+    <h3>Wieder bewegen, wie es sich gehört.</h3>
+    <button type="button" class="pr-knopf" data-termin>Termin online wählen</button>
+  </div>
+  <div class="mehr pr-mehr">
+    <section><h4>Behandlungen</h4><ul class="posten"><li>Krankengymnastik<b>auf Rezept</b></li><li>Manuelle Therapie<b>auf Rezept</b></li><li>Massage 30 Min.<b>35 €</b></li><li>Präventionskurs<b>ab 89 €</b></li></ul></section>
+    <section><h4>Sprechzeiten</h4><ul class="posten"><li>Montag bis Donnerstag<b>8 bis 19 Uhr</b></li><li>Freitag<b>8 bis 14 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Dein Termin</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<!-- Beispiel: Fahrrad -->
+<template id="tpl-fahrrad">
+<article class="bsp fa">
+  <div class="fa-held">
+    <p class="fa-kicker">Verkauf · Werkstatt · Bikefitting</p>
+    <p class="fa-name" data-name></p>
+    <h3>Dein Rad. Perfekt eingestellt.</h3>
+    <button type="button" class="fa-knopf" data-termin>Werkstatt-Termin</button>
+    <div class="fa-linien" aria-hidden="true"><i></i><i></i><i></i></div>
+  </div>
+  <div class="mehr fa-mehr">
+    <section><h4>Service</h4><ul class="posten"><li>Inspektion<b>59 €</b></li><li>Bikefitting<b>149 €</b></li><li>Schlauch wechseln<b>ab 19 €</b></li><li>E-Bike-Check<b>79 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Freitag<b>9 bis 18 Uhr</b></li><li>Samstag<b>9 bis 14 Uhr</b></li></ul></section>
+    <section class="termin"><h4>Werkstatt</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<script src="assets/js/config.js?v=3"></script>
+<script src="assets/js/app.js?v=3"></script>
 </body>
 </html>

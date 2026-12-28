@@ -195,3 +195,82 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media(max-width:359px){.paket h3{font-size:1.4rem}.paket-preis b{font-size:2.1rem}}
+
+/* Acht Branchen: Auswahl und neue Beispiele */
+body[data-branche=handwerk]{--ton:#e8e2d6}
+body[data-branche=cafe]{--ton:#f3e3cf}
+body[data-branche=hund]{--ton:#dcecdf}
+body[data-branche=praxis]{--ton:#d9ecec}
+body[data-branche=fahrrad]{--ton:#dbe7f5}
+.branchen{grid-template-columns:repeat(4,1fr)}
+.branchen button{font-size:.98rem;padding:0 .2rem}
+.branchen button:nth-child(n+5){border-top:2px solid var(--tinte)}
+.branchen button:nth-child(5){border-left:0}
+@media(max-width:359px){.branchen button{font-size:.86rem}}
+
+.hw{background:#f4efe4;color:#221c12;--voll:#221c12;--leer:#fff}
+.hw-held{position:relative;height:100%;min-height:520px;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden;background:repeating-linear-gradient(-45deg,transparent 0 46px,rgba(180,120,40,.10) 46px 48px),#f4efe4}
+.voll .hw-held{height:min(86svh,900px)}
+.hw-kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#9a5b13}
+.hw-name{font-weight:900;font-stretch:78%;text-transform:uppercase;line-height:.92;letter-spacing:-.01em;margin:1rem 0}
+.hw-held h3{font-size:clamp(1.6rem,4.4cqw,2.6rem);font-weight:700;max-width:16em}
+.hw-knopf{margin-top:auto;min-height:52px;padding:.6rem 1.5rem;background:#221c12;color:#fff;font-weight:700;border-radius:4px}
+.hw-badge{position:absolute;right:5%;bottom:6%;background:#e08a1e;color:#221c12;font-weight:800;text-align:center;padding:.8rem 1rem;border-radius:4px;line-height:1.15;transform:rotate(3deg)}
+.hw-mehr section:nth-child(2){background:#221c12;color:#fff}
+
+.ca{background:#faf3e7;color:#4a2e1b;--voll:#4a2e1b;--leer:#fff;font-family:Cormorant,Georgia,serif}
+.ca-held{position:relative;height:100%;min-height:520px;padding:7% 6%;overflow:hidden}
+.voll .ca-held{height:min(86svh,900px)}
+.ca-kicker{letter-spacing:.22em;text-transform:uppercase;font-size:1rem;color:#a06a3b}
+.ca-name{font-size:clamp(3rem,11cqw,5.5rem);line-height:.95;margin:1rem 0}
+.ca-held h3{font-size:clamp(1.9rem,5.4cqw,3rem);line-height:1.05;max-width:11em}
+.ca-offen{display:inline-block;margin-top:1.6rem;padding:.5rem 1.2rem;border:1.5px solid #a06a3b;border-radius:99px;font-size:1.25rem}
+.ca-tasse{position:absolute;right:-70px;bottom:-70px;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle at 38% 34%,#8a5632,#5b3418 62%,#3d2210);box-shadow:0 0 0 26px #fff,0 0 0 28px #e4cfb2}
+.ca-mehr .posten li{font-size:1.4rem}
+.ca-mehr section:nth-child(2){background:#fff}
+
+.hu{background:#eef6ee;color:#23402a;--voll:#23402a;--leer:#fff;font-family:Fredoka,sans-serif;font-weight:600}
+.hu-held{position:relative;height:100%;min-height:520px;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.voll .hu-held{height:min(86svh,900px)}
+.hu-name{font-weight:700;line-height:.92;color:#2e7d4f}
+.hu-held h3{font-size:clamp(1.8rem,5cqw,3rem);margin-top:1rem;max-width:12em}
+.hu-knopf{margin-top:auto;min-height:52px;padding:.6rem 1.6rem;border-radius:99px;background:#23402a;color:#fff;font-weight:700}
+.hu-pfote{position:absolute;right:6%;bottom:8%;font-size:2.6rem;line-height:.8;color:rgba(46,125,79,.28);letter-spacing:.4rem;transform:rotate(-14deg)}
+.hu-mehr section:nth-child(2){background:#23402a;color:#fff}
+
+.pr{background:#f2f8f8;color:#173f3f;--voll:#0e6e6e;--leer:#fff}
+.pr-held{height:100%;min-height:520px;padding:7% 6%;display:flex;flex-direction:column;align-items:flex-start;background:radial-gradient(520px 340px at 92% -6%,#cde9e9,transparent 65%),#f2f8f8}
+.voll .pr-held{height:min(86svh,900px)}
+.pr-kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#0e6e6e}
+.pr-name{font-size:clamp(2.8rem,10cqw,5rem);font-weight:750;letter-spacing:-.03em;line-height:.98;margin:1rem 0}
+.pr-held h3{font-size:clamp(1.6rem,4.4cqw,2.5rem);font-weight:600;max-width:14em;color:#2c5a5a}
+.pr-knopf{margin-top:auto;min-height:52px;padding:.6rem 1.6rem;border-radius:99px;background:#0e6e6e;color:#fff;font-weight:700}
+.pr-mehr section:nth-child(2){background:#0e6e6e;color:#fff}
+
+.fa{background:#101c2c;color:#eaf2fb;--voll:#eaf2fb;--leer:#101c2c}
+.fa-held{position:relative;height:100%;min-height:520px;padding:6% 5%;display:flex;flex-direction:column;align-items:flex-start;overflow:hidden}
+.voll .fa-held{height:min(86svh,900px)}
+.fa-kicker{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.85rem;color:#7db8dd}
+.fa-name{font-weight:900;font-stretch:70%;text-transform:uppercase;line-height:.9;margin:1rem 0;color:#fff}
+.fa-held h3{font-size:clamp(1.7rem,4.6cqw,2.8rem);font-weight:750;font-style:italic}
+.fa-knopf{margin-top:auto;min-height:52px;padding:.6rem 1.5rem;background:#e08a1e;color:#101c2c;font-weight:800;border-radius:4px}
+.fa-linien{position:absolute;right:-40px;bottom:12%;display:grid;gap:14px;transform:skewX(-24deg)}
+.fa-linien i{display:block;height:10px;background:linear-gradient(90deg,transparent,#7db8dd)}
+.fa-linien i:nth-child(1){width:340px}.fa-linien i:nth-child(2){width:260px;margin-left:80px}.fa-linien i:nth-child(3){width:180px;margin-left:160px}
+.fa-mehr section{background:#16263c}
+.fa-mehr section:nth-child(2){background:#eaf2fb;color:#101c2c}
+
+/* Feinschliff */
+.knopf{transition:background .2s,transform .2s}
+.knopf:hover{transform:translateY(-1px)}
+.knopf:active{transform:translateY(0) scale(.98)}
+.fenster{box-shadow:0 36px 70px -30px rgba(20,32,43,.6)}
+.paket{transition:background .25s}
+.paket:hover{background:rgba(255,255,255,.55)}
+.auftritt{opacity:0;transform:translateY(24px);transition:opacity .7s var(--auf),transform .7s var(--auf)}
+.auftritt.da{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.auftritt{opacity:1;transform:none}}
+.hw-name,.hu-name,.fa-name{font-size:clamp(2.7rem,12.5cqw,5.2rem)}
+.hw-held::after{content:"MEISTER";position:absolute;right:-.1em;top:38%;font-weight:900;font-stretch:70%;font-size:7.5rem;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:2px rgba(154,91,19,.22);transform:rotate(-90deg);transform-origin:center;pointer-events:none}
+.fa-held::after{content:"RAD";position:absolute;right:-.05em;top:30%;font-weight:900;font-style:italic;font-stretch:70%;font-size:11rem;color:transparent;-webkit-text-stroke:2px rgba(125,184,221,.3);pointer-events:none}
+.hu-pfote{font-size:4.2rem}
