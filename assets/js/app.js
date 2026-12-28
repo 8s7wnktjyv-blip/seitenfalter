@@ -15,7 +15,8 @@
     cafe: { titel: "Café", muster: "Café Sonnenschein" },
     hund: { titel: "Hundesalon", muster: "Fell & Fein" },
     praxis: { titel: "Praxis", muster: "Praxis Bewegt" },
-    fahrrad: { titel: "Fahrradladen", muster: "Radhaus Nord" }
+    fahrrad: { titel: "Fahrradladen", muster: "Radhaus Nord" },
+    restaurant: { titel: "Restaurant", muster: "Gasthaus zur Linde" }
   };
   var wahl = { name: "", branche: "friseur", paket: "", modus: "monatlich" };
   var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");

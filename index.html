@@ -18,7 +18,7 @@
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/img/friseur.webp" as="image">
-<link rel="stylesheet" href="assets/css/style.css?v=3">
+<link rel="stylesheet" href="assets/css/style.css?v=4">
 </head>
 <body data-branche="friseur">
 
@@ -51,6 +51,7 @@
         <button type="button" data-wahl="hund" aria-pressed="false">Hundesalon</button>
         <button type="button" data-wahl="praxis" aria-pressed="false">Praxis</button>
         <button type="button" data-wahl="fahrrad" aria-pressed="false">Fahrrad</button>
+        <button type="button" data-wahl="restaurant" aria-pressed="false">Restaurant</button>
       </div>
     </form>
     <p class="preis"><b>Fertig gebaut ab 39 € im Monat.</b> Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
@@ -264,7 +265,28 @@
 </article>
 </template>
 
-<script src="assets/js/config.js?v=3"></script>
-<script src="assets/js/app.js?v=3"></script>
+
+<!-- Beispiel: Restaurant -->
+<template id="tpl-restaurant">
+<article class="bsp re">
+  <div class="re-held">
+    <p class="re-kicker">Küche · Wein · Gastgarten</p>
+    <p class="re-name" data-name></p>
+    <div class="re-linie" aria-hidden="true"></div>
+    <h3>Abends wird es bei uns richtig gut.</h3>
+    <button type="button" class="re-knopf" data-termin>Tisch reservieren</button>
+    <p class="re-offen">Küche heute bis 22 Uhr</p>
+  </div>
+  <div class="mehr re-mehr">
+    <section><h4>Aus der Küche</h4><ul class="posten"><li>Rinderfilet, Trüffeljus<b>34 €</b></li><li>Handgemachte Pasta<b>19 €</b></li><li>Gebratener Zander<b>27 €</b></li><li>Menü in vier Gängen<b>59 €</b></li></ul></section>
+    <section><h4>Öffnungszeiten</h4><ul class="posten"><li>Dienstag bis Samstag<b>17 bis 23 Uhr</b></li><li>Sonntag<b>11 bis 15 Uhr</b></li><li>Montag<b>Ruhetag</b></li></ul></section>
+    <section class="termin"><h4>Dein Tisch</h4><div data-kalender></div></section>
+  </div>
+  <p class="hinweis">Beispiel von Seitenfalter. Preise und Zeiten sind erfunden.</p>
+</article>
+</template>
+
+<script src="assets/js/config.js?v=4"></script>
+<script src="assets/js/app.js?v=4"></script>
 </body>
 </html>
