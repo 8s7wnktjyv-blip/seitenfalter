@@ -314,3 +314,15 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 @media(max-width:359px){.paket h3{font-size:1.4rem}.paket-preis b{font-size:2.1rem}}
 /* Wer weniger Bewegung eingestellt hat, bekommt eine ruhige Seite */
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important}.bau,.probe{height:auto}.klebt{position:static;height:auto}.bau .klebt{padding-block:4rem;row-gap:3.5rem}.schritt{grid-area:auto;margin-bottom:1rem}.probe .klebt{padding-bottom:0}.telefon{height:70svh}}
+
+/* Vertrauensleiste und Zielgruppen */
+.zahlen{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin-top:1.3rem}
+.zahlen li{background:rgba(255,255,255,.55);border:1px solid rgba(20,32,43,.14);border-radius:10px;padding:.7rem .9rem}
+.zahlen b{display:block;font-size:1.35rem;font-weight:780;letter-spacing:-.02em;line-height:1.1}
+.zahlen span{font-size:.9rem;color:var(--leise)}
+@media(min-width:1000px){.zahlen{grid-template-columns:repeat(4,1fr)}}
+.fuerwen{padding:clamp(4rem,9vw,7.5rem) var(--rand);background:#fff;display:grid;gap:1.4rem}
+.fuerwen p{max-width:58ch;font-size:1.15rem;color:var(--leise)}
+.zielgruppen{list-style:none;display:flex;flex-wrap:wrap;gap:.55rem}
+.zielgruppen li{border:1.5px solid var(--linie);border-radius:99px;padding:.5rem 1rem;font-weight:620}
+.fuerwen-ort{font-weight:650;color:var(--tinte)!important}
