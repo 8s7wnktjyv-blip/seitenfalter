@@ -21,25 +21,6 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Bei „Bewegung reduzieren“ zeigt die Seite Standbilder und normale Abschnitte.
 - Auf langsamen Geräten sinkt die Auflösung automatisch, außerhalb des Bildschirms pausiert die Szene.
 
-## Vor dem Start
-- [ ] WhatsApp oder E-Mail in `config.js`. Bis dahin steht dort „Anfragen sind in Kürze möglich.“
-- [ ] Straße in `config.js`, Umsatzsteuer-ID falls vorhanden
-- [ ] Impressum und Datenschutz rechtlich prüfen lassen
-- [ ] Danach `noindex` in `index.html` löschen, damit Google die Seite findet
+## Noch offen
 
-## Quellen
-- Schriften lokal, SIL Open Font License 1.1: Archivo, Cormorant Garamond, Fraunces, Fredoka
-- 3D-Motive der Beispiele: selbst programmiert
-- Fotos der Beispiele: unsplash.com, freie Unsplash-Lizenz, IDs in `assets/js/beispiele.js`. Sie werden direkt von `images.unsplash.com` geladen. Besser vor dem Start lokal ablegen, dann fließen keine Besucherdaten an Unsplash.
-- CUNUMA: eigene Bildschirmfotos
-
-Regel für Animationen: Keine hängt am Scrollen. Seitliches Streichen bewegt (`wischen()` in `app.js`), senkrechtes scrollt immer die Seite. Einstiegsfotos lassen sich umblättern und werden nie ineinander geblendet.
-
-## Persönliche Links für Briefe und QR-Codes
-
-`https://8s7wnktjyv-blip.github.io/seitenfalter/#fuer=Salon%20Luna&branche=friseur` öffnet die Seite mit Name und Branche. Kürzel der Branchen: friseur, kosmetik, imbiss, handwerk, cafe, hund, praxis, fahrrad, restaurant, baeckerei, auto, blumen.
-
-## Vor dem Start
-
-1. In `assets/js/config.js` WhatsApp oder E-Mail, Straße und Telefon eintragen. Das Anfrageformular erscheint dann von selbst.
-2. In `index.html` die Zeile mit `noindex` löschen, damit Google die Seite aufnimmt.
+E-Mail-Adresse in `assets/js/config.js` eintragen (gehört ins Impressum). Knopf und Impressum zeigen sie dann von selbst.

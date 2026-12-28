@@ -259,7 +259,7 @@
     var text = encodeURIComponent(z.join("\n")), w = $("#whatsapp"), m = $("#mail"), da = !!(CFG.whatsapp || CFG.email);
     w.hidden = !CFG.whatsapp; m.hidden = !CFG.email; if (CFG.whatsapp) w.href = "https://wa.me/" + CFG.whatsapp + "?text=" + text;
     if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf" + (aBetrieb.value.trim() ? " für " + aBetrieb.value.trim() : "")) + "&body=" + text;
-    $("#anfrage").hidden = !da; $("#bald").hidden = da;
+    $("#weg").textContent = !CFG.email ? "WhatsApp" : !CFG.whatsapp ? "Dein Mailprogramm" : "WhatsApp oder dein Mailprogramm"; $("#anfrage").hidden = !da; $("#bald").hidden = da;
   }
   aBetrieb.addEventListener("input", function () { aBetrieb.dataset.eigen = "1"; kontakt(); }); [aName, aText].forEach(function (x) { x.addEventListener("input", kontakt); });
   $("#anfrage").addEventListener("submit", function (e) { e.preventDefault(); });

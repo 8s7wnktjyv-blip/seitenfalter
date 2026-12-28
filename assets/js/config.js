@@ -1,11 +1,12 @@
 /* SEITENFALTER: Alles Wichtige zum Ändern steht hier an einer Stelle. */
 window.SEITENFALTER = {
   /* Kontakt. Solange beides leer ist, steht auf der Seite "Anfragen sind in Kürze möglich." */
-  whatsapp: "",     /* z. B. "491701234567" (ohne + und ohne Leerzeichen) */
+  whatsapp: "4915754806152",     /* z. B. "491701234567" (ohne + und ohne Leerzeichen) */
   email: "",        /* z. B. "hallo@seitenfalter.de" */
 
   /* Impressum. Leere Angaben werden dort nicht angezeigt. */
-  strasse: "",
+  strasse: "Waldstraße 30",
+  whatsappAnzeige: "01575 4806152",
   telefon: "",
   ustId: "",
 

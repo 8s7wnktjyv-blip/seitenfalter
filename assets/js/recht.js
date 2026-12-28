@@ -7,5 +7,5 @@ document.querySelectorAll("[data-cfg]").forEach(function (el) {
 });
 (function () {
   var c = window.SEITENFALTER, offen = document.getElementById("offen");
-  if (offen) offen.hidden = !!(c.strasse && c.email);
+  if (offen) offen.hidden = !!(c.strasse && (c.email || c.telefon || c.whatsapp));
 })();
