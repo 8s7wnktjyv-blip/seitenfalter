@@ -26,12 +26,12 @@
       var w = el("div", "wahl"); w.setAttribute("role", "group"); w.setAttribute("aria-label", d.wahl[0]);
       d.wahl.slice(1).forEach(function (o, i) { var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option); b.addEventListener("click", function (e) { e.stopPropagation(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); }); w.append(b); }); fuss.append(w);
     }
-    held.append(fuss, el("p", "geste", d.tipp)); streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); }); return held;
+    held.append(fuss, el("p", "geste", d.tipp)); streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) SZ.tipp(e); }); return held;
   }
   function beispiel(ganz) {
     var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), held = el("div", "held fotoheld" + (d.hell ? " hell" : "")), fuss = el("div", "fuss"), n = el("p", "name"), k = el("button", "cta", d.knopf);
     held.dataset.szene = "foto"; n.dataset.name = ""; k.type = "button"; k.dataset.hin = ""; fuss.append(el("h3", "", d.satz), k); held.append(n, fuss, el("p", "geste", d.fototipp)); a.append(held);
-    streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); });
+    streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button") && !held.gezogen) SZ.tipp(e); });
     if (ganz) {
       var kopf = el("div", "seitenkopf"), kn = el("span", ""), kb = el("button", "", d.termin || "Karte"); kn.textContent = anzeigeName(); kb.type = "button"; kb.dataset.hin = ""; kopf.append(kn, kb); a.prepend(kopf);
       var ueber = el("section", "ueber"); ueber.append(foto(d.fotos[2], 1000), el("p", "", d.ueber)); a.append(ueber);
@@ -48,28 +48,49 @@
     return a;
   }
 
-  /* Streichen bewegt das Motiv. Dreht derselbe Finger nach oben oder unten ab, scrollt die Seite weiter.
-     Beginnt die Geste senkrecht, scrollt der Browser selbst und das Motiv reagiert trotzdem mit. */
+  /* Eine Geste für alles Bewegliche. Seitlich streichen bewegt das Motiv, senkrecht scrollt der Browser.
+     Dreht derselbe Finger nach dem Streichen nach oben oder unten ab, scrollt die Seite einfach weiter.
+     an.zieh(weg, x, y): seitlicher Weg in Pixeln. an.los(weg, tempo): Finger weg. an.immer(e): jede Berührung und Mausbewegung. */
   var schwung = 0;
-  function streichen(held) {
-    var f = null;
+  function wischen(ort, an) {
+    var f = null, m = null; ort.classList.add("wischbar");
     function rollen(y) { (voll.open ? vollInhalt : window).scrollBy({ top: y, behavior: "instant" }); }
-    held.addEventListener("pointermove", function (e) { if (e.pointerType === "mouse") { held.classList.add("benutzt"); SZ.zeiger(e); } });
-    held.addEventListener("pointercancel", function () { if (f) f.nativ = true; });
-    held.addEventListener("touchstart", function (e) { cancelAnimationFrame(schwung); var t = e.touches[0]; f = e.touches.length > 1 ? null : { x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY, ax: t.clientX, ay: t.clientY, quer: null, rollt: false, v: 0, t: e.timeStamp, nativ: false }; }, { passive: true });
-    held.addEventListener("touchmove", function (e) {
+    function zieh(weg, x, y) { ort.classList.add("benutzt"); if (an.zieh) an.zieh(weg, x, y); }
+    function los(weg, v) { if (an.los) an.los(weg, v); }
+    ort.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    ort.addEventListener("pointerdown", function (e) { if (e.pointerType !== "mouse" || e.button || e.target.closest("button")) return; ort.gezogen = false; m = { x0: e.clientX, x: e.clientX, t: e.timeStamp, v: 0 }; });
+    ort.addEventListener("pointermove", function (e) {
+      if (e.pointerType !== "mouse") return; if (an.immer) { ort.classList.add("benutzt"); an.immer(e); } if (an.schwebt) an.schwebt(e);
+      if (!m) return; if (!ort.gezogen && Math.abs(e.clientX - m.x0) > 5) { ort.gezogen = true; ort.setPointerCapture(e.pointerId); }
+      if (ort.gezogen) { m.v = m.v * .5 + (e.clientX - m.x) / Math.max(4, e.timeStamp - m.t) * .5; m.x = e.clientX; m.t = e.timeStamp; zieh(e.clientX - m.x0, e.clientX, e.clientY); }
+    });
+    function mausweg(e) { if (e.pointerType !== "mouse" || !m) return; if (ort.gezogen) los(m.x - m.x0, e.timeStamp - m.t < 90 ? m.v : 0); m = null; }
+    ort.addEventListener("pointerup", mausweg);
+    ort.addEventListener("pointercancel", function (e) { mausweg(e); if (f) f.nativ = true; });
+    ort.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse" && an.weg) an.weg(); });
+    ort.addEventListener("touchstart", function (e) { cancelAnimationFrame(schwung); ort.gezogen = false; var t = e.touches[0]; f = e.touches.length > 1 ? null : { x0: t.clientX, y0: t.clientY, x: t.clientX, y: t.clientY, ax: t.clientX, ay: t.clientY, quer: null, rollt: false, v: 0, vx: 0, t: e.timeStamp, nativ: false }; }, { passive: true });
+    ort.addEventListener("touchmove", function (e) {
       if (!f || e.touches.length > 1) return; var t = e.touches[0], x = t.clientX, y = t.clientY, dy = y - f.y, zeit = Math.max(4, e.timeStamp - f.t);
-      held.classList.add("benutzt"); SZ.zeiger(t);
-      if (f.quer === null && Math.hypot(x - f.x0, y - f.y0) > 8) f.quer = Math.abs(x - f.x0) > Math.abs(y - f.y0);
+      if (an.immer) { ort.classList.add("benutzt"); an.immer(t); }
+      if (f.quer === null && Math.hypot(x - f.x0, y - f.y0) > 8) { f.quer = Math.abs(x - f.x0) > Math.abs(y - f.y0); if (f.quer) f.x0 = x; }
       if (f.quer && !f.nativ) {
-        if (!f.rollt) { if (Math.abs(y - f.ay) > 16 && Math.abs(y - f.ay) > Math.abs(x - f.ax) * 1.1) f.rollt = true; else if (Math.abs(x - f.ax) > 28) { f.ax = x; f.ay = y; } }
-        if (f.rollt) { rollen(-dy); f.v = f.v * .6 - dy / zeit * .4; }
+        ort.gezogen = true;
+        if (!f.rollt) { if (Math.abs(y - f.ay) > 16 && Math.abs(y - f.ay) > Math.abs(x - f.ax) * 1.1) { f.rollt = true; los(f.x - f.x0, 0); } else if (Math.abs(x - f.ax) > 28) { f.ax = x; f.ay = y; } }
+        if (f.rollt) { rollen(-dy); f.v = f.v * .6 - dy / zeit * .4; } else { f.vx = f.vx * .5 + (x - f.x) / zeit * .5; zieh(x - f.x0, x, y); }
       }
       f.x = x; f.y = y; f.t = e.timeStamp;
     }, { passive: true });
-    held.addEventListener("touchend", function (e) {
-      if (f && f.rollt && !f.nativ && !ruhig && e.timeStamp - f.t < 90 && Math.abs(f.v) > .08) { var v = f.v, alt = performance.now(); schwung = requestAnimationFrame(function aus(n) { var d = Math.min(40, n - alt); alt = n; rollen(v * d); v *= Math.exp(-d / 325); if (Math.abs(v) > .02) schwung = requestAnimationFrame(aus); }); } f = null;
-    }, { passive: true });
+    function ende(e) {
+      if (f && f.quer && !f.rollt) los(f.x - f.x0, e.timeStamp - f.t < 90 && e.type === "touchend" ? f.vx : 0);
+      if (f && f.rollt && !f.nativ && !ruhig && e.timeStamp - f.t < 90 && Math.abs(f.v) > .08) { var v = f.v, alt = performance.now(); schwung = requestAnimationFrame(function aus(n) { var d = Math.min(40, n - alt); alt = n; rollen(v * d); v *= Math.exp(-d / 325); if (Math.abs(v) > .02) schwung = requestAnimationFrame(aus); }); }
+      f = null;
+    }
+    ort.addEventListener("touchend", ende, { passive: true }); ort.addEventListener("touchcancel", ende, { passive: true });
+  }
+  /* 3D-Szene: reagiert auf jede Berührung. Foto: lässt sich seitlich umblättern. */
+  function streichen(held) {
+    if (held.dataset.szene !== "foto") { wischen(held, { immer: function (e) { SZ.zeiger(e); } }); return; }
+    wischen(held, { zieh: function (w, x, y) { var r = held.getBoundingClientRect(); SZ.zieh(w / r.width, (y - r.top) / r.height); }, los: function (w, v) { SZ.los(v); } });
   }
 
   var korb = 0, anzahl = 0;
@@ -152,7 +173,6 @@
       jetzt = x.target; szeneStart(vollInhalt, jetzt); $$(".standfoto", jetzt).forEach(function (q) { q.remove(); }); }); }, { root: vollInhalt, threshold: .35 });
     helden.forEach(function (h) { waechter.observe(h); });
     if (springen) setTimeout(hin, 250);
-    if (!ruhig) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } }); }, { root: vollInhalt, rootMargin: "0px 0px -12% 0px" }); $$("section", seite).forEach(function (s) { s.classList.add("kommt"); io.observe(s); }); }
   }
   $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
   $("#schliessen").addEventListener("click", function () { voll.close(); });
@@ -169,30 +189,33 @@
   }
   var nahIO = new IntersectionObserver(function (e) { nah = e.some(function (x) { return x.isIntersecting; }) || nah; if (nah) setTimeout(bauen, 60); }, { rootMargin: "70% 0px" }); nahIO.observe(bau); nahIO.observe(falter);
 
-  /* Lange Aufnahme als Ausschnitt malen: bleibt auch auf älteren Handys flüssig */
-  var langBild = null, langQ = -1;
-  function langMalen(q) {
-    var c = $("#lang"), r = c.getBoundingClientRect(); if (r.top > innerHeight * 1.6 || r.bottom < 0) return;
-    if (!langBild) { langBild = new Image(); langBild.onload = function () { langQ = -1; langMalen(anteil(probe)); }; langBild.src = c.dataset.bild; }
-    if (!langBild.naturalWidth || !c.clientWidth) return; var d = Math.min(devicePixelRatio || 1, 2), w = Math.round(c.clientWidth * d), h = Math.round(c.clientHeight * d); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; langQ = -1; }
-    if (q === langQ) return; langQ = q; var k = langBild.naturalWidth / w; c.getContext("2d").drawImage(langBild, 0, q * (langBild.naturalHeight - h * k) * .62, langBild.naturalWidth, h * k, 0, 0, w, h);
-  }
+  /* Bauplan: In Ruhe steht die fertige Website da. Seitlich streichen fächert sie in ihre Schichten auf, loslassen setzt sie zusammen. */
+  var modell = $("#modell");
+  function faecher(e, r) { modell.style.setProperty("--e", e.toFixed(3)); modell.style.setProperty("--r", r.toFixed(3)); }
+  wischen(modell, {
+    zieh: function (w) { modell.classList.add("zieht"); var a = clamp(w / (modell.clientWidth * .42), -1, 1); faecher(Math.min(1, Math.abs(a) * 1.25), a); },
+    los: function () { modell.classList.remove("zieht"); faecher(0, 0); },
+    schwebt: function (e) { if (ruhig) return; modell.classList.add("benutzt"); var r = modell.getBoundingClientRect(), a = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); faecher(1, Math.abs(a) < .3 ? (a < 0 ? -.3 : .3) : a); },
+    weg: function () { modell.classList.remove("zieht"); faecher(0, 0); }
+  });
 
-  if (window.ResizeObserver) new ResizeObserver(function () { langQ = -1; langMalen(ruhig ? 0 : anteil(probe)); }).observe($("#lang"));
-
-  /* ---------- Scrollszenen der Hauptseite ---------- */
-  var probe = $("#probe"), schritte = $$(".schritt", bau), takt = 0;
-  function anteil(e) { var r = e.getBoundingClientRect(), g = r.height - innerHeight; return g > 0 ? clamp(-r.top / g, 0, 1) : 0; }
-  function scrollen() {
-    takt = 0; var p = ruhig ? 1 : anteil(bau), i = p < .34 ? 0 : p < .72 ? 1 : 2; bau.style.setProperty("--p", p.toFixed(4));
-    schritte.forEach(function (s, n) { s.classList.toggle("an", ruhig || n === i); }); bau.classList.toggle("fertig", p > .72);
-    { var q = ruhig ? 0 : anteil(probe); langMalen(q); probe.style.setProperty("--q", q.toFixed(4)); }
-    var f = falter.getBoundingClientRect(); if (f.top < innerHeight && f.bottom > 0) falter.style.setProperty("--f", ruhig ? .4 : (.5 - .5 * Math.cos((innerHeight - f.top) / 62)).toFixed(3));
+  /* Arbeitsprobe: seitlich durch die echten Seiten wischen, das Telefon dreht sich mit */
+  var telefon = $("#telefon"), band = $("#band"), punkte = $("#punkte"), seiten = band.children.length, seite = 0;
+  function blaettern(n) {
+    seite = clamp(n, 0, seiten - 1); telefon.classList.remove("zieht"); band.style.transform = "translateX(" + -100 * seite + "%)"; telefon.style.setProperty("--k", 0);
+    $$("button", punkte).forEach(function (b, i) { b.setAttribute("aria-current", i === seite); });
   }
-  /* Der Falter schlägt beim Scrollen und beim Streichen, sonst sitzt er still */
-  if (!ruhig) falter.addEventListener("pointermove", function (e) { falter.style.setProperty("--f", (.5 - .5 * Math.cos(e.clientX / 26)).toFixed(3)); });
-  function anstossen() { if (!takt) takt = requestAnimationFrame(scrollen); }
-  addEventListener("scroll", anstossen, { passive: true }); addEventListener("resize", anstossen); scrollen();
+  Array.from(band.children).forEach(function (b, i) { var k = el("button"); k.type = "button"; k.setAttribute("aria-label", b.alt); k.addEventListener("click", function () { blaettern(i); }); punkte.append(k); });
+  wischen(telefon, {
+    zieh: function (w) { var b = band.clientWidth, a = w / b; if ((!seite && a > 0) || (seite === seiten - 1 && a < 0)) a *= .28; a = clamp(a, -1, 1); telefon.classList.add("zieht"); band.style.transform = "translateX(" + (a - seite) * 100 + "%)"; telefon.style.setProperty("--k", a.toFixed(3)); },
+    los: function (w, v) { var a = w / band.clientWidth; blaettern(seite + (a < -.22 || v < -.35 ? 1 : a > .22 || v > .35 ? -1 : 0)); }
+  });
+  telefon.addEventListener("click", function () { if (!telefon.gezogen) blaettern((seite + 1) % seiten); });
+  blaettern(0);
+
+  /* Der Falter schlägt nur, wenn man über ihn streicht */
+  function schlag(w) { falter.style.setProperty("--f", (.5 - .5 * Math.cos(w / 30)).toFixed(3)); }
+  if (!ruhig) wischen(falter, { zieh: function (w) { schlag(w + 26); }, schwebt: function (e) { schlag(e.clientX); } });
 
   /* Fenster neigt sich leicht zur Maus */
   if (!ruhig && matchMedia("(hover: hover) and (min-width: 1000px)").matches) {

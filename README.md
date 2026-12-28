@@ -11,8 +11,8 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 
 ## Aufbau
 1. Einstieg mit Live-Vorschau: Name und Branche wählen, das Beispiel klappt wie zwei Flügel auf. Von allein bewegt sich nichts, erst beim Streichen oder Tippen.
-2. Bauplan: Die Schichten des gewählten Beispiels fügen sich beim Scrollen zur fertigen Seite.
-3. Arbeitsprobe CUNUMA (eigene Marke, kein Kundenauftrag), läuft beim Scrollen im Telefon durch. Link per `cunumaLinkAktiv` einschaltbar.
+2. Bauplan: Das gewählte Beispiel steht fertig da und fächert sich beim seitlichen Streichen in seine Schichten auf.
+3. Arbeitsprobe CUNUMA (eigene Marke, kein Kundenauftrag), seitlich durch die echten Seiten wischen (`cunuma-1.webp` bis `cunuma-5.webp`). Link per `cunumaLinkAktiv` einschaltbar.
 4. Preise, Fragen, Kontakt mit Falter aus dem gewählten Beispiel.
 
 ## Szenen
@@ -32,3 +32,5 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - 3D-Motive der Beispiele: selbst programmiert
 - Fotos der Beispiele: unsplash.com, freie Unsplash-Lizenz, IDs in `assets/js/beispiele.js`. Sie werden direkt von `images.unsplash.com` geladen. Besser vor dem Start lokal ablegen, dann fließen keine Besucherdaten an Unsplash.
 - CUNUMA: eigene Bildschirmfotos
+
+Regel für Animationen: Keine hängt am Scrollen. Seitliches Streichen bewegt (`wischen()` in `app.js`), senkrechtes scrollt immer die Seite. Einstiegsfotos lassen sich umblättern und werden nie ineinander geblendet.

@@ -1,5 +1,5 @@
 /* SEITENFALTER: Echtzeit-Szenen der Beispiele. Reines WebGL2, keine fremde Bibliothek.
-   Eine Leinwand wandert zwischen Vorschau und Vollbild. Jede Szene reagiert auf Finger, Auswahl und Scrollen. */
+   Eine Leinwand wandert zwischen Vorschau und Vollbild. Jede Szene reagiert auf Finger, Maus und Auswahl, nie auf das Scrollen. */
 window.Szenen = (function () {
   "use strict";
   var cv = document.createElement("canvas"), gl = null, half = false;
@@ -628,44 +628,48 @@ window.Szenen = (function () {
     };
   };
 
-  /* ===== FOTO: Unter dem Finger fließt ein zweites Bild hervor ===== */
+  /* ===== FOTO: Das Bild lässt sich wie eine Seite umblättern. In Ruhe ist immer genau ein Foto zu sehen. ===== */
   S.foto = function (bilder) {
-    var K = "in vec2 uv;uniform sampler2D v,d;uniform vec2 px;uniform float dt,k;out vec4 A;\n";
-    var adv = einmal("adv", function () { return prog(VOLL, K + "void main(){vec2 q=uv-dt*texture(v,uv).xy;A=texture(d,q)*k;}"); }), div = einmal("div", function () { return prog(VOLL, K + "void main(){float l=texture(v,uv-vec2(px.x,0)).x,r=texture(v,uv+vec2(px.x,0)).x,b=texture(v,uv-vec2(0,px.y)).y,t=texture(v,uv+vec2(0,px.y)).y;A=vec4(.5*(r-l+t-b),0,0,1);}"); });
-    var druck = einmal("druck", function () { return prog(VOLL, K + "void main(){float l=texture(v,uv-vec2(px.x,0)).x,r=texture(v,uv+vec2(px.x,0)).x,b=texture(v,uv-vec2(0,px.y)).x,t=texture(v,uv+vec2(0,px.y)).x;A=vec4((l+r+b+t-texture(d,uv).x)*.25,0,0,1);}"); }), grad = einmal("grad", function () { return prog(VOLL, K + "void main(){float l=texture(d,uv-vec2(px.x,0)).x,r=texture(d,uv+vec2(px.x,0)).x,b=texture(d,uv-vec2(0,px.y)).x,t=texture(d,uv+vec2(0,px.y)).x;A=vec4(texture(v,uv).xy-.5*vec2(r-l,t-b),0,1);}"); });
-    var tupf = einmal("tupf", function () { return prog(VOLL, K + "uniform vec2 a,b,s;uniform float r,asp,m;void main(){vec2 q=vec2(asp,1.),p=(uv-a)*q,l=(b-a)*q;float h=clamp(dot(p,l)/max(dot(l,l),1e-7),0.,1.);float g=exp(-dot(p-l*h,p-l*h)/r);vec4 o=texture(d,uv);A=m>.5?vec4(min(1.,max(o.x,g*1.25)),0,0,1):o+vec4(s*g,0,0);}"); });
-    var zeig = einmal("fotozeig", function () {
-      return prog(VOLL, "in vec2 uv;uniform sampler2D a,b,m,v;uniform vec2 fa,fb,px;uniform float ab,bb;out vec4 A;\n" + RAUSCH +
-        "void main(){vec2 w=texture(v,uv).xy;float e=texture(m,uv).x;vec2 g=vec2(texture(m,uv+vec2(px.x,0)).x-texture(m,uv-vec2(px.x,0)).x,texture(m,uv+vec2(0,px.y)).x-texture(m,uv-vec2(0,px.y)).x);\n" +
-        "float k=smoothstep(.30,.52,e+.10*(vn(uv*9.)-.5)),rand=k*(1.-k)*4.;vec2 q=uv-w*.045-g*.35*rand;vec2 ua=(q-.5)*fa+.5,ub=(q-.5)*fb+.5;ua.y=1.-ua.y;ub.y=1.-ub.y;\n" +
-        "vec3 ca=vec3(texture(a,ua+w*.004).r,texture(a,ua).g,texture(a,ua-w*.004).b),cb=texture(b,ub).rgb;vec3 c=mix(ca,mix(ca,cb,bb),k);c+=rand*bb*(.10+.35*max(0.,dot(normalize(g+1e-5),normalize(vec2(-.5,.8)))))*smoothstep(.0,.12,length(g));A=vec4(c,1)*ab;}");
+    var p = einmal("blatt", function () {
+      return prog(VOLL, "in vec2 uv;uniform sampler2D a,b;uniform vec2 fa,fb;uniform float asp,c,neig,R,an,e;out vec4 A;\n" +
+        "vec3 bild(sampler2D t,vec2 f,vec2 q){vec2 u=(vec2(q.x/asp,q.y)-.5)*f+.5;return textureGrad(t,vec2(u.x,1.-u.y),vec2(e*f.x/asp,0),vec2(0,e*f.y)).rgb;}\n" +
+        "float raus(vec2 q){return max(max(-q.x,q.x-asp),max(-q.y,q.y-1.));}\n" +
+        "void main(){vec2 p=vec2(uv.x*asp,uv.y);if(an<.5){A=vec4(bild(a,fa,p),1);return;}\n" +
+        "vec2 d=normalize(vec2(1.,neig));float s=dot(p-vec2(c*asp,.5),d);vec3 o=bild(b,fb,p);\n" +
+        "o*=1.-.55*exp(-max(0.,s-R*.6)/(R*1.1+.02));\n" +
+        "if(s<R){float w=asin(clamp(s/R,0.,1.)),rund=1.-smoothstep(R-e*1.5,R,s);\n" +
+        "vec2 q=s>0.?p+d*(R*w-s):p;vec3 v=bild(a,fa,q);v*=1.-.42*pow(sin(w),2.);\n" +
+        "vec2 r=s>0.?p+d*(R*(3.14159-w)-s):p+d*(R*3.14159-2.*s);float x=raus(r);v*=1.-.38*exp(-max(0.,x)*14.)*smoothstep(-R*4.-.2,0.,s);\n" +
+        "o=mix(o,v,(1.-smoothstep(-e,e,raus(q)))*rund);\n" +
+        "vec3 z=mix(vec3(.965,.96,.95),bild(a,fa,r),.13);float l=s>0.?mix(1.,.60,pow(sin(w),1.5)):1.-.10*exp(s/(R*.9));z*=l;z+=.10*exp(-pow((s-R*.35)/(R*.22),2.));\n" +
+        "o=mix(o,z,(1.-smoothstep(-e,e,x))*rund);}A=vec4(o,1);}");
     });
-    var G = 128, V = paar(G, G), P = paar(G, G), Q = paar(G, G), M = paar(256, 256), t = [gl.createTexture(), gl.createTexture()], da = [0, 0], fa = [1, 1], tot2 = false, lx = null, ly = 0;
-    bilder.forEach(function (url, i) {
+    var t = [gl.createTexture(), gl.createTexture()], da = [0, 0], fa = [1, 1], tot2 = false, vorn = 0, k = 0, ziel = 0, richt = 0, halten = false, neig = .12;
+    bilder.slice(0, 2).forEach(function (url, i) {
       gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
       var b = new Image(); b.crossOrigin = "anonymous"; b.onload = function () {
         if (tot2) return; gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D);
-        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); fa[i] = b.naturalWidth / b.naturalHeight; da[i] = 1; los(); if (api.fertig) api.fertig();
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); fa[i] = b.naturalWidth / b.naturalHeight; da[i] = 1; los(); if (!i && api.fertig) api.fertig();
       }; b.onerror = function () { /* Notfall: Foto als normaler Hintergrund */ if (!tot2 && i === 0) { cv.parentNode.style.background = "url('" + url + "') 50% 50%/cover"; } }; b.src = url;
     });
-    function lauf(p, z, setz) { gl.useProgram(p); if (p.u.px) gl.uniform2f(p.u.px, 1 / z.a.w, 1 / z.a.h); setz(p.u); flaeche(p, z.b); z.tausch(); }
+    function fertig() { if (richt && ziel === 1) { vorn = 1 - vorn; if (api.fertig) api.fertig(); } richt = 0; k = ziel = 0; }
+    function deck(q, asp) { return q > asp ? [asp / q, 1] : [1, q / asp]; }
     return {
-      braucht: true, nach: 2600, ende: function () { tot2 = true; [V, P, Q, M].forEach(weg); t.forEach(function (x) { gl.deleteTexture(x); }); },
-      tipp: function (st) { var a = [st.x, 1 - st.y]; lauf(tupf, M, function (u) { tex(tupf, "d", M.a.t, 0); gl.uniform2fv(u.a, a); gl.uniform2fv(u.b, a); gl.uniform1f(u.r, .05); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 1); }); },
+      nach: 2600, ende: function () { tot2 = true; t.forEach(function (x) { gl.deleteTexture(x); }); },
+      /* weg: Anteil der Breite, nach links negativ. hoehe: wo der Finger anfasst. */
+      zieh: function (weg, hoehe) {
+        if (!da[0] || !da[1]) return; if (!halten) { fertig(); halten = true; neig = clamp((hoehe - .5) * .5, -.24, .24); if (Math.abs(neig) < .06) neig = .06; }
+        var r = weg < 0 ? -1 : 1; if (!richt || k < .015) richt = r; ziel = r === richt ? clamp(Math.abs(weg) * 1.15, 0, 1) : 0;
+      },
+      los: function (tempo) { if (!halten) return; halten = false; ziel = richt && (k > .3 || ziel > .3 || tempo * richt > .35) && tempo * richt > -.35 ? 1 : 0; },
+      tipp: function () { if (!da[0] || !da[1] || halten) return; fertig(); neig = .14; richt = -1; ziel = 1; },
       bild: function (st, dt) {
-        gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); var x = st.x, y = 1 - st.y;
-        if (st.aktiv) {
-          if (lx !== null && Math.hypot(x - lx, y - ly) < .5) {
-            var A = [lx, ly], B = [x, y], s = [clamp((x - lx) / Math.max(dt, .008) * .35, -2.2, 2.2), clamp((y - ly) / Math.max(dt, .008) * .35, -2.2, 2.2)];
-            lauf(tupf, V, function (u) { tex(tupf, "d", V.a.t, 0); gl.uniform2fv(u.a, A); gl.uniform2fv(u.b, B); gl.uniform2fv(u.s, s); gl.uniform1f(u.r, .008); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 0); });
-            lauf(tupf, M, function (u) { tex(tupf, "d", M.a.t, 0); gl.uniform2fv(u.a, A); gl.uniform2fv(u.b, B); gl.uniform1f(u.r, st.breit ? .022 : .016); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 1); });
-          } lx = x; ly = y;
-        } else lx = null;
-        lauf(adv, V, function (u) { tex(adv, "v", V.a.t, 0); tex(adv, "d", V.a.t, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.k, Math.exp(-2.4 * dt)); }); lauf(div, Q, function () { tex(div, "v", V.a.t, 0); });
-        for (var i = 0; i < 12; i++) lauf(druck, P, function () { tex(druck, "v", P.a.t, 0); tex(druck, "d", Q.a.t, 1); }); lauf(grad, V, function () { tex(grad, "v", V.a.t, 0); tex(grad, "d", P.a.t, 1); });
-        lauf(adv, M, function (u) { tex(adv, "v", V.a.t, 0); tex(adv, "d", M.a.t, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.k, Math.exp(-.10 * dt)); });
-        gl.useProgram(zeig); tex(zeig, "a", t[0], 0); tex(zeig, "b", t[1], 1); tex(zeig, "m", M.a.t, 2); tex(zeig, "v", V.a.t, 3); gl.uniform2f(zeig.u.px, 1 / 128, 1 / 128); gl.uniform1f(zeig.u.ab, da[0]); gl.uniform1f(zeig.u.bb, da[1]);
-        [["fa", 0], ["fb", 1]].forEach(function (q) { var f = fa[q[1]]; gl.uniform2f(zeig.u[q[0]], st.asp > f ? 1 : st.asp / f, st.asp > f ? f / st.asp : 1); }); flaeche(zeig);
+        gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); if (!da[0]) return;
+        if (richt) { k += (ziel - k) * (1 - Math.exp(-(halten ? 22 : 6.5) * dt)); if (!halten) k = ziel ? Math.min(1, k + .25 * dt) : Math.max(0, k - .25 * dt); if (!halten && Math.abs(ziel - k) < .004) fertig(); }
+        var blatt = richt > 0 ? 1 - vorn : vorn, unter = 1 - blatt, R = Math.min(.17 * st.asp, .15), auf = 1 + Math.abs(neig) * .5 / st.asp + .01, zu = -(R * 1.1 + Math.abs(neig) * .5) / st.asp - .02, w = k * k * (3 - 2 * k) * .35 + k * .65;
+        gl.useProgram(p); if (!richt) { blatt = vorn; unter = 1 - vorn; }
+        tex(p, "a", t[blatt], 0); tex(p, "b", t[unter], 1); gl.uniform2fv(p.u.fa, deck(fa[blatt], st.asp)); gl.uniform2fv(p.u.fb, deck(fa[unter], st.asp));
+        gl.uniform1f(p.u.asp, st.asp); gl.uniform1f(p.u.c, richt > 0 ? mix(zu, auf, w) : mix(auf, zu, w)); gl.uniform1f(p.u.neig, neig); gl.uniform1f(p.u.R, R); gl.uniform1f(p.u.an, richt ? 1 : 0); gl.uniform1f(p.u.e, 1 / cv.height); flaeche(p);
       }
     };
   };
@@ -710,7 +714,7 @@ window.Szenen = (function () {
       st.da = 0; bis = 0; st.alter = 1.85; schritt(.0001); st.t += 6; st.alter = 6; schritt(.02); schritt(.02);
       io = new IntersectionObserver(function (e) { sicht = e[e.length - 1].isIntersecting; los(); }); io.observe(cv); los(); return true;
     },
-    zeiger: zeiger, tipp: function (e) { if (akt) { zeiger(e); if (akt.tipp) akt.tipp(st); wecken(); } },
+    zeiger: zeiger, zieh: function (weg, y) { if (akt && akt.zieh) { akt.zieh(weg, y); wecken(); } }, los: function (v) { if (akt && akt.los) { akt.los(v); wecken(); } }, tipp: function (e) { if (akt) { zeiger(e); if (akt.tipp) akt.tipp(st); wecken(); } },
     name: function (n, unten) { if (st) { st.name = n; st.unten = unten || 0; st.schrift++; los(); } }, wahl: function (i) { if (akt && akt.wahl) { akt.wahl(i); wecken(); } }, still: function (i) { if (akt && akt.wahl) { akt.wahl(i); for (var k = 0; k < 30; k++) schritt(.05); } },
     /* Standbild als 2D-Leinwand, für Klappflügel und Bauplan */
     foto: function () { if (!akt || !st.w) return null; schritt(.0001); var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; },

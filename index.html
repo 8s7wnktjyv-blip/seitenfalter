@@ -17,7 +17,7 @@
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=11">
+<link rel="stylesheet" href="assets/css/style.css?v=12">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Seitenfalter","slogan":"Entfaltet dein Geschäft.","description":"Websites für kleine Betriebe, fertig gebaut ab 39 € im Monat. Erster Entwurf kostenlos.","founder":{"@type":"Person","name":"Dominik Böhm"},"areaServed":["Uttenreuth","Erlangen","Mittelfranken"],"address":{"@type":"PostalAddress","postalCode":"91080","addressLocality":"Uttenreuth","addressCountry":"DE"},"priceRange":"39–119 € pro Monat zzgl. USt.","url":"https://8s7wnktjyv-blip.github.io/seitenfalter/"}
 </script>
@@ -64,7 +64,7 @@
 </section>
 
 <section class="bau" id="bau">
-  <div class="klebt">
+  <div class="bau-innen">
     <div class="bau-text">
       <h2>Aus deinem Namen wird eine Website.</h2>
       <ol>
@@ -73,7 +73,8 @@
         <li class="schritt"><b>Gefällt er dir, geht er online.</b> In der Regel 2 Wochen, nachdem alle Inhalte da sind.</li>
       </ol>
     </div>
-    <div class="modell" aria-hidden="true">
+    <div class="modell" id="modell" aria-hidden="true">
+      <p class="geste">Streich zur Seite</p>
       <div class="stapel">
         <div class="bau-leiste"><span id="bauAdresse"></span></div>
         <div class="lage grundlage"></div><div class="lage bildlage"></div><div class="lage namenlage"></div><div class="lage textlage"></div>
@@ -83,15 +84,16 @@
 </section>
 
 <section class="probe" id="probe">
-  <div class="klebt">
+  <div class="probe-innen">
     <div class="probe-text">
       <h2>Und so sieht eine echte aus.</h2>
       <p>CUNUMA ist unsere eigene Marke für Laufräder. Kein Kundenauftrag, aber eine komplette Website, die wir selbst gebaut haben und selbst pflegen.</p>
       <p id="probeLink" hidden><a class="knopf hell" target="_blank" rel="noopener">CUNUMA ansehen</a></p>
     </div>
     <div class="probe-bild">
-      <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
-      <div class="telefon"><div><canvas id="lang" data-bild="assets/img/cunuma-lang.webp" role="img" aria-label="Die ganze CUNUMA-Website am Handy, sie läuft beim Scrollen durch"></canvas></div></div>
+      <img class="gross" src="assets/img/cunuma-computer.webp" width="1800" height="1125" loading="lazy" draggable="false" alt="Startseite von CUNUMA am Computer: zwei schwarze Carbon-Laufräder im Studiolicht">
+      <div class="telefon" id="telefon"><p class="geste">Wisch durch die Seiten</p><div class="gehaeuse"><div class="schirm"><div class="band" id="band"><img src="assets/img/cunuma-1.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Startseite von CUNUMA am Handy"><img src="assets/img/cunuma-2.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Auswahl zwischen Road und Gravel"><img src="assets/img/cunuma-3.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Produktseite des Laufradsatzes CG50"><img src="assets/img/cunuma-4.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Seite für Gravel-Laufräder"><img src="assets/img/cunuma-5.webp" width="897" height="1941" loading="lazy" decoding="async" draggable="false" alt="Felge und Nabe im Detail"></div></div></div></div>
+      <div class="punkte" id="punkte" role="group" aria-label="Seiten von CUNUMA"></div>
     </div>
   </div>
 </section>
@@ -160,9 +162,9 @@
   <div class="voll-inhalt" id="vollInhalt"></div>
 </dialog>
 
-<script src="assets/js/config.js?v=11"></script>
-<script src="assets/js/beispiele.js?v=11"></script>
-<script src="assets/js/szenen.js?v=11"></script>
-<script src="assets/js/app.js?v=11"></script>
+<script src="assets/js/config.js?v=12"></script>
+<script src="assets/js/beispiele.js?v=12"></script>
+<script src="assets/js/szenen.js?v=12"></script>
+<script src="assets/js/app.js?v=12"></script>
 </body>
 </html>
