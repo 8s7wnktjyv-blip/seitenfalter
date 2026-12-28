@@ -143,6 +143,18 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 @container (min-aspect-ratio:1/1){.ohne .fuss{max-width:46%}}
 @media(min-width:760px){.ohne{background-size:contain;background-position:100% 50%}}
 
+/* Einstieg mit Foto: helle Fotos tragen dunkle Schrift, dunkle Fotos weiße */
+.bsp .fotoheld{color:#fff;background-color:color-mix(in srgb,var(--t) 55%,var(--g))}
+.bsp .fotoheld .name{color:#fff;right:5%}
+.bsp .fotoheld::before{content:"";display:block!important;position:absolute;inset:0;height:auto;z-index:1;pointer-events:none;background:linear-gradient(rgba(8,8,10,.62),rgba(8,8,10,.18) 26%,rgba(8,8,10,0) 42%),linear-gradient(0deg,rgba(8,8,10,.78),rgba(8,8,10,.42) 24%,rgba(8,8,10,0) 50%)}
+.bsp .fotoheld .name,.bsp .fotoheld .fuss{z-index:2}
+.bsp .fotoheld .fuss{right:5%;justify-content:flex-start}
+.bsp .fotoheld .cta{background:#fff;color:#17130f}
+.bsp .fotoheld.hell{color:var(--t);background-color:var(--g)}.bsp .fotoheld.hell .name{color:var(--a)}
+.bsp .fotoheld.hell .cta{background:var(--t);color:#fff}
+.bsp .fotoheld.hell::before{background:linear-gradient(color-mix(in srgb,var(--g) 80%,transparent),transparent 34%),linear-gradient(0deg,color-mix(in srgb,var(--g) 96%,transparent) 8%,color-mix(in srgb,var(--g) 70%,transparent) 26%,transparent 48%)}
+.fotoheld .fuss h3{font-size:clamp(1.8rem,8.4cqw,4rem)}
+
 /* Vollbild */
 .voll{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:#fff;color:var(--tinte)}
 .voll[open]{display:flex;flex-direction:column;animation:auf .45s cubic-bezier(.2,.8,.2,1)}
@@ -152,10 +164,30 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .voll .bsp{height:auto}
 .voll .held{height:calc(100dvh - 60px)}
 .voll .fuss{bottom:max(4.5%,env(safe-area-inset-bottom))}
-.mehr{position:relative;display:grid;background:var(--g)}
-.mehr section{padding:4rem clamp(1.25rem,6vw,5rem)}
-.mehr section:nth-child(even){background:var(--t);color:var(--g)}
-.mehr h4{font:inherit;font-weight:inherit;font-size:clamp(2.4rem,9vw,4.4rem);line-height:1;letter-spacing:-.03em;margin-bottom:1.4rem}
+.seitenkopf{position:sticky;top:0;z-index:6;display:flex;justify-content:space-between;align-items:center;gap:1rem;height:58px;padding:0 clamp(1.1rem,5vw,4rem);background:var(--g);color:var(--t)}
+.seitenkopf span{font-size:1.35rem;font-weight:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.seitenkopf button{flex:none;min-height:44px;font:inherit;font-size:1.1rem;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:2px}
+.voll .fotoheld{height:calc(100dvh - 118px)}
+.voll .griff{height:min(80svh,760px)}
+.griff .fuss h3{font-size:clamp(2rem,9.5cqw,4rem)}
+.bsp section{position:relative;padding:clamp(3.5rem,9vw,7rem) clamp(1.1rem,5vw,4rem)}
+.bsp section img{display:block;width:100%;object-fit:cover;background:color-mix(in srgb,var(--t) 14%,var(--g))}
+.ueber{display:grid;gap:2rem}
+.ueber p{font-size:clamp(1.75rem,7.2vw,3.4rem);line-height:1.12;letter-spacing:-.02em;text-wrap:pretty}
+.ueber img{aspect-ratio:4/5}
+.angebot{background:var(--t);color:var(--g);display:grid;gap:2.4rem}
+.angebot img{aspect-ratio:1}
+.galerie{padding-inline:0!important;padding-block:clamp(1rem,3vw,2.5rem)!important}
+.zeile{display:flex;gap:.6rem;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:clamp(1.1rem,5vw,4rem);padding:0 clamp(1.1rem,5vw,4rem);scrollbar-width:none}
+.zeile::-webkit-scrollbar{display:none}
+.zeile img{flex:none;width:min(80vw,460px)!important;aspect-ratio:3/4;scroll-snap-align:start}
+.zeiten{display:grid;min-height:min(92svh,820px);align-items:end;color:#fff;padding:0!important;isolation:isolate}
+.zeiten>*{grid-area:1/1}.zeiten img{height:100%;min-height:0;position:absolute;inset:0;z-index:-2}
+.zeiten::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(8,8,10,.86) 12%,rgba(8,8,10,.55) 48%,rgba(8,8,10,.05) 82%)}
+.zeiten div{padding:clamp(2rem,6vw,4.5rem) clamp(1.1rem,5vw,4rem)}
+.ausklang{padding:2rem clamp(1.1rem,5vw,4rem) 3rem;background:var(--t);color:var(--g);overflow:hidden}
+.name.gross{position:static;color:inherit!important}
+.bsp h4{font:inherit;font-weight:inherit;font-size:clamp(2.6rem,11vw,5rem);line-height:.95;letter-spacing:-.03em;margin-bottom:1.4rem}
 .b-friseur h4{font-weight:900;font-stretch:62%;text-transform:uppercase}.b-fahrrad h4{font-weight:900;font-stretch:125%;letter-spacing:-.05em}.b-handwerk h4{font-weight:850;font-stretch:112%}
 .posten{list-style:none;max-width:44rem;font-size:1.2rem}
 .b-kosmetik .posten,.b-restaurant .posten{font-size:1.5rem}
@@ -170,11 +202,10 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .kal-zeile{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem;font-size:1.05rem}
 .kal-zeile button{min-height:48px;padding:.4rem 1rem;border:1.5px solid currentColor;transition:background .2s,color .2s}
 .kal-zeile [aria-pressed=true]{background:var(--t);color:var(--g)}
-.mehr section:nth-child(even) [aria-pressed=true]{background:var(--g);color:var(--t)}
 .b-kosmetik .kal-zeile button,.b-hund .kal-zeile button,.b-praxis .kal-zeile button,.b-restaurant .kal-zeile button{border-radius:99px}
 .kal-text{min-height:3em;font-size:1.15rem;max-width:34ch}
 .b-kosmetik .kal-zeile,.b-restaurant .kal-zeile,.b-kosmetik .kal-text,.b-restaurant .kal-text{font-size:1.35rem}
-@media(min-width:900px){.mehr{grid-template-columns:1fr 1fr}.termin{grid-column:1/-1}}
+@media(min-width:900px){.ueber{grid-template-columns:7fr 5fr;align-items:center;gap:5vw}.ueber p{order:-1}.angebot{grid-template-columns:7fr 5fr;gap:6vw;align-items:center}.angebot img{aspect-ratio:4/5}.zeile img{width:34vw!important}}
 
 /* Bauplan: Schichten fügen sich beim Scrollen zur Seite */
 .klebt{position:sticky;top:0;height:100svh;overflow:hidden}
@@ -191,7 +222,7 @@ h2{font-size:clamp(2.2rem,8.6vw,4.2rem)}
 .lage .geste,.schwinge .geste{display:none}
 .lage .cta,.schwinge .cta{min-height:0;padding:.35rem .7rem;font-size:.72rem}.lage .wahl button,.schwinge .wahl button{width:20px;height:20px}.lage .wahl button::before,.schwinge .wahl button::before{width:12px;height:12px}.lage .fuss,.schwinge .fuss{gap:.4rem}.lage h3,.schwinge h3{font-size:clamp(.9rem,8cqw,1.5rem)}
 .lage .wahl [aria-pressed=true]::before,.schwinge .wahl [aria-pressed=true]::before{box-shadow:0 0 0 1px var(--g),0 0 0 2px var(--t)}
-.lage .held::before{display:none}
+.lage .held::before{display:none!important}.bildlage .held::before{display:block!important;visibility:visible!important}.lage .fotoheld{background-color:transparent!important}
 .grundlage{box-shadow:0 26px 50px -18px rgba(20,32,43,.5)}
 .grundlage .bsp{background:var(--g)}.grundlage .held>*{visibility:hidden}
 .bildlage{transform:translateZ(calc(var(--e)*var(--b)*0.26 + 1px));outline:1px solid rgba(20,32,43,calc(var(--e)*.35))}.bildlage .held>:not(canvas){visibility:hidden}

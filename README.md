@@ -7,7 +7,7 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Texte der Hauptseite: `index.html`
 - Texte, Preise und Farben der zwölf Beispiele: `assets/js/beispiele.js`
 - „ab 39 €“ steht zusätzlich in `index.html` (Titel, Beschreibung, Einstieg)
-- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=8` hochzählen, sonst zeigen Handys noch die alte Fassung
+- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=9` hochzählen, sonst zeigen Handys noch die alte Fassung
 
 ## Aufbau
 1. Einstieg mit Live-Vorschau: Name und Branche wählen, das Beispiel klappt wie zwei Flügel auf. Von allein bewegt sich nichts, erst beim Streichen oder Tippen.
@@ -29,5 +29,6 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 
 ## Quellen
 - Schriften lokal, SIL Open Font License 1.1: Archivo, Cormorant Garamond, Fraunces, Fredoka
-- Alle Motive der Beispiele: selbst programmiert, keine Fotos oder Stockbilder
+- 3D-Motive der Beispiele: selbst programmiert
+- Fotos der Beispiele: unsplash.com, freie Unsplash-Lizenz, IDs in `assets/js/beispiele.js`. Sie werden direkt von `images.unsplash.com` geladen. Besser vor dem Start lokal ablegen, dann fließen keine Besucherdaten an Unsplash.
 - CUNUMA: eigene Bildschirmfotos

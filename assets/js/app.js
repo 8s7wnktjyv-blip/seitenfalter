@@ -19,31 +19,35 @@
   }
 
   /* ---------- Beispiel bauen ---------- */
-  function beispiel(ganz) {
-    var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), spur = el("div", "spur"), held = el("div", "held"), fuss = el("div", "fuss"), h = el("h3");
-    held.append(el("p", "name"), fuss); $(".name", held).dataset.name = "";
-    h.append(el("span", "s1", d.satz)); fuss.append(h);
+  function foto(id, b, alt, klasse) { var i = el("img", klasse || ""); i.loading = "lazy"; i.decoding = "async"; i.alt = alt || ""; i.src = window.FOTO(id, b); return i; }
+  function zumAnfassen(d) { /* Abschnitt mit der 3D-Szene der Branche */
+    var held = el("div", "held griff"), fuss = el("div", "fuss"); held.dataset.szene = wahl.branche; fuss.append(el("h3", "", d.griff));
     if (d.wahl) {
       var w = el("div", "wahl"); w.setAttribute("role", "group"); w.setAttribute("aria-label", d.wahl[0]);
-      d.wahl.slice(1).forEach(function (o, i) {
-        var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option);
-        b.addEventListener("click", function (e) { e.stopPropagation(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); spaeterBauen(); }); w.append(b);
-      }); fuss.append(w);
+      d.wahl.slice(1).forEach(function (o, i) { var b = el("button"); b.type = "button"; b.style.setProperty("--w", o[1]); b.setAttribute("aria-label", o[0]); b.title = o[0]; b.setAttribute("aria-pressed", i === wahl.option); b.addEventListener("click", function (e) { e.stopPropagation(); wahl.option = i; $$("button", w).forEach(function (x) { x.setAttribute("aria-pressed", x === b); }); SZ.wahl(i); }); w.append(b); }); fuss.append(w);
     }
-    var k = el("button", "cta", d.knopf); k.type = "button"; k.dataset.hin = ""; fuss.append(k); held.append(el("p", "geste", d.tipp)); spur.append(held); a.append(spur);
-    if (ganz) {
-      var m = el("div", "mehr");
-      d.listen.forEach(function (l, li) {
-        var s = el("section", li ? "" : "ziel"), u = el("ul", "posten"); s.append(el("h4", "", l[0]));
-        l.slice(1).forEach(function (z, i) { var p = el("li"); p.style.setProperty("--i", i); p.append(el("span", "", z[0]), el("b", "", z[1])); if (d.bestellung && !li) plus(p, z); u.append(p); }); s.append(u);
-        if (d.bestellung && !li) { var sum = el("p", "summe", "Tipp auf Plus und stell dir was zusammen."); sum.setAttribute("aria-live", "polite"); s.append(sum); } m.append(s);
-      });
-      if (d.termin) { var t = el("section", "termin ziel2"), o = el("div"); t.append(el("h4", "", d.termin), o); kalender(o, d.zeiten); m.append(t); }
-      a.append(m, el("p", "hinweis", "Beispiel von Seitenfalter. Preise und Zeiten sind erfunden."));
-    }
+    held.append(fuss, el("p", "geste", d.tipp)); streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); }); return held;
+  }
+  function beispiel(ganz) {
+    var d = B[wahl.branche], a = el("article", "bsp b-" + wahl.branche), held = el("div", "held fotoheld" + (d.hell ? " hell" : "")), fuss = el("div", "fuss"), n = el("p", "name"), k = el("button", "cta", d.knopf);
+    held.dataset.szene = "foto"; n.dataset.name = ""; k.type = "button"; k.dataset.hin = ""; fuss.append(el("h3", "", d.satz), k); held.append(n, fuss, el("p", "geste", d.fototipp)); a.append(held);
     streichen(held); held.addEventListener("click", function (e) { if (!e.target.closest("button")) SZ.tipp(e); });
+    if (ganz) {
+      var kopf = el("div", "seitenkopf"), kn = el("span", ""), kb = el("button", "", d.termin || "Karte"); kn.textContent = anzeigeName(); kb.type = "button"; kb.dataset.hin = ""; kopf.append(kn, kb); a.prepend(kopf);
+      var ueber = el("section", "ueber"); ueber.append(foto(d.fotos[2], 1000), el("p", "", d.ueber)); a.append(ueber);
+      d.listen.forEach(function (l, li) {
+        var s = el("section", li ? "zeiten" : "angebot ziel"), innen = el("div"), u = el("ul", "posten"); innen.append(el("h4", "", l[0]));
+        l.slice(1).forEach(function (z, i) { var p = el("li"); p.style.setProperty("--i", i); p.append(el("span", "", z[0]), el("b", "", z[1])); if (d.bestellung && !li) plus(p, z); u.append(p); }); innen.append(u);
+        if (d.bestellung && !li) { var sum = el("p", "summe", "Tipp auf Plus und stell dir was zusammen."); sum.setAttribute("aria-live", "polite"); innen.append(sum); }
+        if (li) s.append(foto(d.fotos[4], 1100)); s.append(innen); if (!li) s.append(foto(d.fotos[1], 1000)); a.append(s);
+        if (!li) { a.append(zumAnfassen(d)); var g = el("section", "galerie"), z = el("div", "zeile"); z.tabIndex = 0; z.setAttribute("aria-label", "Bilder, seitlich wischen"); [3, 0, 4, 1].forEach(function (i) { z.append(foto(d.fotos[i], 900)); }); g.append(z); a.append(g); }
+      });
+      if (d.termin) { var t = el("section", "termin ziel2"), o = el("div"); t.append(el("h4", "", d.termin), o); kalender(o, d.zeiten); a.append(t); }
+      var ende = el("div", "ausklang"), gn = el("p", "name gross"); gn.dataset.name = ""; ende.append(gn); a.append(ende, el("p", "hinweis", "Beispiel von Seitenfalter. Preise, Zeiten und Texte sind erfunden, Fotos von Unsplash."));
+    }
     return a;
   }
+
   /* Streichen bewegt das Motiv. Dreht derselbe Finger nach oben oder unten ab, scrollt die Seite weiter.
      Beginnt die Geste senkrecht, scrollt der Browser selbst und das Motiv reagiert trotzdem mit. */
   var schwung = 0;
@@ -90,7 +94,7 @@
 
   /* Der Name füllt die Breite. Lange Namen brechen um, statt winzig zu werden. */
   function einpassen(n) {
-    var held = n.closest(".held"), breite = n.clientWidth, hoehe = held.clientHeight; if (!breite) return;
+    var held = n.closest(".held"), breite = n.clientWidth, hoehe = held ? held.clientHeight : 1200; if (!breite) return;
     var c = getComputedStyle(n), max = Math.min(hoehe * parseFloat(c.getPropertyValue("--hoch") || .3), 260), min = Math.min(breite * parseFloat(c.getPropertyValue("--klein") || .15), 110);
     n.style.overflowWrap = "normal"; n.style.whiteSpace = "nowrap"; n.style.width = "max-content"; n.style.fontSize = "100px"; var passt = 100 * breite / n.offsetWidth;
     /* Manche Schriften laufen klein breiter als groß, deshalb in der echten Größe nachmessen */
@@ -100,9 +104,9 @@
   }
   function beschriften(wurzel) { $$("[data-name]", wurzel).forEach(function (n) { n.textContent = anzeigeName(); einpassen(n); }); }
   function szeneName(wurzel) { var n = $("[data-name]", wurzel), h = n && n.closest(".held"); if (!n) return; var u = (n.offsetTop + n.offsetHeight) / h.clientHeight; h.style.setProperty("--u", u.toFixed(3)); SZ.name(anzeigeName(), u); }
-  function szeneStart(wurzel) {
-    var h = $(".held", wurzel), ok = SZ.start(wahl.branche, h, anzeigeName()); h.classList.toggle("ohne", !ok); if (!ok) { h.style.setProperty("--bild", "url(" + new URL("assets/img/standbild/" + wahl.branche + ".webp", document.baseURI).href + ")"); return; }
-    if (wahl.option) SZ.still(wahl.option); szeneName(wurzel);
+  function szeneStart(wurzel, ziel) {
+    var d = B[wahl.branche], h = ziel || $(".held", wurzel), art = h.dataset.szene, ok = SZ.start(art, h, anzeigeName(), [window.FOTO(d.fotos[0], 1100), window.FOTO(d.fotos[1], 1100)]); h.classList.toggle("ohne", !ok); if (!ok) { h.style.setProperty("--bild", "url(\"" + (art === "foto" ? window.FOTO(d.fotos[0], 1100) : new URL("assets/img/standbild/" + art + ".webp", document.baseURI).href) + "\")"); return; }
+    if (wahl.option && art !== "foto") SZ.still(wahl.option); if (art === "foto") szeneName(wurzel); else SZ.name(anzeigeName(), 0);
   }
 
   /* ---------- Vorschau: alte Seite klappt wie zwei Flügel auf ---------- */
@@ -140,9 +144,15 @@
   function oeffnen(springen) {
     var seite = beispiel(true); vollInhalt.replaceChildren(seite); voll.showModal(); document.documentElement.style.overflow = "hidden"; beschriften(vollInhalt); szeneStart(vollInhalt); vollInhalt.scrollTop = 0;
     function hin() { ($(".ziel2", seite) || $(".ziel", seite)).scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
-    $("[data-hin]", seite).addEventListener("click", hin);
+    $$("[data-hin]", seite).forEach(function (b) { b.addEventListener("click", hin); });
+    /* Es läuft immer nur die Szene, die gerade zu sehen ist. Die andere bleibt als Standbild stehen. */
+    var helden = $$(".held", seite), jetzt = helden[0];
+    var waechter = new IntersectionObserver(function (e) { e.forEach(function (x) {
+      if (!x.isIntersecting || x.target === jetzt || !seite.isConnected) return; var f = SZ.foto(), alt = jetzt; if (f && alt.contains(SZ.leinwand)) { $$(".standfoto", alt).forEach(function (q) { q.remove(); }); f.className = "szene standfoto"; alt.prepend(f); }
+      jetzt = x.target; szeneStart(vollInhalt, jetzt); $$(".standfoto", jetzt).forEach(function (q) { q.remove(); }); }); }, { root: vollInhalt, threshold: .35 });
+    helden.forEach(function (h) { waechter.observe(h); });
     if (springen) setTimeout(hin, 250);
-    if (!ruhig) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } }); }, { root: vollInhalt, rootMargin: "0px 0px -12% 0px" }); $$(".mehr section", seite).forEach(function (s) { s.classList.add("kommt"); io.observe(s); }); }
+    if (!ruhig) { var io = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add("da"); io.unobserve(x.target); } }); }, { root: vollInhalt, rootMargin: "0px 0px -12% 0px" }); $$("section", seite).forEach(function (s) { s.classList.add("kommt"); io.observe(s); }); }
   }
   $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
   $("#schliessen").addEventListener("click", function () { voll.close(); });
@@ -224,5 +234,6 @@
   }
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
+  SZ.fertig = function () { spaeterBauen(); };
   preise(); zeigen(false);
 })();

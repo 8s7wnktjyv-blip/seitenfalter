@@ -519,7 +519,7 @@ window.Szenen = (function () {
     });
     var t = gl.createTexture(), alt = "", tc = document.createElement("canvas"), z = { x: 0, y: 0, voll: .22 };
     function text(st) {
-      var s = Math.min(st.dpr, 2); tc.width = st.w * s; tc.height = st.h * s; var x = tc.getContext("2d"); x.scale(s, s); var el = st.el && st.el.querySelector("[data-name]"); if (!el) return;
+      var s = Math.min(st.dpr, 2); tc.width = st.w * s; tc.height = st.h * s; var x = tc.getContext("2d"); x.scale(s, s); var el = st.el && st.el.querySelector("[data-name]"); if (!el) { gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4)); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR); return; }
       var c = getComputedStyle(el), a = cv.getBoundingClientRect(), k = a.width / st.w || 1; x.fillStyle = c.color; x.font = c.fontWeight + " " + c.fontSize + " " + c.fontFamily; x.textBaseline = "alphabetic";
       var kn = el.firstChild; while (kn && kn.nodeType !== 3) kn = kn.firstChild; if (!kn) return; var wort = /\S+/g, m; while ((m = wort.exec(kn.data))) { var r = document.createRange(); r.setStart(kn, m.index); r.setEnd(kn, m.index + m[0].length); var b = r.getBoundingClientRect(), q = x.measureText(m[0]); x.fillText(m[0], (b.left - a.left) / k, (b.top - a.top) / k + (b.height / k + q.fontBoundingBoxAscent - q.fontBoundingBoxDescent) / 2); }
       gl.bindTexture(gl.TEXTURE_2D, t); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, true); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, tc); gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false); [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.LINEAR); }); [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T].forEach(function (k) { gl.texParameteri(gl.TEXTURE_2D, k, gl.CLAMP_TO_EDGE); });
@@ -628,6 +628,48 @@ window.Szenen = (function () {
     };
   };
 
+  /* ===== FOTO: Unter dem Finger fließt ein zweites Bild hervor ===== */
+  S.foto = function (bilder) {
+    var K = "in vec2 uv;uniform sampler2D v,d;uniform vec2 px;uniform float dt,k;out vec4 A;\n";
+    var adv = einmal("adv", function () { return prog(VOLL, K + "void main(){vec2 q=uv-dt*texture(v,uv).xy;A=texture(d,q)*k;}"); }), div = einmal("div", function () { return prog(VOLL, K + "void main(){float l=texture(v,uv-vec2(px.x,0)).x,r=texture(v,uv+vec2(px.x,0)).x,b=texture(v,uv-vec2(0,px.y)).y,t=texture(v,uv+vec2(0,px.y)).y;A=vec4(.5*(r-l+t-b),0,0,1);}"); });
+    var druck = einmal("druck", function () { return prog(VOLL, K + "void main(){float l=texture(v,uv-vec2(px.x,0)).x,r=texture(v,uv+vec2(px.x,0)).x,b=texture(v,uv-vec2(0,px.y)).x,t=texture(v,uv+vec2(0,px.y)).x;A=vec4((l+r+b+t-texture(d,uv).x)*.25,0,0,1);}"); }), grad = einmal("grad", function () { return prog(VOLL, K + "void main(){float l=texture(d,uv-vec2(px.x,0)).x,r=texture(d,uv+vec2(px.x,0)).x,b=texture(d,uv-vec2(0,px.y)).x,t=texture(d,uv+vec2(0,px.y)).x;A=vec4(texture(v,uv).xy-.5*vec2(r-l,t-b),0,1);}"); });
+    var tupf = einmal("tupf", function () { return prog(VOLL, K + "uniform vec2 a,b,s;uniform float r,asp,m;void main(){vec2 q=vec2(asp,1.),p=(uv-a)*q,l=(b-a)*q;float h=clamp(dot(p,l)/max(dot(l,l),1e-7),0.,1.);float g=exp(-dot(p-l*h,p-l*h)/r);vec4 o=texture(d,uv);A=m>.5?vec4(min(1.,max(o.x,g*1.25)),0,0,1):o+vec4(s*g,0,0);}"); });
+    var zeig = einmal("fotozeig", function () {
+      return prog(VOLL, "in vec2 uv;uniform sampler2D a,b,m,v;uniform vec2 fa,fb,px;uniform float ab,bb;out vec4 A;\n" + RAUSCH +
+        "void main(){vec2 w=texture(v,uv).xy;float e=texture(m,uv).x;vec2 g=vec2(texture(m,uv+vec2(px.x,0)).x-texture(m,uv-vec2(px.x,0)).x,texture(m,uv+vec2(0,px.y)).x-texture(m,uv-vec2(0,px.y)).x);\n" +
+        "float k=smoothstep(.30,.52,e+.10*(vn(uv*9.)-.5)),rand=k*(1.-k)*4.;vec2 q=uv-w*.045-g*.35*rand;vec2 ua=(q-.5)*fa+.5,ub=(q-.5)*fb+.5;ua.y=1.-ua.y;ub.y=1.-ub.y;\n" +
+        "vec3 ca=vec3(texture(a,ua+w*.004).r,texture(a,ua).g,texture(a,ua-w*.004).b),cb=texture(b,ub).rgb;vec3 c=mix(ca,mix(ca,cb,bb),k);c+=rand*bb*(.10+.35*max(0.,dot(normalize(g+1e-5),normalize(vec2(-.5,.8)))))*smoothstep(.0,.12,length(g));A=vec4(c,1)*ab;}");
+    });
+    var G = 128, V = paar(G, G), P = paar(G, G), Q = paar(G, G), M = paar(256, 256), t = [gl.createTexture(), gl.createTexture()], da = [0, 0], fa = [1, 1], tot2 = false, lx = null, ly = 0;
+    bilder.forEach(function (url, i) {
+      gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([128, 128, 128, 255]));
+      var b = new Image(); b.crossOrigin = "anonymous"; b.onload = function () {
+        if (tot2) return; gl.bindTexture(gl.TEXTURE_2D, t[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, b); gl.generateMipmap(gl.TEXTURE_2D);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); fa[i] = b.naturalWidth / b.naturalHeight; da[i] = 1; los(); if (api.fertig) api.fertig();
+      }; b.src = url;
+    });
+    function lauf(p, z, setz) { gl.useProgram(p); if (p.u.px) gl.uniform2f(p.u.px, 1 / z.a.w, 1 / z.a.h); setz(p.u); flaeche(p, z.b); z.tausch(); }
+    return {
+      braucht: true, nach: 2600, ende: function () { tot2 = true; [V, P, Q, M].forEach(weg); t.forEach(function (x) { gl.deleteTexture(x); }); },
+      tipp: function (st) { var a = [st.x, 1 - st.y]; lauf(tupf, M, function (u) { tex(tupf, "d", M.a.t, 0); gl.uniform2fv(u.a, a); gl.uniform2fv(u.b, a); gl.uniform1f(u.r, .05); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 1); }); },
+      bild: function (st, dt) {
+        gl.disable(gl.BLEND); gl.disable(gl.DEPTH_TEST); var x = st.x, y = 1 - st.y;
+        if (st.aktiv) {
+          if (lx !== null && Math.hypot(x - lx, y - ly) < .5) {
+            var A = [lx, ly], B = [x, y], s = [clamp((x - lx) / Math.max(dt, .008) * .35, -2.2, 2.2), clamp((y - ly) / Math.max(dt, .008) * .35, -2.2, 2.2)];
+            lauf(tupf, V, function (u) { tex(tupf, "d", V.a.t, 0); gl.uniform2fv(u.a, A); gl.uniform2fv(u.b, B); gl.uniform2fv(u.s, s); gl.uniform1f(u.r, .008); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 0); });
+            lauf(tupf, M, function (u) { tex(tupf, "d", M.a.t, 0); gl.uniform2fv(u.a, A); gl.uniform2fv(u.b, B); gl.uniform1f(u.r, st.breit ? .022 : .016); gl.uniform1f(u.asp, st.asp); gl.uniform1f(u.m, 1); });
+          } lx = x; ly = y;
+        } else lx = null;
+        lauf(adv, V, function (u) { tex(adv, "v", V.a.t, 0); tex(adv, "d", V.a.t, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.k, Math.exp(-2.4 * dt)); }); lauf(div, Q, function () { tex(div, "v", V.a.t, 0); });
+        for (var i = 0; i < 12; i++) lauf(druck, P, function () { tex(druck, "v", P.a.t, 0); tex(druck, "d", Q.a.t, 1); }); lauf(grad, V, function () { tex(grad, "v", V.a.t, 0); tex(grad, "d", P.a.t, 1); });
+        lauf(adv, M, function (u) { tex(adv, "v", V.a.t, 0); tex(adv, "d", M.a.t, 1); gl.uniform1f(u.dt, dt); gl.uniform1f(u.k, Math.exp(-.10 * dt)); });
+        gl.useProgram(zeig); tex(zeig, "a", t[0], 0); tex(zeig, "b", t[1], 1); tex(zeig, "m", M.a.t, 2); tex(zeig, "v", V.a.t, 3); gl.uniform2f(zeig.u.px, 1 / 128, 1 / 128); gl.uniform1f(zeig.u.ab, da[0]); gl.uniform1f(zeig.u.bb, da[1]);
+        [["fa", 0], ["fb", 1]].forEach(function (q) { var f = fa[q[1]]; gl.uniform2f(zeig.u[q[0]], st.asp > f ? 1 : st.asp / f, st.asp > f ? f / st.asp : 1); }); flaeche(zeig);
+      }
+    };
+  };
+
   /* ---------- Ablauf ---------- */
   var akt = null, st = null, lauf = 0, vorher = 0, sicht = true, bis = 0, guete = 1, lang = 0, io = null, tot = false;
   if (gl) { leer = gl.createVertexArray(); cv.addEventListener("webglcontextlost", function (e) { e.preventDefault(); tot = true; stopp(); cv.remove(); }); }
@@ -638,7 +680,7 @@ window.Szenen = (function () {
   }
   function schritt(dt) {
     mass(); if (!st.w) return; st.t += dt; st.alter += dt;
-    st.aktiv = performance.now() - st.zuletzt < 160; st.ruhe = false; folge(st, "da", st.zuletzt && performance.now() - st.zuletzt < 350 ? 1 : 0, 9, dt);
+    st.aktiv = !!st.zuletzt && performance.now() - st.zuletzt < 160; st.ruhe = false; folge(st, "da", st.zuletzt && performance.now() - st.zuletzt < 350 ? 1 : 0, 9, dt);
     if (!st.aktiv) { st.vx *= Math.exp(-9 * dt); st.vy *= Math.exp(-9 * dt); if (Math.abs(st.vx) < 1e-3) st.vx = 0; if (Math.abs(st.vy) < 1e-3) st.vy = 0; }
     st.dp = st.pz - st.p; st.p += st.dp * (1 - Math.exp(-12 * dt)); st.dp *= (1 - Math.exp(-12 * dt));
     gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, cv.width, cv.height); gl.depthMask(true); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT); akt.bild(st, dt);
@@ -657,12 +699,12 @@ window.Szenen = (function () {
     if (n - st.zuletzt < 200) { st.vx = mix(st.vx, clamp((x - st.x) / dt, -8, 8), .4); st.vy = mix(st.vy, clamp((y - st.y) / dt, -8, 8), .4); } st.x = x; st.y = y; st.zuletzt = n; wecken();
   }
   document.addEventListener("visibilitychange", los); addEventListener("resize", los);
-  return {
-    kann: !!gl, leinwand: cv,
+  var api = {
+    fertig: null, kann: !!gl, leinwand: cv,
     /* Szene in ein Element setzen. Gibt false zurück, wenn das Gerät sie nicht kann. */
-    start: function (name, ort, betrieb) {
+    start: function (name, ort, betrieb, bilder) {
       stopp(); if (!gl || tot || !S[name]) return false; ort.prepend(cv);
-      try { akt = S[name](); if (akt.braucht && !half) { akt = null; cv.remove(); return false; } } catch (e) { console.error(e); akt = null; cv.remove(); return false; }
+      try { akt = S[name](bilder); if (akt.braucht && !half) { akt = null; cv.remove(); return false; } } catch (e) { console.error(e); akt = null; cv.remove(); return false; }
       st = { t: 10, alter: 0, x: .5, y: .5, vx: 0, vy: 0, p: 0, pz: 0, dp: 0, zuletzt: 0, name: betrieb, el: ort, schrift: 0, w: 0, h: 0 }; sicht = true;
       /* Das Motiv steht sofort fertig da. Bewegung gibt es erst beim Berühren. */
       st.da = 0; bis = 0; st.alter = 1.85; schritt(.0001); st.t += 6; st.alter = 6; schritt(.02); schritt(.02);
@@ -674,4 +716,5 @@ window.Szenen = (function () {
     foto: function () { if (!akt || !st.w) return null; schritt(.0001); var c = document.createElement("canvas"); c.width = cv.width; c.height = cv.height; c.getContext("2d").drawImage(cv, 0, 0); return c; },
     _vor: function (s) { for (var i = 0; i < s * 30; i++) schritt(1 / 30); }, _st: function () { return st; }
   };
+  return api;
 })();
