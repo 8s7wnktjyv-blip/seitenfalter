@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Seitenfalter Logo: Schmetterling aus zwei Browserfenstern">
+  <title>Seitenfalter</title>
+  <!-- Schmetterling aus zwei aufgeklappten Browserfenstern, eine durchgehende Linie -->
+  <path fill="none" stroke="#2c5a86" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"
+    d="M200 78
+       C186 52 162 38 138 40
+       M200 78
+       C214 52 238 38 262 40
+       M196 92
+       L74 66
+       Q52 62 52 86
+       L58 196
+       Q59 220 82 216
+       L196 192
+       M204 92
+       L326 66
+       Q348 62 348 86
+       L342 196
+       Q341 220 318 216
+       L204 192
+       M58 104 L194 128
+       M342 104 L206 128
+       M200 84 L200 226 M200 208 C162 246 106 254 84 232 M200 208 C238 246 294 254 316 232
+       M200 226 C192 242 208 242 200 226"/>
+  <circle cx="200" cy="76" r="11" fill="none" stroke="#2c5a86" stroke-width="7"/>
+  <circle cx="82" cy="88" r="5" fill="#2c5a86"/>
+  <circle cx="104" cy="93" r="5" fill="#2c5a86" opacity=".55"/>
+  <circle cx="318" cy="88" r="5" fill="#2c5a86"/>
+  <circle cx="296" cy="93" r="5" fill="#2c5a86" opacity=".55"/>
+</svg>

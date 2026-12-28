@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#0a0a0a"/>
+  <polygon points="760,0 860,0 1080,630 700,630" fill="#a8d4f0" opacity="0.10"/>
+  <polygon points="900,0 960,0 1180,630 920,630" fill="#a8d4f0" opacity="0.07"/>
+  <text x="80" y="120" font-family="Arial, sans-serif" font-size="26" letter-spacing="8" fill="#a8d4f0">SEITENFALTER · ENTFALTET DEIN GESCHÄFT.</text>
+  <text x="76" y="300" font-family="Arial, sans-serif" font-weight="800" font-size="118" fill="#f7f4ee">DEINE WEBSITE.</text>
+  <text x="76" y="428" font-family="Arial, sans-serif" font-weight="800" font-size="118" fill="none" stroke="#a8d4f0" stroke-width="2.5">EIN AUFTRITT.</text>
+  <text x="80" y="530" font-family="Arial, sans-serif" font-size="36" fill="#cfc9bd">Fertig gebaut für kleine Betriebe. Ab 39 € im Monat.</text>
+</svg>
