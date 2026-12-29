@@ -131,7 +131,9 @@
   }
 
   /* ---------- Raumlicht: das Foto der Branche beleuchtet unscharf die ganze Seite ---------- */
+  var LICHT = { restaurant: ["#d98a2e", "#9a2438", "#5c7d2e"], friseur: ["#c8804f", "#6b3fa0", "#2f6d8f"], kosmetik: ["#e59a8c", "#a9527c", "#c79a5a"], imbiss: ["#ef9a1f", "#c4321f", "#5d8a2a"], handwerk: ["#d8923c", "#2f5f94", "#8a5a34"], cafe: ["#c98a4b", "#7a4326", "#3f7a6a"], hund: ["#58a6c9", "#d08a4a", "#4a7f5c"], praxis: ["#4fb0b8", "#3a6fb5", "#6fae86"], fahrrad: ["#d9772e", "#2c7f8c", "#5a4aa0"], baeckerei: ["#e3a24a", "#a8552a", "#7a8a3a"], auto: ["#d8442e", "#2f5c9a", "#c98a2e"], blumen: ["#d9709a", "#3f8a5a", "#8a5fc0"] };
   function raumlicht() {
+    var l = LICHT[wahl.branche] || LICHT.restaurant; l.forEach(function (f, i) { $("#raum").style.setProperty("--l" + (i + 1), f); });
     var r = $("#raum"), url = window.FOTO(B[wahl.branche].fotos[0], 90), b; if (r.dataset.url === url) return; r.dataset.url = url;
     b = el("img"); b.alt = ""; b.style.opacity = 0; r.append(b);
     b.onload = function () { b.offsetWidth; b.style.opacity = 1; setTimeout(function () { while (r.firstChild && r.firstChild !== b && b.parentNode) r.firstChild.remove(); }, 950); }; b.onerror = function () { b.remove(); }; b.src = url;
@@ -242,7 +244,7 @@
     var abo = wahl.modus === "monatlich";
     $$(".paket").forEach(function (a, i) {
       var p = CFG.pakete[i], z = $("span", $("b", a)), soll = abo ? p.monatlich : p.einmalig, ist = parseInt((z.textContent || "0").replace(/\D/g, ""), 10) || 0, t0 = performance.now() + i * 70;
-      $(".ab", a).hidden = abo || !p.einmaligAb; $(".mo", a).hidden = !abo; $("i", a).textContent = abo ? "plus " + euro(p.einrichtung) + " € Einrichtung, im ersten Jahr zusammen " + euro(p.monatlich * 12 + p.einrichtung) + " €" : "einmalig, kein Abo";
+      $(".ab", a).hidden = abo || !p.einmaligAb; $(".mo", a).hidden = !abo; $("i", a).textContent = abo ? "plus " + euro(p.einrichtung) + " € Einrichtung, im ersten Jahr zusammen " + euro(p.monatlich * 12 + p.einrichtung) + "\u00a0€" : "einmalig, kein Abo";
       $(".paket-inhalt p", a).textContent = p.inhalt; $(".paket-inhalt ul", a).replaceChildren.apply($(".paket-inhalt ul", a), p.liste.concat(abo ? p.minuten + " Minuten Änderungen im Monat" : "30 Tage kleine Änderungen").map(function (t) { return el("li", "", t); }));
       if (!animiert || ruhig) { z.textContent = euro(soll); return; }
       a.lauf = (a.lauf || 0) + 1; var nr = a.lauf;
