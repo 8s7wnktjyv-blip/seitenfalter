@@ -271,14 +271,16 @@
   function titel() { var t = $("#titel"), g; t.style.fontSize = ""; t.style.overflowWrap = "normal"; g = parseFloat(getComputedStyle(t).fontSize); while (t.scrollWidth > t.clientWidth && g > 24) t.style.fontSize = (g -= 2) + "px"; if (g <= 24) t.style.overflowWrap = "anywhere"; }
   addEventListener("resize", titel); if (document.fonts) document.fonts.ready.then(titel);
   /* Persönlicher Link für Briefe und QR-Codes: .../seitenfalter/#fuer=Salon%20Luna&branche=friseur
+     Mit &ansicht=ganz öffnet sich gleich die ganze Beispiel-Website.
      Alles hinter # bleibt im Browser und wird nicht an den Server geschickt. */
   (function () {
     var q = new URLSearchParams(location.hash.slice(1)), n = (q.get("fuer") || "").trim().slice(0, 32), b = q.get("branche");
-    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { x.setAttribute("aria-pressed", x.dataset.wahl === b); }); }
+    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b, l = x.parentNode; x.setAttribute("aria-pressed", an); if (an) requestAnimationFrame(function () { l.scrollLeft = x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2; }); }); }
     if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "So sieht " + n + " online aus."; titel(); }
   })();
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
   SZ.fertig = function () { spaeterBauen(); };
   preise(); zeigen(false);
+  if (/(^|&)ansicht=ganz(&|$)/.test(location.hash.slice(1))) oeffnen(false);
 })();

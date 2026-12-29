@@ -1,5 +1,0 @@
-<!doctype html><html lang="de"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Prüfung</title><link rel="stylesheet" href="assets/css/style.css?v=16">
-<style>body{background:#888}#g{display:grid;grid-template-columns:repeat(8,350px);gap:10px;width:2870px}.held{height:580px!important;background-size:cover!important;background-position:50% 50%!important}.name{font-size:60px}</style><div id="g"></div>
-<script src="assets/js/beispiele.js?v=16"></script><script>
-Object.keys(BEISPIELE).forEach(function(k){var d=BEISPIELE[k];[0,1].forEach(function(i){var a=document.createElement("article");a.className="bsp b-"+k;a.innerHTML='<div class="held fotoheld '+(d.hell?"hell":"")+'"><p class="name"></p><div class="fuss"><h3></h3><button class="cta"></button></div></div>';a.querySelector(".name").textContent=d.muster;a.querySelector("h3").textContent=d.satz;a.querySelector(".cta").textContent=d.knopf;a.firstChild.style.backgroundImage="url('"+FOTO(d.fotos[i],700)+"')";document.getElementById("g").append(a)})});
-</script></html>
