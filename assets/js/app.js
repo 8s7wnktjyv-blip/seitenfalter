@@ -275,7 +275,7 @@
      Alles hinter # bleibt im Browser und wird nicht an den Server geschickt. */
   (function () {
     var q = new URLSearchParams(location.hash.slice(1)), n = (q.get("fuer") || "").trim().slice(0, 32), b = q.get("branche");
-    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b, l = x.parentNode; x.setAttribute("aria-pressed", an); if (an) requestAnimationFrame(function () { l.scrollLeft = x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2; }); }); }
+    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b, l = x.parentNode; x.setAttribute("aria-pressed", an); if (!an) return; function hin() { l.scrollLeft = x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2; } requestAnimationFrame(hin); addEventListener("load", hin); if (document.fonts) document.fonts.ready.then(hin); }); }
     if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "So sieht " + n + " online aus."; titel(); }
   })();
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
