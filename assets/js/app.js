@@ -130,14 +130,6 @@
     if (wahl.option && art !== "foto") SZ.still(wahl.option); if (art === "foto") szeneName(wurzel); else SZ.name(anzeigeName(), 0);
   }
 
-  /* ---------- Raumlicht: das Foto der Branche beleuchtet unscharf die ganze Seite ---------- */
-  var LICHT = { restaurant: ["#d98a2e", "#9a2438", "#5c7d2e"], friseur: ["#c8804f", "#6b3fa0", "#2f6d8f"], kosmetik: ["#e59a8c", "#a9527c", "#c79a5a"], imbiss: ["#ef9a1f", "#c4321f", "#5d8a2a"], handwerk: ["#d8923c", "#2f5f94", "#8a5a34"], cafe: ["#c98a4b", "#7a4326", "#3f7a6a"], hund: ["#58a6c9", "#d08a4a", "#4a7f5c"], praxis: ["#4fb0b8", "#3a6fb5", "#6fae86"], fahrrad: ["#d9772e", "#2c7f8c", "#5a4aa0"], baeckerei: ["#e3a24a", "#a8552a", "#7a8a3a"], auto: ["#d8442e", "#2f5c9a", "#c98a2e"], blumen: ["#d9709a", "#3f8a5a", "#8a5fc0"] };
-  function raumlicht() {
-    var l = LICHT[wahl.branche] || LICHT.restaurant; l.forEach(function (f, i) { $("#raum").style.setProperty("--l" + (i + 1), f); });
-    var r = $("#raum"), url = window.FOTO(B[wahl.branche].fotos[0], 90), b; if (r.dataset.url === url) return; r.dataset.url = url;
-    b = el("img"); b.alt = ""; b.style.opacity = 0; r.append(b);
-    b.onload = function () { b.offsetWidth; b.style.opacity = 1; setTimeout(function () { while (r.firstChild && r.firstChild !== b && b.parentNode) r.firstChild.remove(); }, 950); }; b.onerror = function () { b.remove(); }; b.src = url;
-  }
   /* Der Glanz auf dem Glas folgt Finger oder Maus und erlischt danach */
   if (!ruhig) document.addEventListener("pointermove", function (e) {
     var g = e.target.closest && e.target.closest(".glas"); if (!g) return; var r = g.getBoundingClientRect();
@@ -151,8 +143,7 @@
     var alt = $(".bsp", buehne), bild = null; if (alt && animiert && !ruhig) bild = [standbild(alt), standbild(alt)];
     var neu = beispiel(false); if (alt) alt.remove(); buehne.prepend(neu);
     $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); });
-    raumlicht();
-    aktualisieren(); szeneStart(neu); spaeterBauen();
+    aktualisieren(); szeneStart(neu);
     if (bild) bild.forEach(function (b, i) {
       var f = el("div", "fluegel " + (i ? "r" : "l")); f.setAttribute("aria-hidden", "true"); f.inert = true; f.append(b); buehne.append(f);
       f.animate([{ transform: "rotateY(0)", filter: "brightness(1)" }, { transform: "rotateY(" + (i ? 1 : -1) * 94 + "deg)", filter: "brightness(.55)" }], { duration: 800, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = function () { f.remove(); };
@@ -166,11 +157,11 @@
   }
   /* Restaurant steht vorn, der Rest in der Reihenfolge aus beispiele.js */
   ["restaurant"].concat(Object.keys(B).filter(function (k) { return k !== "restaurant"; })).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
-  feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
+  feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); });
   $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
 
   var breite = innerWidth;
-  addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); spaeterBauen(); });
+  addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); });
   if (document.fonts) Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(function () { beschriften(buehne); szeneName(buehne); }, function () {});
 
   if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { var w = voll.open ? vollInhalt : buehne; beschriften(w); szeneName(w); });
@@ -190,28 +181,7 @@
   }
   $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
   $("#schliessen").addEventListener("click", function () { voll.close(); });
-  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); var alt = $(".bsp", buehne), neu = beispiel(false); alt.replaceWith(neu); $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); }); aktualisieren(); szeneStart(neu); spaeterBauen(); });
-
-  /* ---------- Bauplan und Falter zeigen immer das gewählte Beispiel ---------- */
-  var bau = $("#bau"), lagen = $$(".lage", bau), falter = $("#falter"), uhr = 0, offen = true, nah = false;
-  function spaeterBauen() { offen = true; if (nah) { clearTimeout(uhr); uhr = setTimeout(bauen, 500); } }
-  function bauen() {
-    if (!offen || voll.open || !$(".bsp", buehne)) return; offen = false; var s = standbild($(".bsp", buehne)), c = $("canvas", s);
-    function kopie() { var k = s.cloneNode(true), z = $("canvas", k); if (c && z) z.getContext("2d").drawImage(c, 0, 0); k.inert = true; return k; }
-    lagen.forEach(function (l) { l.replaceChildren(kopie()); beschriften(l); }); $$(".schwinge", falter).forEach(function (f) { f.replaceChildren(kopie()); beschriften(f); });
-    $("#bauAdresse").textContent = adresse(anzeigeName());
-  }
-  var nahIO = new IntersectionObserver(function (e) { nah = e.some(function (x) { return x.isIntersecting; }) || nah; if (nah) setTimeout(bauen, 60); }, { rootMargin: "70% 0px" }); nahIO.observe(bau); nahIO.observe(falter);
-
-  /* Bauplan: In Ruhe steht die fertige Website da. Seitlich streichen fächert sie in ihre Schichten auf, loslassen setzt sie zusammen. */
-  var modell = $("#modell");
-  function faecher(e, r) { modell.style.setProperty("--e", e.toFixed(3)); modell.style.setProperty("--r", r.toFixed(3)); }
-  wischen(modell, {
-    zieh: function (w) { modell.classList.add("zieht"); var a = clamp(w / (modell.clientWidth * .42), -1, 1); faecher(Math.min(1, Math.abs(a) * 1.25), a); },
-    los: function () { modell.classList.remove("zieht"); faecher(0, 0); },
-    schwebt: function (e) { if (ruhig) return; modell.classList.add("benutzt"); var r = modell.getBoundingClientRect(), a = clamp((e.clientX - r.left) / r.width * 2 - 1, -1, 1); faecher(1, Math.abs(a) < .3 ? (a < 0 ? -.3 : .3) : a); },
-    weg: function () { modell.classList.remove("zieht"); faecher(0, 0); }
-  });
+  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); var alt = $(".bsp", buehne), neu = beispiel(false); alt.replaceWith(neu); $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); }); aktualisieren(); szeneStart(neu); });
 
   /* Arbeitsprobe: seitlich durch die echten Seiten wischen, das Telefon dreht sich mit */
   var telefon = $("#telefon"), band = $("#band"), punkte = $("#punkte"), seiten = band.children.length, seite = 0;
@@ -227,9 +197,15 @@
   telefon.addEventListener("click", function () { if (!telefon.gezogen) blaettern((seite + 1) % seiten); });
   blaettern(0);
 
-  /* Der Falter schlägt nur, wenn man über ihn streicht */
-  function schlag(w) { falter.style.setProperty("--f", (.5 - .5 * Math.cos(w / 30)).toFixed(3)); }
-  if (!ruhig) wischen(falter, { zieh: function (w) { schlag(w + 26); }, schwebt: function (e) { schlag(e.clientX); } });
+  /* Der Falter aus Glasseiten schlägt nur, wenn man über ihn streicht. Danach federn die Flügel zurück. */
+  var falter = $("#falter");
+  function schlag(f, r) { falter.style.setProperty("--f", f.toFixed(3)); falter.style.setProperty("--r", r.toFixed(3)); }
+  function ruhe() { falter.classList.remove("zieht"); schlag(0, 0); }
+  if (!ruhig) wischen(falter, {
+    zieh: function (w) { falter.classList.add("zieht"); schlag(.5 - .5 * Math.cos(w / 34), clamp(w / 190, -1, 1)); },
+    los: ruhe, weg: ruhe,
+    schwebt: function (e) { var b = falter.getBoundingClientRect(), x = clamp((e.clientX - b.left) / b.width * 2 - 1, -1, 1); schlag(.5 - .5 * Math.cos(x * 7), x * .7); }
+  });
 
   /* ---------- Preise ---------- */
   function preise() {
@@ -285,11 +261,10 @@
   (function () {
     var q = new URLSearchParams(location.hash.slice(1)), n = (q.get("fuer") || "").trim().slice(0, 32), b = q.get("branche");
     if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b, l = x.parentNode; x.setAttribute("aria-pressed", an); if (!an) return; function hin() { l.scrollLeft = x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2; } requestAnimationFrame(hin); addEventListener("load", hin); if (document.fonts) document.fonts.ready.then(hin); }); }
-    if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "So sieht " + n + " online aus."; titel(); }
+    if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "Eine Website für " + n + "."; titel(); }
   })();
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
-  SZ.fertig = function () { spaeterBauen(); };
   preise(); zeigen(false);
   if (/(^|&)ansicht=ganz(&|$)/.test(location.hash.slice(1))) oeffnen(false);
 })();
