@@ -365,3 +365,17 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 /* Lesbarkeit auf beiden Fotos: feine Schriften brauchen unten mehr Ruhe, die Bäckerei oben */
 .b-kosmetik .fotoheld::before,.b-restaurant .fotoheld::before,.b-blumen .fotoheld::before{background:linear-gradient(rgba(8,8,10,.68),rgba(8,8,10,.3) 24%,rgba(8,8,10,0) 44%),linear-gradient(0deg,rgba(8,8,10,.88),rgba(8,8,10,.66) 26%,rgba(8,8,10,0) 56%)!important}
 .b-baeckerei .fotoheld::before{background:linear-gradient(var(--g),color-mix(in srgb,var(--g) 90%,transparent) 24%,transparent 46%),linear-gradient(0deg,var(--g) 14%,color-mix(in srgb,var(--g) 86%,transparent) 30%,transparent 52%)!important}
+
+/* Breite Ansicht: links Farbe und Schrift der Marke, rechts das ganze Foto statt eines zufälligen Ausschnitts */
+@container (min-aspect-ratio:1/1){
+  .bsp .fotoheld::before{inset:0 56% 0 0;background:var(--g)!important}
+  .bsp .fotoheld .szene{left:44%;width:56%}
+  .bsp .fotoheld .name{right:59%;color:var(--t)}
+  .bsp .fotoheld.hell .name{color:var(--a)}
+  .bsp .fotoheld .fuss{right:59%;flex-direction:column;align-items:flex-start;color:var(--t)}
+  .bsp .fotoheld .fuss h3{flex:none;max-width:none;font-size:clamp(1.6rem,4.2cqw,3.6rem)}
+  .bsp .fotoheld .cta{background:var(--t);color:var(--g)}
+  .bsp .fotoheld .geste{left:auto;right:3%;top:4%}
+}
+.lage .szene,.schwinge .szene{object-fit:cover}
+.voll-inhalt:focus{outline:none}

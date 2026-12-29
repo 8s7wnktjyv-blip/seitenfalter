@@ -7,7 +7,7 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Texte der Hauptseite: `index.html`
 - Texte, Preise und Farben der zwölf Beispiele: `assets/js/beispiele.js`
 - „ab 39 €“ steht zusätzlich in `index.html` (Titel, Beschreibung, Einstieg)
-- Nach jeder Änderung an CSS oder JavaScript in allen drei HTML-Dateien `?v=10` hochzählen, sonst zeigen Handys noch die alte Fassung
+- Nach jeder Änderung an CSS oder JavaScript in allen HTML-Dateien die Zahl hinter `?v=` hochzählen, sonst zeigen Handys noch die alte Fassung
 
 ## Aufbau
 1. Einstieg mit Live-Vorschau: Name und Branche wählen, das Beispiel klappt wie zwei Flügel auf. Von allein bewegt sich nichts, erst beim Streichen oder Tippen.
@@ -20,6 +20,10 @@ Verkaufswebsite für Websites an kleine Betriebe. Reines HTML, CSS und JavaScrip
 - Ohne WebGL2 erscheinen Standbilder aus `assets/img/standbild/`.
 - Bei „Bewegung reduzieren“ zeigt die Seite Standbilder und normale Abschnitte.
 - Auf langsamen Geräten sinkt die Auflösung automatisch, außerhalb des Bildschirms pausiert die Szene.
+
+## Persönliche Links für Briefe und QR-Codes
+`https://8s7wnktjyv-blip.github.io/seitenfalter/#fuer=Salon%20Luna&branche=friseur` öffnet die Seite mit Name und Branche, mit `&ansicht=ganz` am Ende gleich die ganze Beispiel-Website.
+Branchen: friseur, kosmetik, imbiss, handwerk, cafe, hund, praxis, fahrrad, restaurant, baeckerei, auto, blumen.
 
 ## Noch offen
 
