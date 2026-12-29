@@ -9,7 +9,7 @@
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   function el(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text !== undefined) e.textContent = text; return e; }
 
-  var wahl = { name: "", branche: "friseur", option: 0, paket: "", modus: "monatlich" };
+  var wahl = { name: "", branche: "restaurant", option: 0, paket: "", modus: "monatlich" };
   var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
   function anzeigeName() { return wahl.name.trim() || B[wahl.branche].muster; }
   function adresse(n) {
@@ -130,6 +130,18 @@
     if (wahl.option && art !== "foto") SZ.still(wahl.option); if (art === "foto") szeneName(wurzel); else SZ.name(anzeigeName(), 0);
   }
 
+  /* ---------- Raumlicht: das Foto der Branche beleuchtet unscharf die ganze Seite ---------- */
+  function raumlicht() {
+    var r = $("#raum"), url = window.FOTO(B[wahl.branche].fotos[0], 90), b; if (r.dataset.url === url) return; r.dataset.url = url;
+    b = el("img"); b.alt = ""; b.style.opacity = 0; r.append(b);
+    b.onload = function () { b.offsetWidth; b.style.opacity = 1; setTimeout(function () { while (r.firstChild && r.firstChild !== b && b.parentNode) r.firstChild.remove(); }, 950); }; b.onerror = function () { b.remove(); }; b.src = url;
+  }
+  /* Der Glanz auf dem Glas folgt Finger oder Maus und erlischt danach */
+  if (!ruhig) document.addEventListener("pointermove", function (e) {
+    var g = e.target.closest && e.target.closest(".glas"); if (!g) return; var r = g.getBoundingClientRect();
+    g.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px"); g.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px"); g.classList.add("glanz"); clearTimeout(g.uhr); g.uhr = setTimeout(function () { g.classList.remove("glanz"); }, 420);
+  }, { passive: true });
+
   /* ---------- Vorschau: alte Seite klappt wie zwei Flügel auf ---------- */
   function standbild(quelle) { var k = quelle.cloneNode(true), c = $("canvas", k); if (c) c.remove(); var f = SZ.foto(); if (f) { f.className = "szene"; $(".held", k).prepend(f); } $(".held", k).classList.add("fest"); return k; }
   function zeigen(animiert) {
@@ -137,20 +149,21 @@
     var alt = $(".bsp", buehne), bild = null; if (alt && animiert && !ruhig) bild = [standbild(alt), standbild(alt)];
     var neu = beispiel(false); if (alt) alt.remove(); buehne.prepend(neu);
     $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); });
-    document.body.style.setProperty("--ton", B[wahl.branche].ton); $("meta[name=theme-color]").content = B[wahl.branche].ton;
+    raumlicht();
     aktualisieren(); szeneStart(neu); spaeterBauen();
     if (bild) bild.forEach(function (b, i) {
       var f = el("div", "fluegel " + (i ? "r" : "l")); f.setAttribute("aria-hidden", "true"); f.inert = true; f.append(b); buehne.append(f);
       f.animate([{ transform: "rotateY(0)", filter: "brightness(1)" }, { transform: "rotateY(" + (i ? 1 : -1) * 94 + "deg)", filter: "brightness(.55)" }], { duration: 800, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = function () { f.remove(); };
     });
   }
-  function aktualisieren() { beschriften(buehne); $("#adresse").textContent = adresse(anzeigeName()); feld.placeholder = "z. B. " + B[wahl.branche].muster; kontakt(); }
+  function aktualisieren() { beschriften(buehne); $("#adresse").textContent = adresse(anzeigeName()); kontakt(); }
   function waehle(b) {
     if (b === wahl.branche) return; wahl.branche = b; wahl.option = 0; korb = anzahl = 0;
     $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b; x.setAttribute("aria-pressed", an); if (an) { var l = x.parentNode; l.scrollTo({ left: x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2, behavior: ruhig ? "auto" : "smooth" }); } });
     zeigen(true);
   }
-  Object.keys(B).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
+  /* Restaurant steht vorn, der Rest in der Reihenfolge aus beispiele.js */
+  ["restaurant"].concat(Object.keys(B).filter(function (k) { return k !== "restaurant"; })).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
   feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); spaeterBauen(); });
   $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
 
@@ -216,16 +229,10 @@
   function schlag(w) { falter.style.setProperty("--f", (.5 - .5 * Math.cos(w / 30)).toFixed(3)); }
   if (!ruhig) wischen(falter, { zieh: function (w) { schlag(w + 26); }, schwebt: function (e) { schlag(e.clientX); } });
 
-  /* Fenster neigt sich leicht zur Maus */
-  if (!ruhig && matchMedia("(hover: hover) and (min-width: 1000px)").matches) {
-    var fe = $(".fenster"); $(".start").addEventListener("pointermove", function (e) { fe.style.transform = "perspective(1600px) rotateY(" + ((e.clientX / innerWidth - .5) * 5).toFixed(2) + "deg) rotateX(" + ((.5 - e.clientY / innerHeight) * 3).toFixed(2) + "deg)"; });
-    $(".start").addEventListener("pointerleave", function () { fe.style.transform = ""; });
-  }
-
   /* ---------- Preise ---------- */
   function preise() {
     $("#liste").replaceChildren.apply($("#liste"), CFG.pakete.map(function (p) {
-      var a = el("article", "paket"); a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"><b><small class="ab">ab </small><span></span> € <small class="mo">im Monat</small></b><i></i></p></div><div class="paket-inhalt"><p></p><ul></ul></div><button type="button" class="knopf"></button>';
+      var a = el("article", "paket" + (p.empfohlen ? " gut" : "")); a.innerHTML = '<div class="paket-kopf"><h3></h3><p class="paket-preis"><b><small class="ab">ab </small><span></span> € <small class="mo">im Monat</small></b><i></i></p></div><div class="paket-inhalt"><p></p><ul></ul></div><button type="button" class="knopf"></button>';
       $("h3", a).innerHTML = p.name + (p.empfohlen ? "<small>Unsere Empfehlung</small>" : ""); var k = $("button", a); k.textContent = p.name + " anfragen";
       k.addEventListener("click", function () { wahl.paket = p.name + (wahl.modus === "monatlich" ? " monatlich" : " einmalig"); kontakt(); $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); });
       return a;
