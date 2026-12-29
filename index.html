@@ -16,7 +16,7 @@
 <link rel="icon" href="assets/img/logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/app-icon.png">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/style.css?v=25">
+<link rel="stylesheet" href="assets/css/style.css?v=26">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfessionalService","name":"Seitenfalter","slogan":"Entfaltet dein Geschäft.","description":"Websites für kleine Betriebe, fertig gebaut ab 39 € im Monat. Erster Entwurf kostenlos.","founder":{"@type":"Person","name":"Dominik Böhm"},"areaServed":["Uttenreuth","Erlangen","Mittelfranken"],"address":{"@type":"PostalAddress","streetAddress":"Waldstraße 30","postalCode":"91080","addressLocality":"Uttenreuth","addressCountry":"DE"},"priceRange":"39–119 € pro Monat zzgl. USt.","url":"https://8s7wnktjyv-blip.github.io/seitenfalter/"}
 </script>
@@ -31,9 +31,9 @@
     Seitenfalter
   </a>
   <nav aria-label="Hauptnavigation">
+    <a class="nur-breit" href="#beispiele">Beispiele</a>
     <a class="nur-breit" href="#drin">Leistungen</a>
     <a class="nur-breit" href="#pakete">Preise</a>
-    <a class="nur-breit" href="#beispiele">Beispiele</a>
     <a class="nur-breit" href="#fragen">Fragen</a>
     <a class="knopf klein" href="#kontakt">Entwurf anfragen</a>
   </nav>
@@ -56,10 +56,24 @@
   <div class="start-text">
     <h1 id="titel">Wir bauen die Website für deinen Betrieb.</h1>
     <p class="start-satz">Texte, Technik und Änderungen übernehmen wir. Fertig ab 39 € im Monat.</p>
-    <div class="start-knoepfe"><a class="knopf" href="#kontakt">Kostenlosen Entwurf anfragen</a><a class="knopf rand" href="#pakete">Preise ansehen</a></div>
+    <div class="start-knoepfe"><a class="knopf" href="#kontakt">Kostenlosen Entwurf anfragen</a><a class="knopf rand" href="#beispiele">Beispiele ansehen</a></div>
     <p class="preis">Zzgl. USt. und einmaliger Einrichtung, nur für Unternehmen.</p>
   </div>
   <div class="falter" id="falter" aria-hidden="true"><div class="falter-koerper"><div class="seite l"><div class="blatt b3"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div><div class="blatt b2"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div><div class="blatt b1"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div></div><div class="seite r"><div class="blatt b3"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div><div class="blatt b2"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div><div class="blatt b1"><svg viewBox="-6 -6 312 432"><use href="#fluegel"/></svg></div></div><svg class="leib" viewBox="0 0 120 420"><path d="M57 150C50 90 34 46 6 30M63 150C70 90 86 46 114 30" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/><rect x="53" y="142" width="14" height="196" rx="7" fill="#fff" fill-opacity=".85"/></svg></div></div>
+</section>
+
+<section class="beispiele" id="beispiele">
+  <div class="beispiele-kopf">
+    <h2>So kann deine aussehen.</h2>
+    <p>Wisch durch, tipp auf ein Beispiel und schau dir die ganze Website an.</p>
+    <form class="eingabe" id="eingabe" autocomplete="off">
+      <label for="name">Name deines Betriebs</label>
+      <input id="name" type="text" maxlength="32" spellcheck="false" enterkeyhint="done" placeholder="Name deines Betriebs einsetzen">
+    </form>
+    <div class="pfeile"><button type="button" class="knopf rand" id="zurueck" aria-label="Vorherige Beispiele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="knopf rand" id="weiter" aria-label="Weitere Beispiele"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="reihe" id="reihe" role="group" aria-label="Beispiel-Websites"></div>
+  <p class="beispiele-hinweis">Gestaltungsbeispiele, keine Kundenprojekte. Dein Entwurf entsteht eigens für dich.</p>
 </section>
 
 <section class="drin" id="drin">
@@ -99,25 +113,6 @@
   </div>
   <div class="liste" id="liste"></div>
   <p class="bedingung" id="bedingung"></p>
-  </div>
-</section>
-
-<section class="beispiele" id="beispiele">
-  <div class="tafel glas">
-    <div class="beispiele-text">
-      <h2>Probier es mit deinem Namen.</h2>
-      <p>Tipp ihn ein, wähl deine Branche und schau dir ein Beispiel an. Dein Entwurf wird eigens für dich gestaltet.</p>
-      <form class="eingabe" id="eingabe" autocomplete="off">
-        <label for="name">Name deines Betriebs</label>
-        <input id="name" type="text" maxlength="32" spellcheck="false" enterkeyhint="done" placeholder="Name deines Betriebs">
-        <div class="branchen" id="branchen" role="group" aria-label="Branche"></div>
-      </form>
-    </div>
-    <div class="vorschau">
-      <p class="adresse"><span id="adresse">gasthaus-zur-linde.de</span></p>
-      <div class="buehne" id="buehne" aria-live="off"></div>
-      <div class="vorschau-knoepfe"><button type="button" class="knopf klein" id="oeffnen">Ganz ansehen</button><a class="knopf klein rand" href="#kontakt" id="genauso">So eine anfragen</a></div>
-    </div>
   </div>
 </section>
 
@@ -178,7 +173,7 @@
 
 <footer>
   <span>Seitenfalter, Dominik Böhm, Uttenreuth</span>
-  <nav aria-label="Fußzeile"><a href="#drin">Leistungen</a><a href="#pakete">Preise</a><a href="#fragen">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
+  <nav aria-label="Fußzeile"><a href="#beispiele">Beispiele</a><a href="#drin">Leistungen</a><a href="#pakete">Preise</a><a href="#fragen">Fragen</a><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a></nav>
 </footer>
 
 <dialog class="voll" id="voll" aria-label="Beispiel-Website">
@@ -186,9 +181,9 @@
   <div class="voll-inhalt" id="vollInhalt" tabindex="-1" autofocus></div>
 </dialog>
 
-<script src="assets/js/config.js?v=25"></script>
-<script src="assets/js/beispiele.js?v=25"></script>
-<script src="assets/js/szenen.js?v=25"></script>
-<script src="assets/js/app.js?v=25"></script>
+<script src="assets/js/config.js?v=26"></script>
+<script src="assets/js/beispiele.js?v=26"></script>
+<script src="assets/js/szenen.js?v=26"></script>
+<script src="assets/js/app.js?v=26"></script>
 </body>
 </html>

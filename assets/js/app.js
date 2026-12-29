@@ -10,8 +10,9 @@
   function el(tag, klasse, text) { var e = document.createElement(tag); if (klasse) e.className = klasse; if (text !== undefined) e.textContent = text; return e; }
 
   var wahl = { name: "", branche: "restaurant", option: 0, paket: "", modus: "monatlich" };
-  var buehne = $("#buehne"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
+  var reihe = $("#reihe"), feld = $("#name"), voll = $("#voll"), vollInhalt = $("#vollInhalt");
   function anzeigeName() { return wahl.name.trim() || B[wahl.branche].muster; }
+  function kartenName(k) { return wahl.name.trim() || B[k].muster; }
   function adresse(n) {
     return (n.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
       .replace(/&/g, " und ").normalize("NFD").replace(/[\u0300-\u036f]/g, "")
@@ -136,35 +137,25 @@
     g.style.setProperty("--mx", (e.clientX - r.left).toFixed(0) + "px"); g.style.setProperty("--my", (e.clientY - r.top).toFixed(0) + "px"); g.classList.add("glanz"); clearTimeout(g.uhr); g.uhr = setTimeout(function () { g.classList.remove("glanz"); }, 420);
   }, { passive: true });
 
-  /* ---------- Vorschau: alte Seite klappt wie zwei Flügel auf ---------- */
-  function standbild(quelle) { var k = quelle.cloneNode(true), c = $("canvas", k); if (c) c.remove(); var f = SZ.foto(); if (f) { f.className = "szene"; $(".held", k).prepend(f); } $(".held", k).classList.add("fest"); return k; }
-  function zeigen(animiert) {
-    $$(".fluegel", buehne).forEach(function (f) { f.remove(); });
-    var alt = $(".bsp", buehne), bild = null; if (alt && animiert && !ruhig) bild = [standbild(alt), standbild(alt)];
-    var neu = beispiel(false); if (alt) alt.remove(); buehne.prepend(neu);
-    $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); });
-    aktualisieren(); szeneStart(neu);
-    if (bild) bild.forEach(function (b, i) {
-      var f = el("div", "fluegel " + (i ? "r" : "l")); f.setAttribute("aria-hidden", "true"); f.inert = true; f.append(b); buehne.append(f);
-      f.animate([{ transform: "rotateY(0)", filter: "brightness(1)" }, { transform: "rotateY(" + (i ? 1 : -1) * 94 + "deg)", filter: "brightness(.55)" }], { duration: 800, easing: "cubic-bezier(.6,0,.2,1)", fill: "forwards" }).onfinish = function () { f.remove(); };
-    });
+  /* ---------- Beispiele: eine Reihe kleiner Karten zum Durchwischen. Antippen öffnet die ganze Website. ---------- */
+  function karte(k) {
+    var d = B[k], b = el("button", "karte"), rahmen = el("span", "karte-bild"), a = el("span", "bsp b-" + k), held = el("span", "held fotoheld fest" + (d.hell ? " hell" : "")), n = el("span", "name"), fuss = el("span", "fuss");
+    b.type = "button"; b.dataset.karte = k; n.dataset.name = ""; fuss.append(el("span", "karte-satz", d.satz)); held.append(foto(d.fotos[0], 640, "", "szene"), n, fuss); a.append(held); rahmen.append(a); b.append(rahmen, el("span", "karte-titel", d.titel));
+    b.addEventListener("click", function () { wahl.branche = k; wahl.option = 0; wahl.gewaehlt = true; korb = anzahl = 0; kontakt(); oeffnen(false); }); return b;
   }
-  function aktualisieren() { beschriften(buehne); $("#adresse").textContent = adresse(anzeigeName()); kontakt(); }
-  function waehle(b) {
-    if (b === wahl.branche) return; wahl.branche = b; wahl.option = 0; korb = anzahl = 0;
-    $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b; x.setAttribute("aria-pressed", an); if (an) { var l = x.parentNode; l.scrollTo({ left: x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2, behavior: ruhig ? "auto" : "smooth" }); } });
-    zeigen(true);
-  }
-  /* Restaurant steht vorn, der Rest in der Reihenfolge aus beispiele.js */
-  ["restaurant"].concat(Object.keys(B).filter(function (k) { return k !== "restaurant"; })).forEach(function (k) { var b = el("button", "", B[k].titel); b.type = "button"; b.dataset.wahl = k; b.setAttribute("aria-pressed", k === wahl.branche); b.addEventListener("click", function () { waehle(k); }); $("#branchen").append(b); });
-  feld.addEventListener("input", function () { wahl.name = feld.value; aktualisieren(); szeneName(buehne); });
+  function kartenBeschriften() { $$(".karte", reihe).forEach(function (b) { var n = $(".name", b), t = kartenName(b.dataset.karte); n.textContent = t; b.setAttribute("aria-label", "Beispiel " + B[b.dataset.karte].titel + " ansehen: " + t); einpassen(n); }); }
+  function karten(vorn) { reihe.replaceChildren.apply(reihe, [vorn].concat(Object.keys(B).filter(function (k) { return k !== vorn; })).map(karte)); kartenBeschriften(); }
+  feld.addEventListener("input", function () { wahl.name = feld.value; kartenBeschriften(); kontakt(); });
   $("#eingabe").addEventListener("submit", function (e) { e.preventDefault(); feld.blur(); });
+  [["#zurueck", -1], ["#weiter", 1]].forEach(function (p) { $(p[0]).addEventListener("click", function () { reihe.scrollBy({ left: p[1] * reihe.clientWidth * .7, behavior: ruhig ? "auto" : "smooth" }); }); });
+  /* Beim Wischen neigen sich die Karten leicht in die Bewegung und richten sich danach wieder auf */
+  var letzte = 0, neig = 0;
+  if (!ruhig) reihe.addEventListener("scroll", function () { var x = reihe.scrollLeft; reihe.style.setProperty("--k", clamp((x - letzte) / 26, -1, 1).toFixed(2)); letzte = x; clearTimeout(neig); neig = setTimeout(function () { reihe.style.setProperty("--k", 0); }, 90); }, { passive: true });
 
   var breite = innerWidth;
-  addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; beschriften(buehne); szeneName(voll.open ? vollInhalt : buehne); if (voll.open) beschriften(vollInhalt); });
-  if (document.fonts) Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(function () { beschriften(buehne); szeneName(buehne); }, function () {});
-
-  if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", function () { var w = voll.open ? vollInhalt : buehne; beschriften(w); szeneName(w); });
+  addEventListener("resize", function () { if (innerWidth === breite) return; breite = innerWidth; kartenBeschriften(); if (voll.open) { beschriften(vollInhalt); szeneName(vollInhalt); } });
+  function schriftDa() { kartenBeschriften(); if (voll.open) { beschriften(vollInhalt); szeneName(vollInhalt); } }
+  if (document.fonts) { Promise.all(["900 40px Archivo", "700 40px Fredoka", "500 40px Cormorant", "500 40px Fraunces"].map(function (f) { return document.fonts.load(f); })).then(schriftDa, function () {}); if (document.fonts.addEventListener) document.fonts.addEventListener("loadingdone", schriftDa); }
 
   /* ---------- Ganze Beispiel-Website ---------- */
   function oeffnen(springen) {
@@ -179,9 +170,8 @@
     helden.forEach(function (h) { waechter.observe(h); });
     if (springen) setTimeout(hin, 250);
   }
-  $("#oeffnen").addEventListener("click", function () { oeffnen(false); });
   $("#schliessen").addEventListener("click", function () { voll.close(); });
-  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); var alt = $(".bsp", buehne), neu = beispiel(false); alt.replaceWith(neu); $("[data-hin]", neu).addEventListener("click", function () { oeffnen(true); }); aktualisieren(); szeneStart(neu); });
+  voll.addEventListener("close", function () { document.documentElement.style.overflow = ""; vollInhalt.replaceChildren(); });
 
   /* Arbeitsprobe: seitlich durch die echten Seiten wischen, das Telefon dreht sich mit */
   var telefon = $("#telefon"), band = $("#band"), punkte = $("#punkte"), seiten = band.children.length, seite = 0;
@@ -236,11 +226,11 @@
   var aBetrieb = $("#aBetrieb"), aName = $("#aName"), aText = $("#aText");
   function kontakt() {
     var name = wahl.name.trim(); if (!aBetrieb.dataset.eigen) aBetrieb.value = name;
-    var teile = []; if (name || wahl.gewaehlt) teile.push("Beispiel " + B[wahl.branche].titel); if (wahl.paket) teile.push("Paket " + wahl.paket);
+    var teile = []; if (wahl.gewaehlt) teile.push("Beispiel " + B[wahl.branche].titel); if (wahl.paket) teile.push("Paket " + wahl.paket);
     $("#auswahl").textContent = teile.length ? "Schicken wir mit: " + teile.join(", ") : "";
     var z = ["Hallo Dominik, ich möchte einen kostenlosen Website-Entwurf.", ""];
     if (aBetrieb.value.trim()) z.push("Betrieb: " + aBetrieb.value.trim()); if (aName.value.trim()) z.push("Name: " + aName.value.trim());
-    if (name || wahl.gewaehlt) z.push("Beispiel, das mir gefällt: " + B[wahl.branche].titel); if (wahl.paket) z.push("Paket: " + wahl.paket); if (aText.value.trim()) z.push("", aText.value.trim());
+    if (wahl.gewaehlt) z.push("Beispiel, das mir gefällt: " + B[wahl.branche].titel); if (wahl.paket) z.push("Paket: " + wahl.paket); if (aText.value.trim()) z.push("", aText.value.trim());
     var text = encodeURIComponent(z.join("\n")), w = $("#whatsapp"), m = $("#mail"), da = !!(CFG.whatsapp || CFG.email);
     w.hidden = !CFG.whatsapp; m.hidden = !CFG.email; if (CFG.whatsapp) w.href = "https://wa.me/" + CFG.whatsapp + "?text=" + text;
     if (CFG.email) m.href = "mailto:" + CFG.email + "?subject=" + encodeURIComponent("Kostenloser Website-Entwurf" + (aBetrieb.value.trim() ? " für " + aBetrieb.value.trim() : "")) + "&body=" + text;
@@ -249,7 +239,6 @@
   aBetrieb.addEventListener("input", function () { aBetrieb.dataset.eigen = "1"; kontakt(); }); [aName, aText].forEach(function (x) { x.addEventListener("input", kontakt); });
   $("#anfrage").addEventListener("submit", function (e) { e.preventDefault(); });
   function zumKontakt() { wahl.gewaehlt = true; kontakt(); $("#kontakt").scrollIntoView({ behavior: ruhig ? "auto" : "smooth" }); }
-  $("#genauso").addEventListener("click", function (e) { e.preventDefault(); zumKontakt(); });
   $("#vollAnfrage").addEventListener("click", function () { voll.close(); setTimeout(zumKontakt, 60); });
 
   /* Lange Namen in der Überschrift: Schrift kleiner statt Wort zerreißen */
@@ -260,11 +249,11 @@
      Alles hinter # bleibt im Browser und wird nicht an den Server geschickt. */
   (function () {
     var q = new URLSearchParams(location.hash.slice(1)), n = (q.get("fuer") || "").trim().slice(0, 32), b = q.get("branche");
-    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; $$("[data-wahl]").forEach(function (x) { var an = x.dataset.wahl === b, l = x.parentNode; x.setAttribute("aria-pressed", an); if (!an) return; function hin() { l.scrollLeft = x.offsetLeft - (l.clientWidth - x.offsetWidth) / 2; } requestAnimationFrame(hin); addEventListener("load", hin); if (document.fonts) document.fonts.ready.then(hin); }); }
+    if (b && Object.prototype.hasOwnProperty.call(B, b)) { wahl.branche = b; wahl.gewaehlt = true; }
     if (n) { wahl.name = n; feld.value = n; $("#titel").textContent = "Eine Website für " + n + "."; titel(); }
   })();
   if (CFG.cunumaLinkAktiv) { $("#probeLink").hidden = false; $("#probeLink a").href = CFG.cunumaLink; }
 
-  preise(); zeigen(false);
+  preise(); karten(wahl.branche); kontakt();
   if (/(^|&)ansicht=ganz(&|$)/.test(location.hash.slice(1))) oeffnen(false);
 })();

@@ -29,6 +29,6 @@ Branchen: friseur, kosmetik, imbiss, handwerk, cafe, hund, praxis, fahrrad, rest
 
 E-Mail-Adresse in `assets/js/config.js` eintragen (gehört ins Impressum). Knopf und Impressum zeigen sie dann von selbst.
 
-## Design (Stand v24)
-- Vorne stehen Angebot und Marke (Falter aus Glasseiten). Beispiele sind bewusst klein im Abschnitt `#beispiele`.
+## Design (Stand v26)
+- Vorne stehen Angebot und Marke (Falter aus Glasseiten). Direkt darunter stehen alle Beispiele als Reihe kleiner Karten (`#beispiele`).
 - Glas: Klasse `.glas`. Dahinter liegt `.raum` mit festen Markenfarben. `body` darf keinen Hintergrund bekommen.
