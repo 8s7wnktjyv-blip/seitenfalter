@@ -28,3 +28,8 @@ Branchen: friseur, kosmetik, imbiss, handwerk, cafe, hund, praxis, fahrrad, rest
 ## Noch offen
 
 E-Mail-Adresse in `assets/js/config.js` eintragen (gehört ins Impressum). Knopf und Impressum zeigen sie dann von selbst.
+
+## Design (Stand v22)
+- Glas: Klasse `.glas`. Dahinter liegt das Raumlicht (`.raum`): unscharfes Foto der Branche plus drei Farben aus `LICHT` in `assets/js/app.js`.
+- `body` darf keinen Hintergrund bekommen, sonst verschwindet das Raumlicht.
+- Die Seite startet mit `restaurant` (`wahl.branche` in `app.js`).
