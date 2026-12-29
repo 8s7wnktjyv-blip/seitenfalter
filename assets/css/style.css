@@ -47,7 +47,7 @@ h2{font-size:clamp(2.5rem,10.5vw,5.6rem)}
 /* Einstieg: Angebot und Marke. Die Beispiele kommen erst weiter unten. */
 .start{position:relative;display:grid;align-content:center;gap:1.2rem;min-height:min(100svh,880px);padding:7rem var(--rand) 3rem;overflow:hidden}
 .start h1{font-size:clamp(2.7rem,12.4vw,6.4rem);line-height:.95;max-width:9em}
-.start-text{position:relative;z-index:1;display:grid;gap:1.2rem;min-width:0}
+.start-text{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr);gap:1.2rem;min-width:0}
 .start-satz{max-width:30ch;font-size:clamp(1.15rem,4.6vw,1.45rem);line-height:1.4;color:rgba(255,255,255,.88)}
 .start-knoepfe{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:.3rem}
 .falter{--f:0;--r:0;position:relative;width:min(84vw,350px);aspect-ratio:1/.74;margin:.6rem auto 0;perspective:1100px}
